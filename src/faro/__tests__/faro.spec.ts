@@ -11,9 +11,13 @@ jest.mock('@grafana/faro-web-sdk');
 jest.mock('@grafana/faro-web-tracing');
 
 const mockUserEmail = { current: 'sixty.four@grafana.com' as string | undefined };
+const mockAppSubUrl = { current: '' };
 
 jest.mock('@grafana/runtime', () => ({
   config: {
+    get appSubUrl() {
+      return mockAppSubUrl.current;
+    },
     get bootData() {
       const email = mockUserEmail.current;
       return {
@@ -41,6 +45,7 @@ describe('initFaro()', () => {
     jest.clearAllMocks();
     setFaro(null);
     mockUserEmail.current = 'sixty.four@grafana.com';
+    mockAppSubUrl.current = '';
     initializeFaroMock.mockReturnValue({} as ReturnType<typeof initializeFaro>);
     getWebInstrumentationsMock.mockReturnValue([{} as never]);
   });
@@ -114,38 +119,56 @@ describe('initFaro()', () => {
       expect(beforeSend).toBeInstanceOf(Function);
     });
 
-    test('configures tracing for the plugin route and its subroutes', async () => {
-      mockedGetFaroEnvironment.mockReturnValue({
-        environment: 'prod',
-        faroUrl: PROD_URL,
-        appName: 'grafana-logsdrilldown-app-prod',
-      });
+    test.each([
+      {
+        deployment: 'root',
+        appSubUrl: '',
+        pluginPath: PLUGIN_BASE_URL,
+        otherPluginPath: '/a/other-plugin',
+      },
+      {
+        deployment: 'sub-path',
+        appSubUrl: '/grafana/',
+        pluginPath: `/grafana${PLUGIN_BASE_URL}`,
+        otherPluginPath: '/grafana/a/other-plugin',
+      },
+    ])(
+      'configures tracing for the plugin route and descendants in a $deployment deployment',
+      async ({ appSubUrl, pluginPath, otherPluginPath }) => {
+        mockAppSubUrl.current = appSubUrl;
+        mockedGetFaroEnvironment.mockReturnValue({
+          environment: 'prod',
+          faroUrl: PROD_URL,
+          appName: 'grafana-logsdrilldown-app-prod',
+        });
 
-      await initFaro();
+        await initFaro();
 
-      const tracingCalls = jest.mocked(TracingInstrumentation).mock.calls;
-      const lastTracingCall = tracingCalls[tracingCalls.length - 1];
-      if (lastTracingCall == null) {
-        throw new Error('expected tracing instrumentation to be initialized');
+        const tracingCalls = jest.mocked(TracingInstrumentation).mock.calls;
+        const lastTracingCall = tracingCalls[tracingCalls.length - 1];
+        if (lastTracingCall == null) {
+          throw new Error('expected tracing instrumentation to be initialized');
+        }
+
+        const tracingOptions = lastTracingCall[0];
+        if (tracingOptions == null) {
+          throw new Error('expected tracing instrumentation options');
+        }
+
+        expect(tracingOptions.mode).toBe('routing');
+
+        const routeMatcher = tracingOptions.pageRouteMatchers?.[0];
+        if (routeMatcher == null || !(routeMatcher.pattern instanceof RegExp)) {
+          throw new Error('expected a regex page route matcher');
+        }
+
+        expect(routeMatcher.target).toBe('pathname');
+        expect(routeMatcher.pattern.test(pluginPath)).toBe(true);
+        expect(routeMatcher.pattern.test(`${pluginPath}/logs`)).toBe(true);
+        expect(routeMatcher.pattern.test(`${pluginPath}-other`)).toBe(false);
+        expect(routeMatcher.pattern.test(otherPluginPath)).toBe(false);
       }
-
-      const tracingOptions = lastTracingCall[0];
-      if (tracingOptions == null) {
-        throw new Error('expected tracing instrumentation options');
-      }
-
-      expect(tracingOptions.mode).toBe('routing');
-
-      const routeMatcher = tracingOptions.pageRouteMatchers?.[0];
-      if (routeMatcher == null || !(routeMatcher.pattern instanceof RegExp)) {
-        throw new Error('expected a regex page route matcher');
-      }
-
-      expect(routeMatcher.target).toBe('pathname');
-      expect(routeMatcher.pattern.test(PLUGIN_BASE_URL)).toBe(true);
-      expect(routeMatcher.pattern.test(`${PLUGIN_BASE_URL}/logs`)).toBe(true);
-      expect(routeMatcher.pattern.test(`${PLUGIN_BASE_URL}-other`)).toBe(false);
-    });
+    );
 
     test('omits user when bootData has no email', async () => {
       mockUserEmail.current = undefined;

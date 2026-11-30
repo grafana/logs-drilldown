@@ -7,6 +7,12 @@ import { registerFaroInteractionEchoBackend } from './interactionEchoBackend';
 import { logger } from 'services/logger';
 import { PLUGIN_BASE_URL, PLUGIN_ID } from 'services/plugin';
 
+const getPluginRoutePattern = (appSubUrl: string) => {
+  const pluginPath = `${appSubUrl.replace(/\/+$/, '')}${PLUGIN_BASE_URL}`;
+  const escapedPluginPath = pluginPath.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`^${escapedPluginPath}(?:/|$)`);
+};
+
 export const initFaro = async () => {
   if (getFaro()) {
     return;
@@ -43,7 +49,7 @@ export const initFaro = async () => {
           }),
           new TracingInstrumentation({
             mode: 'routing',
-            pageRouteMatchers: [{ pattern: new RegExp(`^${PLUGIN_BASE_URL}(?:/|$)`), target: 'pathname' }],
+            pageRouteMatchers: [{ pattern: getPluginRoutePattern(config.appSubUrl), target: 'pathname' }],
           }),
         ],
         isolate: true,
