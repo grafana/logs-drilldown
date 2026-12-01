@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "没有要加载的已保存搜索",
-        "button-tooltip": "加载已保存的搜索",
-        "saved-query-button-tooltip": "加载已保存的查询"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "没有可显示的已保存搜索。",
-        "modal-title": "加载之前保存的搜索",
+        "empty": "",
+        "modal-title": "",
         "remove": "移除",
         "select": "选择"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "请选择一个 Loki 查询。"
       },
       "save-search-button": {
-        "button-tooltip": "保存搜索",
-        "button-tooltip-saved-queries": "保存在“已保存的查询”中"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "存在一个使用相同查询的先前已保存搜索：{{title}}",
+        "already-exists-alert": "",
         "cancel": "取消",
         "close": "关闭",
         "description": "描述",
-        "error": "保存此搜索时出现意外错误。",
-        "modal-alert": "已保存的搜索会存储在您的浏览器本地，并且只能在此设备上使用。",
-        "modal-title": "保存当前搜索",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "保存",
-        "success": "已成功保存搜索。",
+        "success": "",
         "title": "标题",
         "title-success": "成功"
       }

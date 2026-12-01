@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "Tidak ada pencarian tersimpan untuk dimuat",
-        "button-tooltip": "Muat pencarian tersimpan",
-        "saved-query-button-tooltip": "Muat Kueri tersimpan"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "Tidak ada pencarian tersimpan untuk ditampilkan.",
-        "modal-title": "Muat pencarian yang sudah disimpan sebelumnya",
+        "empty": "",
+        "modal-title": "",
         "remove": "Hapus",
         "select": "Pilih"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Pilih kueri Loki."
       },
       "save-search-button": {
-        "button-tooltip": "Simpan pencarian",
-        "button-tooltip-saved-queries": "Simpan di Kueri tersimpan"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "Ada pencarian tersimpan sebelumnya dengan kueri yang sama: {{title}}",
+        "already-exists-alert": "",
         "cancel": "Batalkan",
         "close": "Tutup",
         "description": "Deskripsi",
-        "error": "Terjadi kesalahan tak terduga saat menyimpan pencarian ini.",
-        "modal-alert": "Pencarian tersimpan disimpan secara lokal di browser Anda dan hanya akan tersedia di perangkat ini.",
-        "modal-title": "Simpan pencarian saat ini",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "Simpan",
-        "success": "Pencarian berhasil disimpan.",
+        "success": "",
         "title": "Judul",
         "title-success": "Berhasil"
       }
