@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "Нет сохраненных поисковых запросов для загрузки",
-        "button-tooltip": "Загрузить сохраненный поисковый запрос",
-        "saved-query-button-tooltip": "Загрузить сохраненный запрос"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "Нет сохраненных поисковых запросов для отображения.",
-        "modal-title": "Загрузка ранее сохраненного поискового запроса",
+        "empty": "",
+        "modal-title": "",
         "remove": "Удалить",
         "select": "Выбрать"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Выберите запрос к Loki."
       },
       "save-search-button": {
-        "button-tooltip": "Сохранить поисковой запрос",
-        "button-tooltip-saved-queries": "Сохранить в сохраненных запросах"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "Ранее был сохранен поисковый запрос с таким же содержимым: {{title}}",
+        "already-exists-alert": "",
         "cancel": "Отменить",
         "close": "Закрыть",
         "description": "Описание",
-        "error": "Непредвиденная ошибка при сохранении поискового запроса.",
-        "modal-alert": "Сохраненные поисковые запросы хранятся локально в вашем браузере и будут доступны только на этом устройстве.",
-        "modal-title": "Сохранение текущего поискового запроса",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "Сохранить",
-        "success": "Поисковый запрос сохранен.",
+        "success": "",
         "title": "Заголовок",
         "title-success": "Выполнено"
       }

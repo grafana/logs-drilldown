@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "Brak zapisanych wyszukiwań do wczytania",
-        "button-tooltip": "Wczytaj zapisane wyszukiwanie",
-        "saved-query-button-tooltip": "Wczytaj zapisane zapytanie"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "Brak zapisanych wyszukiwań do wyświetlenia.",
-        "modal-title": "Wczytaj zapisane wcześniej wyszukiwanie",
+        "empty": "",
+        "modal-title": "",
         "remove": "Usuń",
         "select": "Wybierz"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Wybierz zapytanie Loki."
       },
       "save-search-button": {
-        "button-tooltip": "Zapisz wyszukiwanie",
-        "button-tooltip-saved-queries": "Dodaj do zapisanych zapytań"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "Istnieje już zapisane wyszukiwanie z tym samym zapytaniem: {{title}}",
+        "already-exists-alert": "",
         "cancel": "Anuluj",
         "close": "Zamknij",
         "description": "Opis",
-        "error": "Podczas zapisywania tego wyszukiwania wystąpił nieoczekiwany błąd.",
-        "modal-alert": "Zapisane wyszukiwania są przechowywane lokalnie w przeglądarce i będą dostępne tylko na tym urządzeniu.",
-        "modal-title": "Zapisz bieżące wyszukiwanie",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "Zapisz",
-        "success": "Wyszukiwanie zostało zapisane.",
+        "success": "",
         "title": "Tytuł",
         "title-success": "Powodzenie"
       }

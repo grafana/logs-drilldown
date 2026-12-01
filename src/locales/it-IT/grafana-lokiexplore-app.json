@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "Nessuna ricerca salvata da caricare",
-        "button-tooltip": "Carica ricerca salvata",
-        "saved-query-button-tooltip": "Carica query salvata"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "Nessuna ricerca salvata da visualizzare.",
-        "modal-title": "Carica una ricerca salvata in precedenza",
+        "empty": "",
+        "modal-title": "",
         "remove": "Rimuovi",
         "select": "Seleziona"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Seleziona una query Loki."
       },
       "save-search-button": {
-        "button-tooltip": "Salva ricerca",
-        "button-tooltip-saved-queries": "Salva in Query salvate"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "È presente una ricerca salvata in precedenza con la stessa query: {{title}}",
+        "already-exists-alert": "",
         "cancel": "Annulla",
         "close": "Chiudi",
         "description": "Descrizione",
-        "error": "Errore imprevisto durante il salvataggio di questa ricerca.",
-        "modal-alert": "Le ricerche salvate vengono archiviate localmente nel browser e saranno disponibili solo su questo dispositivo.",
-        "modal-title": "Salva ricerca corrente",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "Salva",
-        "success": "Ricerca salvata correttamente.",
+        "success": "",
         "title": "Titolo",
         "title-success": "Operazione riuscita"
       }
