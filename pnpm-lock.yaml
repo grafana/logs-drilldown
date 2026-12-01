@@ -144,8 +144,8 @@ importers:
         specifier: 0.13.0
         version: 0.13.0(@swc/core@1.16.2(@swc/helpers@0.5.23))
       '@grafana/plugin-e2e':
-        specifier: 3.11.1
-        version: 3.11.1(@playwright/test@1.63.0)
+        specifier: 4.1.1
+        version: 4.1.1(@playwright/test@1.63.0)
       '@grafana/plugin-types-bundler':
         specifier: 0.6.0
         version: 0.6.0(eslint@9.39.5(jiti@2.7.0))
@@ -1145,9 +1145,6 @@ packages:
       react: '>=19'
       react-dom: '>=19'
 
-  '@grafana/e2e-selectors@13.2.0-30594044109':
-    resolution: {integrity: sha512-CRN0CTsSkAC3qQvufbR7duUzSX2Jfgc/g5ap+eSrjcFcS+vAVUDGfQVLK6y5ojN+B0gATNIbmVlCGngQxmm+eA==}
-
   '@grafana/e2e-selectors@13.3.0':
     resolution: {integrity: sha512-WEEwaTlbyMyrAkkKsHCxboi4TD5xxZ3pGnkMLPy4Fh++59YoyV1dHpqhtF9gchpLyCl4zk/BGAd1JRvMXUKENQ==}
 
@@ -1210,9 +1207,9 @@ packages:
       '@grafana/schema': '>=12.0.0'
       react: '>=18'
 
-  '@grafana/plugin-e2e@3.11.1':
-    resolution: {integrity: sha512-FYRGH2HXvlz8tP1QD2feEmK4vEx5np5nRYogNg3L3E+UMMdY1u2IlGWIjEKnQvIg2TFRl4tCgEF97+NaElSpgg==}
-    engines: {node: '>=20 <=24'}
+  '@grafana/plugin-e2e@4.1.1':
+    resolution: {integrity: sha512-wKv2dYbfDibBOWlyfBoiyISFeMtCZFnump5OUjkSe1hFvkKyqZ3f7RW3YJBhsZl7ypctEFm0o6DPUME+EYgmiw==}
+    engines: {node: '>=22'}
     peerDependencies:
       '@axe-core/playwright': ^4.11.1
       '@playwright/test': ^1.52.0
@@ -1977,6 +1974,7 @@ packages:
   '@opentelemetry/sdk-trace-base@2.10.0':
     resolution: {integrity: sha512-GuYQQT7QD2EeO8lcZLRQzcbOyhqAzL+6WWTKTU9mSUBYBazkEDl+VrQcXQhbB08OWM9anD1aHleVadzulpOaUQ==}
     engines: {node: ^18.19.0 || >=20.6.0}
+    deprecated: Use @opentelemetry/sdk-trace package
     peerDependencies:
       '@opentelemetry/api': '>=1.3.0 <1.10.0'
 
@@ -8164,10 +8162,6 @@ snapshots:
       - supports-color
       - typescript
 
-  '@grafana/e2e-selectors@13.2.0-30594044109':
-    dependencies:
-      semver: 7.8.5
-
   '@grafana/e2e-selectors@13.3.0':
     dependencies:
       semver: 7.8.5
@@ -8296,9 +8290,8 @@ snapshots:
       '@grafana/schema': 13.3.0
       react: 18.3.1
 
-  '@grafana/plugin-e2e@3.11.1(@playwright/test@1.63.0)':
+  '@grafana/plugin-e2e@4.1.1(@playwright/test@1.63.0)':
     dependencies:
-      '@grafana/e2e-selectors': 13.2.0-30594044109
       '@playwright/test': 1.63.0
       yaml: 2.9.0
 
