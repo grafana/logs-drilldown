@@ -117,7 +117,7 @@ const getStyles = (theme: GrafanaTheme2, height: number, sideBarWidth: number) =
   }),
 });
 
-function TableAndContext(props: {
+export function TableAndContext(props: {
   data: DataFrame;
   height: number;
   logsFrame: LogsFrame;
@@ -128,6 +128,10 @@ function TableAndContext(props: {
   sortBy?: { desc: boolean; fieldName: string };
   width: number;
 }) {
+  const fieldName = props.sortBy?.fieldName;
+  const desc = props.sortBy?.desc;
+  const sortBy = useMemo(() => (fieldName !== undefined ? [{ displayName: fieldName, desc }] : []), [fieldName, desc]);
+
   return (
     <GrafanaTable
       onColumnResize={props.onResize}
@@ -138,7 +142,8 @@ function TableAndContext(props: {
       height={props.height}
       width={props.width}
       footerOptions={{ countRows: true, reducer: ['count'], show: true }}
-      initialSortBy={props.sortBy ? [{ displayName: props.sortBy.fieldName, desc: props.sortBy.desc }] : []}
+      // Pass both APIs until the public Table export switches to TableNG.
+      {...{ initialSortBy: sortBy, sortBy, sortByBehavior: 'managed' as const }}
     />
   );
 }
