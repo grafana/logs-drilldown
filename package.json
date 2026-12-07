@@ -104,7 +104,7 @@
     "tsconfig-paths": "4.2.0",
     "typescript": "5.9.3",
     "webpack": "5.110.3",
-    "ws": "8.21.3"
+    "ws": "8.23.1"
   },
   "engines": {
     "node": ">=24"
