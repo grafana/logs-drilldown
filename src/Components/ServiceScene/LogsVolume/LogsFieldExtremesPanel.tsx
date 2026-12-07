@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { css } from '@emotion/css';
+import { Unsubscribable } from 'rxjs';
 
 import { DataFrame, formattedValueToString, getValueFormat, LoadingState } from '@grafana/data';
 import { t } from '@grafana/i18n';
@@ -18,11 +19,10 @@ import { LogsFieldExtremesActions } from './LogsFieldExtremesActions';
 import { LogsVolumeViewSwitch } from './LogsVolumeViewSwitch';
 import { getPanelWrapperStyles, PanelMenu } from 'Components/Panels/PanelMenu';
 import { getDetectedFieldsFrame, ServiceScene } from 'Components/ServiceScene/ServiceScene';
-import { areArraysEqual } from 'services/comparison';
 import { findExtremePoint, getExtremeValueFrame, getFieldNames } from 'services/fieldExtremes';
 import { buildFieldsQueryString, getDetectedFieldType } from 'services/fields';
 import { getSeriesVisibleRange, getVisibleRangeFrame } from 'services/logsFrame';
-import { getQueryRunner } from 'services/panel';
+import { getQueryRunner, getQueryRunnerFromProvider } from 'services/panel';
 import { buildDataQuery } from 'services/query';
 import { syncLogsListPanelHeightFromScene } from 'services/scenes';
 import {
@@ -47,6 +47,8 @@ export const logsFieldExtremesPanelKey = 'logs-field-extremes-panel';
 
 /** The max or min of a numeric field per time bucket, shown in the space of the logs volume. */
 export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPanelState> {
+  private panelDataSub?: Unsubscribable;
+
   constructor(state: Pick<LogsFieldExtremesPanelState, 'aggregation'>) {
     super({ collapsed: getLogsVolumeOption('collapsed'), ...state, key: logsFieldExtremesPanelKey });
     this.addActivationHandler(this.onActivate.bind(this));
@@ -63,11 +65,19 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
   public setAggregation(aggregation: ExtremeAggregation) {
     if (aggregation !== this.state.aggregation) {
       this.setState({ aggregation });
-      this.setPanel();
+      // An inactive panel is built on activation.
+      if (this.isActive) {
+        this.setPanel();
+      }
     }
   }
 
+  private getDataQuery(field: string, expr = this.getQueryExpr(field)) {
+    return buildDataQuery(expr, { legendFormat: `${this.state.aggregation} ${field}` });
+  }
+
   private onActivate() {
+    this._subs.add(() => this.panelDataSub?.unsubscribe());
     // The collapsed option is shared with the logs volume and may have changed while this was inactive.
     this.setState({ collapsed: getLogsVolumeOption('collapsed') });
     this.selectDefaultField();
@@ -95,21 +105,24 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
     }
 
     // The parser and json paths in the query depend on the other field and metadata filters.
-    const rebuildOnFiltersChange = (newFilters: Array<{ key: string }>, prevFilters: Array<{ key: string }>) => {
-      if (!areArraysEqual(newFilters, prevFilters)) {
-        this.setPanel();
-      }
-    };
-    this._subs.add(
-      getFieldsVariable(this).subscribeToState((newState, prevState) =>
-        rebuildOnFiltersChange(newState.filters, prevState.filters)
-      )
-    );
-    this._subs.add(
-      getMetadataVariable(this).subscribeToState((newState, prevState) =>
-        rebuildOnFiltersChange(newState.filters, prevState.filters)
-      )
-    );
+    this._subs.add(getFieldsVariable(this).subscribeToState(() => this.refreshQuery()));
+    this._subs.add(getMetadataVariable(this).subscribeToState(() => this.refreshQuery()));
+  }
+
+  /** Only a changed expression needs a new query, filter values are interpolated by the running query. */
+  public refreshQuery() {
+    const { field, panel } = this.state;
+    const dataProvider = panel?.state.$data;
+    if (!field || !dataProvider) {
+      return;
+    }
+    const runner = getQueryRunnerFromProvider(dataProvider);
+    const expr = this.getQueryExpr(field);
+    if (runner.state.queries[0]?.expr === expr) {
+      return;
+    }
+    runner.setState({ queries: [this.getDataQuery(field, expr)] });
+    runner.runQueries();
   }
 
   private selectDefaultField() {
@@ -218,15 +231,12 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
         })
       )
       .setShowMenuAlways(true)
-      .setData(
-        field && !collapsed
-          ? getQueryRunner([buildDataQuery(this.getQueryExpr(field), { legendFormat: `${aggregation} ${field}` })])
-          : undefined
-      )
+      .setData(field && !collapsed ? getQueryRunner([this.getDataQuery(field)]) : undefined)
       .build();
 
     // New results come without annotations, so they are added each time a query completes.
-    panel.state.$data?.subscribeToState((newState) => {
+    this.panelDataSub?.unsubscribe();
+    this.panelDataSub = panel.state.$data?.subscribeToState((newState) => {
       if (newState.data?.state === LoadingState.Done && !newState.data.annotations?.length) {
         this.applyAnnotations();
       }
