@@ -48,6 +48,7 @@ export const logsFieldExtremesPanelKey = 'logs-field-extremes-panel';
 /** The max or min of a numeric field per time bucket, shown in the space of the logs volume. */
 export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPanelState> {
   private panelDataSub?: Unsubscribable;
+  private panelUnit?: string;
 
   constructor(state: Pick<LogsFieldExtremesPanelState, 'aggregation'>) {
     super({ collapsed: getLogsVolumeOption('collapsed'), ...state, key: logsFieldExtremesPanelKey });
@@ -97,8 +98,8 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
     if (detectedFieldsData) {
       this._subs.add(
         detectedFieldsData.subscribeToState((state) => {
-          if (!this.state.field && state.data?.state === LoadingState.Done && this.selectDefaultField()) {
-            this.setPanel();
+          if (state.data?.state === LoadingState.Done) {
+            this.onDetectedFieldsLoaded();
           }
         })
       );
@@ -107,6 +108,22 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
     // The parser and json paths in the query depend on the other field and metadata filters.
     this._subs.add(getFieldsVariable(this).subscribeToState(() => this.refreshQuery()));
     this._subs.add(getMetadataVariable(this).subscribeToState(() => this.refreshQuery()));
+  }
+
+  /** The parser, json path and type of the field come from the detected fields, which reload with the filters. */
+  public onDetectedFieldsLoaded() {
+    if (!this.state.field) {
+      if (this.selectDefaultField()) {
+        this.setPanel();
+      }
+      return;
+    }
+    // The unit is fixed when the panel is built.
+    if (this.getUnit() !== this.panelUnit) {
+      this.setPanel();
+      return;
+    }
+    this.refreshQuery();
   }
 
   /** Only a changed expression needs a new query, filter values are interpolated by the running query. */
@@ -208,6 +225,8 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
         : t('components.service-scene.logs-volume.field-extremes.title-min', 'Min of {{field}}', { field })
       : t('components.service-scene.logs-volume.field-extremes.title', 'Field extremes');
 
+    this.panelUnit = this.getUnit();
+
     const panel = PanelBuilders.timeseries()
       .setTitle(title)
       .setOption('legend', { calcs: [], displayMode: LegendDisplayMode.List, showLegend: false })
@@ -215,7 +234,7 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
         t('components.service-scene.logs-volume.field-extremes.no-value', 'No numeric values found for this field')
       )
       .setOption('annotations', { multiLane: true })
-      .setUnit(this.getUnit())
+      .setUnit(this.panelUnit)
       .setCustomFieldConfig('drawStyle', DrawStyle.Line)
       .setCustomFieldConfig('fillOpacity', 10)
       .setCustomFieldConfig('lineWidth', 1)

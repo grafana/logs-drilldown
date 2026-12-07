@@ -1,5 +1,5 @@
 import { LogsFieldExtremesPanel } from './LogsFieldExtremesPanel';
-import { buildFieldsQueryString } from 'services/fields';
+import { buildFieldsQueryString, getDetectedFieldType } from 'services/fields';
 import { getQueryRunnerFromProvider } from 'services/panel';
 
 jest.mock('Components/ServiceScene/ServiceScene', () => ({
@@ -53,6 +53,42 @@ describe('LogsFieldExtremesPanel', () => {
 
     expect(extremes.state.aggregation).toBe('min');
     expect(extremes.state.panel).toBeUndefined();
+  });
+
+  describe('onDetectedFieldsLoaded', () => {
+    beforeEach(() => {
+      jest.mocked(getDetectedFieldType).mockReturnValue('int');
+    });
+
+    it('updates the query on the existing panel when the detected fields change the expression', () => {
+      const { extremes, panel, runner } = createExtremes();
+      jest.mocked(buildFieldsQueryString).mockReturnValue(EXPR.replace('| unwrap', '| json | unwrap'));
+
+      extremes.onDetectedFieldsLoaded();
+
+      expect(extremes.state.panel).toBe(panel);
+      expect(runner.state.queries[0].expr).toContain('| json');
+      expect(runner.runQueries).toHaveBeenCalledTimes(1);
+    });
+
+    it('rebuilds the panel when the detected type changes the unit', () => {
+      const { extremes, panel } = createExtremes();
+      jest.mocked(getDetectedFieldType).mockReturnValue('duration');
+
+      extremes.onDetectedFieldsLoaded();
+
+      expect(extremes.state.panel).not.toBe(panel);
+      expect(extremes.state.panel?.state.fieldConfig.defaults.unit).toBe('s');
+    });
+
+    it('keeps the panel when nothing changed', () => {
+      const { extremes, panel, runner } = createExtremes();
+
+      extremes.onDetectedFieldsLoaded();
+
+      expect(extremes.state.panel).toBe(panel);
+      expect(runner.runQueries).not.toHaveBeenCalled();
+    });
   });
 
   describe('refreshQuery', () => {

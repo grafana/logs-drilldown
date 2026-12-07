@@ -122,11 +122,6 @@ const getStyles = (theme: GrafanaTheme2) => {
   return {
     hidden: css({ display: 'none' }),
     container: css({
-      // Override flex layout styles
-      '> div': {
-        gap: 0,
-      },
-
       // Override panel border styles
 
       section: {
