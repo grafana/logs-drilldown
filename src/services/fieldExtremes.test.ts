@@ -6,7 +6,7 @@ import {
   DETECTED_FIELDS_PARSER_NAME,
   DETECTED_FIELDS_TYPE_NAME,
 } from './datasource';
-import { findExtremePoint, getFieldNames, getFieldOptions } from './fieldExtremes';
+import { findExtremePoint, getFieldOptions, getNumericFieldNames } from './fieldExtremes';
 import { getParserEnabled } from './parserToggle';
 
 jest.mock('./parserToggle', () => ({
@@ -59,19 +59,19 @@ const frame = createDataFrame({
   ],
 });
 
-describe('getFieldNames', () => {
+describe('getNumericFieldNames', () => {
   beforeEach(() => {
     jest.mocked(getParserEnabled).mockReturnValue(true);
   });
 
-  it('lists detected numeric fields first and keeps the other fields, without booleans', () => {
-    expect(getFieldNames(frame)).toEqual({ numeric: ['latency', 'size', 'status'], other: ['caller'] });
+  it('lists only the detected numeric fields', () => {
+    expect(getNumericFieldNames(frame)).toEqual(['latency', 'size', 'status']);
   });
 
   it('only offers structured metadata when parsers are disabled', () => {
     jest.mocked(getParserEnabled).mockReturnValue(false);
 
-    expect(getFieldNames(frame)).toEqual({ numeric: ['size'], other: [] });
+    expect(getNumericFieldNames(frame)).toEqual(['size']);
   });
 });
 
@@ -80,11 +80,8 @@ describe('getFieldOptions', () => {
     jest.mocked(getParserEnabled).mockReturnValue(true);
   });
 
-  it('groups numeric fields before the other fields', () => {
-    const options = getFieldOptions(frame);
-
-    expect(options.map((option) => option.value)).toEqual(['latency', 'size', 'status', 'caller']);
-    expect(options[0]?.group).not.toBe(options[3]?.group);
+  it('offers the numeric fields', () => {
+    expect(getFieldOptions(frame).map((option) => option.value)).toEqual(['latency', 'size', 'status']);
   });
 
   it('keeps the selected field available', () => {

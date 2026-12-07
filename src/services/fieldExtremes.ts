@@ -1,5 +1,4 @@
 import { arrayToDataFrame, DataFrame, DataTopic, FieldType } from '@grafana/data';
-import { t } from '@grafana/i18n';
 import { config } from '@grafana/runtime';
 import type { ComboboxOption } from '@grafana/ui';
 
@@ -53,47 +52,40 @@ export function getExtremeValueFrame(time: number, text: string) {
 
 const NUMERIC_TYPES = ['int', 'float', 'duration', 'bytes'];
 
-/** Detected numeric fields first, then every other field since the detected type is only a guess. */
-export function getFieldNames(detectedFieldsFrame: DataFrame | undefined): { numeric: string[]; other: string[] } {
+/** The detected numeric fields, sorted by name. */
+export function getNumericFieldNames(detectedFieldsFrame: DataFrame | undefined): string[] {
   const namesField = getDetectedFieldsNamesField(detectedFieldsFrame);
   const parserField = getDetectedFieldsParserField(detectedFieldsFrame);
   const typesField = getDetectedFieldsTypeField(detectedFieldsFrame);
   const parserEnabled = getParserEnabled();
   const numeric = new Set<string>();
-  const other = new Set<string>();
 
   namesField?.values.forEach((name, index) => {
     const fieldName = String(name);
     if (!fieldName || FIELDS_TO_REMOVE.includes(fieldName)) {
       return;
     }
-    const type = extractFieldTypeFromString(typesField?.values?.[index]);
-    if (type === 'boolean') {
+    if (!NUMERIC_TYPES.includes(extractFieldTypeFromString(typesField?.values?.[index]))) {
       return;
     }
     if (!parserEnabled && extractParserFromString(parserField?.values?.[index] ?? '') !== 'structuredMetadata') {
       return;
     }
-    (NUMERIC_TYPES.includes(type) ? numeric : other).add(fieldName);
+    numeric.add(fieldName);
   });
 
-  return { numeric: [...numeric].sort(), other: [...other].sort() };
+  return [...numeric].sort();
 }
 
 export function getFieldOptions(
   detectedFieldsFrame: DataFrame | undefined,
   selected?: string
 ): Array<ComboboxOption<string>> {
-  const { numeric, other } = getFieldNames(detectedFieldsFrame);
-  if (selected && !numeric.includes(selected) && !other.includes(selected)) {
-    other.push(selected);
+  const names = getNumericFieldNames(detectedFieldsFrame);
+  // Keep the selected field available while the detected fields are loading or have changed.
+  if (selected && !names.includes(selected)) {
+    names.push(selected);
   }
 
-  const numericGroup = t('components.service-scene.logs-volume.field-extremes.group-numeric', 'Numeric fields');
-  const otherGroup = t('components.service-scene.logs-volume.field-extremes.group-other', 'Other fields');
-
-  return [
-    ...numeric.map((name) => ({ group: numericGroup, label: name, value: name })),
-    ...other.map((name) => ({ group: otherGroup, label: name, value: name })),
-  ];
+  return names.map((name) => ({ label: name, value: name }));
 }

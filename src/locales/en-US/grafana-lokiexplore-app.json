@@ -752,8 +752,6 @@
           "annotation-max": "Max: {{value}}",
           "annotation-min": "Min: {{value}}",
           "aria-label-field": "Numeric field",
-          "group-numeric": "Numeric fields",
-          "group-other": "Other fields",
           "label-field": "Field",
           "no-value": "No numeric values found for this field",
           "placeholder": "Select a numeric field",

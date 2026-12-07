@@ -6,7 +6,7 @@ import { SceneComponentProps, sceneGraph, SceneObjectBase, SceneObjectState } fr
 import { RadioButtonGroup } from '@grafana/ui';
 
 import { getDetectedFieldsFrame, ServiceScene } from 'Components/ServiceScene/ServiceScene';
-import { getFieldNames } from 'services/fieldExtremes';
+import { getNumericFieldNames } from 'services/fieldExtremes';
 
 export type LogsVolumeView = 'max' | 'min' | 'volume';
 
@@ -44,7 +44,7 @@ export class LogsVolumeViewSwitch extends SceneObjectBase<LogsVolumeViewSwitchSt
   }
 
   private updateAvailability() {
-    this.setState({ hasNumericFields: getFieldNames(getDetectedFieldsFrame(this)).numeric.length > 0 });
+    this.setState({ hasNumericFields: getNumericFieldNames(getDetectedFieldsFrame(this)).length > 0 });
   }
 
   public onChange = (view: LogsVolumeView) => {

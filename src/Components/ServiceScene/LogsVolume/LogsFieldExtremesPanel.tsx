@@ -19,7 +19,7 @@ import { LogsFieldExtremesActions } from './LogsFieldExtremesActions';
 import { LogsVolumeViewSwitch } from './LogsVolumeViewSwitch';
 import { getPanelWrapperStyles, PanelMenu } from 'Components/Panels/PanelMenu';
 import { getDetectedFieldsFrame, ServiceScene } from 'Components/ServiceScene/ServiceScene';
-import { findExtremePoint, getExtremeValueFrame, getFieldNames } from 'services/fieldExtremes';
+import { findExtremePoint, getExtremeValueFrame, getNumericFieldNames } from 'services/fieldExtremes';
 import { buildFieldsQueryString, getDetectedFieldType } from 'services/fields';
 import { getSeriesVisibleRange, getVisibleRangeFrame } from 'services/logsFrame';
 import { getQueryRunner, getQueryRunnerFromProvider } from 'services/panel';
@@ -147,10 +147,10 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
     if (this.state.field) {
       return false;
     }
-    const { numeric, other } = getFieldNames(getDetectedFieldsFrame(this));
+    const numeric = getNumericFieldNames(getDetectedFieldsFrame(this));
     const stored = getLogsFieldExtremesField(this);
     // Prefer the remembered field, otherwise the first detected numeric one.
-    const field = [...numeric, ...other].find((name) => name === stored) ?? numeric[0];
+    const field = numeric.find((name) => name === stored) ?? numeric[0];
     if (!field) {
       return false;
     }
