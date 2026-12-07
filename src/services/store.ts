@@ -388,6 +388,23 @@ export function setLogsVolumeAggregateBy(sceneRef: SceneObject, value: string | 
   localStorage.setItem(key, value);
 }
 
+function getLogsVolumeViewKey(sceneRef: SceneObject) {
+  return `${pluginJson.id}.${getExplorationPrefix(sceneRef)}.logsVolume.view`;
+}
+
+export function getLogsVolumeView(sceneRef: SceneObject) {
+  return localStorage.getItem(getLogsVolumeViewKey(sceneRef));
+}
+
+export function setLogsVolumeView(sceneRef: SceneObject, value: string | undefined) {
+  const key = getLogsVolumeViewKey(sceneRef);
+  if (value === undefined) {
+    localStorage.removeItem(key);
+    return;
+  }
+  localStorage.setItem(key, value);
+}
+
 function getLogsFieldExtremesFieldKey(sceneRef: SceneObject) {
   return `${pluginJson.id}.${getExplorationPrefix(sceneRef)}.logsVolume.fieldExtremesField`;
 }

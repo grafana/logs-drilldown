@@ -25,7 +25,12 @@ import { getSeriesVisibleRange, getVisibleRangeFrame } from 'services/logsFrame'
 import { getQueryRunner } from 'services/panel';
 import { buildDataQuery } from 'services/query';
 import { syncLogsListPanelHeightFromScene } from 'services/scenes';
-import { getLogsFieldExtremesField, setLogsFieldExtremesField } from 'services/store';
+import {
+  getLogsFieldExtremesField,
+  getLogsVolumeOption,
+  setLogsFieldExtremesField,
+  setLogsVolumeOption,
+} from 'services/store';
 import { getFieldsVariable, getJSONFieldsVariable, getMetadataVariable } from 'services/variableGetters';
 import { UnwrapRangeAggregation } from 'services/variables';
 
@@ -43,7 +48,7 @@ export const logsFieldExtremesPanelKey = 'logs-field-extremes-panel';
 /** The max or min of a numeric field per time bucket, shown in the space of the logs volume. */
 export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPanelState> {
   constructor(state: Pick<LogsFieldExtremesPanelState, 'aggregation'>) {
-    super({ collapsed: false, ...state, key: logsFieldExtremesPanelKey });
+    super({ collapsed: getLogsVolumeOption('collapsed'), ...state, key: logsFieldExtremesPanelKey });
     this.addActivationHandler(this.onActivate.bind(this));
   }
 
@@ -63,6 +68,8 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
   }
 
   private onActivate() {
+    // The collapsed option is shared with the logs volume and may have changed while this was inactive.
+    this.setState({ collapsed: getLogsVolumeOption('collapsed') });
     this.selectDefaultField();
     this.setPanel();
 
@@ -170,6 +177,7 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
   }
 
   private onCollapsedChange(isCollapsed: boolean) {
+    setLogsVolumeOption('collapsed', isCollapsed ? 'true' : undefined);
     this.setState({ collapsed: isCollapsed });
     this.setPanel();
     syncLogsListPanelHeightFromScene(sceneGraph.getAncestor(this, ServiceScene));

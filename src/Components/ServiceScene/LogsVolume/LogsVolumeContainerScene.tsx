@@ -15,10 +15,16 @@ import { useStyles2 } from '@grafana/ui';
 
 import { LogsFieldExtremesPanel } from './LogsFieldExtremesPanel';
 import { LogsVolumePanel } from './LogsVolumePanel';
-import { ChangeLogsVolumeViewEvent, LogsVolumeView, LogsVolumeViewSwitch } from './LogsVolumeViewSwitch';
+import {
+  ChangeLogsVolumeViewEvent,
+  isLogsVolumeView,
+  LogsVolumeView,
+  LogsVolumeViewSwitch,
+} from './LogsVolumeViewSwitch';
 import { ServiceScene } from 'Components/ServiceScene/ServiceScene';
 import { reportAppInteraction, USER_EVENTS_ACTIONS, USER_EVENTS_PAGES } from 'services/analytics';
 import { syncLogsListPanelHeightFromScene } from 'services/scenes';
+import { getLogsVolumeView, setLogsVolumeView } from 'services/store';
 
 export interface LogsVolumeContainerSceneState extends SceneObjectState {
   body?: SceneFlexLayout;
@@ -44,6 +50,14 @@ export class LogsVolumeContainerScene extends SceneObjectBase<LogsVolumeContaine
       }
     }
     this.setState({ view });
+    setLogsVolumeView(this, view === 'volume' ? undefined : view);
+    if (view === 'volume') {
+      // The collapsed option may have changed while the volume was hidden.
+      const volumePanel = sceneGraph.findObject(this, (obj) => obj instanceof LogsVolumePanel);
+      if (volumePanel instanceof LogsVolumePanel) {
+        volumePanel.syncCollapsed();
+      }
+    }
     sceneGraph
       .findAllObjects(this, (obj) => obj instanceof LogsVolumeViewSwitch)
       .forEach((viewSwitch) => {
@@ -61,8 +75,17 @@ export class LogsVolumeContainerScene extends SceneObjectBase<LogsVolumeContaine
     );
   }
 
+  private restoreView() {
+    const stored = getLogsVolumeView(this);
+    if (this.state.view !== 'volume' || !isLogsVolumeView(stored) || stored === 'volume') {
+      return;
+    }
+    this.setState({ extremes: new LogsFieldExtremesPanel({ aggregation: stored }), view: stored });
+  }
+
   private onActivate() {
     this._subs.add(this.subscribeToEvent(ChangeLogsVolumeViewEvent, (event) => this.onViewChange(event.view)));
+    this.restoreView();
 
     this.setState({
       body: new SceneFlexLayout({

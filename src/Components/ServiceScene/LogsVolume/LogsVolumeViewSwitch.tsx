@@ -10,6 +10,10 @@ import { getFieldNames } from 'services/fieldExtremes';
 
 export type LogsVolumeView = 'max' | 'min' | 'volume';
 
+export function isLogsVolumeView(value: string | null): value is LogsVolumeView {
+  return value === 'max' || value === 'min' || value === 'volume';
+}
+
 export class ChangeLogsVolumeViewEvent extends BusEventBase {
   constructor(public view: LogsVolumeView) {
     super();
