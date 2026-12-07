@@ -105,8 +105,9 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
       );
     }
 
-    // The parser and json paths in the query depend on the other field and metadata filters.
+    // The parser and json paths in the query depend on the other field, json field and metadata filters.
     this._subs.add(getFieldsVariable(this).subscribeToState(() => this.refreshQuery()));
+    this._subs.add(getJSONFieldsVariable(this).subscribeToState(() => this.refreshQuery()));
     this._subs.add(getMetadataVariable(this).subscribeToState(() => this.refreshQuery()));
   }
 
