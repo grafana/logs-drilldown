@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "불러올 저장된 검색이 없습니다.",
-        "button-tooltip": "저장된 검색 불러오기",
-        "saved-query-button-tooltip": "저장된 쿼리 불러오기"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "표시할 저장된 검색이 없습니다.",
-        "modal-title": "이전에 저장된 검색 불러오기",
+        "empty": "",
+        "modal-title": "",
         "remove": "제거",
         "select": "선택"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Loki 쿼리를 선택하세요."
       },
       "save-search-button": {
-        "button-tooltip": "검색 저장",
-        "button-tooltip-saved-queries": "저장된 쿼리에 저장"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "동일한 쿼리로 이전에 저장된 검색이 있음: {{title}}",
+        "already-exists-alert": "",
         "cancel": "취소",
         "close": "닫기",
         "description": "설명",
-        "error": "이 검색을 저장하는 동안 예기치 않은 오류가 발생했습니다.",
-        "modal-alert": "저장된 검색은 브라우저에 로컬로 저장되며 이 기기에서만 사용할 수 있습니다.",
-        "modal-title": "현재 검색 저장",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "저장",
-        "success": "검색이 성공적으로 저장되었습니다.",
+        "success": "",
         "title": "제목",
         "title-success": "성공"
       }
@@ -420,6 +420,7 @@
           "tooltip-clear-line-filter": "줄 필터 초기화"
         },
         "no-matching-labels-scene": {
+          "ask-assistant": "",
           "clear-filters": "필터 초기화",
           "title": "이 필터와 일치하는 {{type}}이(가) 없습니다."
         },
@@ -725,6 +726,7 @@
         }
       },
       "logs-panel-error": {
+        "ask-assistant": "",
         "clear-filters": "필터 초기화",
         "default": "오류 발생"
       },

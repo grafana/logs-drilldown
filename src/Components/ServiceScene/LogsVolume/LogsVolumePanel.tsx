@@ -29,6 +29,7 @@ import {
   useStyles2,
 } from '@grafana/ui';
 
+import { LogsVolumeViewSwitch } from './LogsVolumeViewSwitch';
 import { LevelsVariableScene } from 'Components/IndexScene/LevelsVariableScene';
 import { getPanelWrapperStyles, PanelMenu } from 'Components/Panels/PanelMenu';
 import { AddFilterEvent } from 'Components/ServiceScene/Breakdowns/AddToFiltersButton';
@@ -304,6 +305,12 @@ export class LogsVolumePanel extends SceneObjectBase<LogsVolumePanelState> {
     return serviceScene.state.totalLogsCount;
   };
 
+  public syncCollapsed() {
+    if (this.state.panel && this.state.panel.state.collapsed !== getLogsVolumeOption('collapsed')) {
+      this.setPanel();
+    }
+  }
+
   private setCollapsed(collapsed: boolean | undefined) {
     setLogsVolumeOption('collapsed', collapsed ? 'true' : undefined);
     this.setPanel();
@@ -335,6 +342,7 @@ export class LogsVolumePanel extends SceneObjectBase<LogsVolumePanelState> {
       .setHeaderActions(
         new LogsVolumeActions({
           aggregateBy: this.state.aggregateBy,
+          viewSwitch: new LogsVolumeViewSwitch({ view: 'volume' }),
           onAggregateByChange: (field) => this.setAggregateBy(field),
         })
       )

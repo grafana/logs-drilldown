@@ -39,7 +39,8 @@ export function requestSupportsSharding(request: SceneDataQueryRequest) {
     return false;
   }
   for (let i = 0; i < request.targets.length; i++) {
-    if (request.targets[i].expr?.includes('avg_over_time')) {
+    const expr = request.targets[i].expr ?? '';
+    if (expr.includes('avg_over_time') || expr.includes('min_over_time') || expr.includes('max_over_time')) {
       return false;
     }
   }

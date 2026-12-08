@@ -5,7 +5,13 @@ import { SceneObject } from '@grafana/scenes';
 
 import { plugin } from '../module';
 import { isEmbeddedLogs } from './extensions/embedding';
-import { getDefaultDatasourceUid, getExpandedLogsView, getLogsVisualizationType } from './store';
+import {
+  getDefaultDatasourceUid,
+  getExpandedLogsView,
+  getLogsVisualizationType,
+  getLogsVolumeView,
+  setLogsVolumeView,
+} from './store';
 import pluginJson from 'plugin.json';
 
 jest.mock('../module', () => ({ plugin: { meta: { jsonData: {} } } }));
@@ -19,6 +25,14 @@ jest.mock('@grafana/plugin-compat/datasources', () => ({
 
 jest.mock('./extensions/embedding', () => ({
   isEmbeddedLogs: jest.fn(),
+}));
+
+jest.mock('./routing', () => ({
+  getRouteParams: jest.fn(() => ({ labelName: 'service_name', labelValue: 'svc' })),
+}));
+
+jest.mock('./variableGetters', () => ({
+  getDataSourceName: jest.fn(() => 'loki'),
 }));
 
 jest.mock('./logger', () => ({
@@ -205,5 +219,25 @@ describe('getExpandedLogsView', () => {
       localStorage.setItem(EMBEDDED_KEY, 'true');
       expect(getExpandedLogsView(sceneRef)).toBe(true);
     });
+  });
+});
+
+describe('logs volume view', () => {
+  const sceneRef = {} as SceneObject;
+
+  beforeEach(() => {
+    localStorage.clear();
+    jest.mocked(isEmbeddedLogs).mockReturnValue(false);
+  });
+
+  it('returns null when nothing is stored', () => {
+    expect(getLogsVolumeView(sceneRef)).toBeNull();
+  });
+
+  it('stores and clears the selected view', () => {
+    setLogsVolumeView(sceneRef, 'max');
+    expect(getLogsVolumeView(sceneRef)).toBe('max');
+    setLogsVolumeView(sceneRef, undefined);
+    expect(getLogsVolumeView(sceneRef)).toBeNull();
   });
 });

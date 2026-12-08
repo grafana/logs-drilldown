@@ -346,13 +346,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "No saved searches to load",
-        "button-tooltip": "Load saved search",
-        "saved-query-button-tooltip": "Load Saved query"
+        "button-no-search-tooltip": "No saved queries",
+        "button-tooltip": "Use saved query",
+        "saved-query-button-tooltip": "Use saved query"
       },
       "load-search-modal": {
-        "empty": "No saved searches to display.",
-        "modal-title": "Load a previously saved search",
+        "empty": "No saved queries to display.",
+        "modal-title": "Saved queries",
         "remove": "Remove",
         "select": "Select"
       },
@@ -361,19 +361,19 @@
         "load-type-error": "Please select a Loki query."
       },
       "save-search-button": {
-        "button-tooltip": "Save search",
-        "button-tooltip-saved-queries": "Save in Saved queries"
+        "button-tooltip": "Save query",
+        "button-tooltip-saved-queries": "Save query"
       },
       "save-search-modal": {
-        "already-exists-alert": "There is a previously saved search with the same query: {{title}}",
+        "already-exists-alert": "There is a previously saved query with the same expression: {{title}}",
         "cancel": "Cancel",
         "close": "Close",
         "description": "Description",
-        "error": "Unexpected error saving this search.",
-        "modal-alert": "Saved searches are stored locally in your browser and will only be available on this device.",
-        "modal-title": "Save current search",
+        "error": "Unexpected error saving this query.",
+        "modal-alert": "Saved queries are stored locally in your browser and will only be available on this device.",
+        "modal-title": "Save query",
         "save": "Save",
-        "success": "Search successfully saved.",
+        "success": "Query successfully saved.",
         "title": "Title",
         "title-success": "Success"
       }
@@ -458,6 +458,7 @@
           "tooltip-clear-line-filter": "Clear line filter"
         },
         "no-matching-labels-scene": {
+          "ask-assistant": "Ask Grafana Assistant",
           "clear-filters": "Clear filters",
           "title": "No {{type}} match these filters."
         },
@@ -763,6 +764,7 @@
         }
       },
       "logs-panel-error": {
+        "ask-assistant": "Ask Grafana Assistant",
         "clear-filters": "Clear filters",
         "default": "An error occurred"
       },
@@ -786,6 +788,17 @@
         "view-details": "View details"
       },
       "logs-volume": {
+        "field-extremes": {
+          "annotation-max": "Max: {{value}}",
+          "annotation-min": "Min: {{value}}",
+          "aria-label-field": "Numeric field",
+          "label-field": "Field",
+          "no-value": "No numeric values found for this field",
+          "placeholder": "Select a numeric field",
+          "title": "Field extremes",
+          "title-max": "Max of {{field}}",
+          "title-min": "Min of {{field}}"
+        },
         "logs-volume-actions": {
           "aria-label-group-by": "Group log volume by field",
           "group-fields": "Other fields",
@@ -794,6 +807,15 @@
         "logs-volume-panel": {
           "title": "Log volume",
           "title-with-count": "Log volume ({{formattedCount}})"
+        },
+        "view-switch": {
+          "aria-label": "Logs volume view",
+          "description-max": "Highest value of a field over time",
+          "description-min": "Lowest value of a field over time",
+          "description-volume": "Number of logs over time",
+          "max": "Max",
+          "min": "Min",
+          "volume": "Volume"
         }
       },
       "text-loading": "Loading..."

@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "読み込める保存済みの検索はありません",
-        "button-tooltip": "保存済みの検索を読み込む",
-        "saved-query-button-tooltip": "保存済みクエリを読み込む"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "表示できる保存済みの検索はありません。",
-        "modal-title": "以前に保存済みの検索を読み込む",
+        "empty": "",
+        "modal-title": "",
         "remove": "削除",
         "select": "選択"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Lokiクエリを選択してください。"
       },
       "save-search-button": {
-        "button-tooltip": "検索を保存",
-        "button-tooltip-saved-queries": "保存済みクエリに保存"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "同じクエリで以前に保存済みの検索があります：{{title}}",
+        "already-exists-alert": "",
         "cancel": "キャンセル",
         "close": "閉じる",
         "description": "説明",
-        "error": "この検索の保存中に予期しないエラーが発生しました。",
-        "modal-alert": "保存済みの検索はブラウザにローカル保存され、このデバイスでのみ利用できます。",
-        "modal-title": "現在の検索を保存",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "保存",
-        "success": "検索を保存しました。",
+        "success": "",
         "title": "タイトル",
         "title-success": "成功"
       }
@@ -420,6 +420,7 @@
           "tooltip-clear-line-filter": "行フィルターをクリア"
         },
         "no-matching-labels-scene": {
+          "ask-assistant": "",
           "clear-filters": "フィルターをクリア",
           "title": "これらのフィルターに一致する{{type}}はありません。"
         },
@@ -725,6 +726,7 @@
         }
       },
       "logs-panel-error": {
+        "ask-assistant": "",
         "clear-filters": "フィルターをクリア",
         "default": "エラーが発生しました"
       },

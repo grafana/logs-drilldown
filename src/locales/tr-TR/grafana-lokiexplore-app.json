@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "Yüklenecek kayıtlı arama yok",
-        "button-tooltip": "Kayıtlı aramayı yükle",
-        "saved-query-button-tooltip": "Kayıtlı sorguyu yükle"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "Gösterilecek kayıtlı arama yok.",
-        "modal-title": "Önceden kaydedilmiş bir aramayı yükleyin",
+        "empty": "",
+        "modal-title": "",
         "remove": "Kaldır",
         "select": "Seçin"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Lütfen bir Loki sorgusu seçin."
       },
       "save-search-button": {
-        "button-tooltip": "Aramayı kaydet",
-        "button-tooltip-saved-queries": "Kayıtlı sorgulara kaydet"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "Aynı sorguya sahip, daha önceden kaydedilmiş bir arama var: {{title}}",
+        "already-exists-alert": "",
         "cancel": "İptal et",
         "close": "Kapat",
         "description": "Açıklama",
-        "error": "Bu arama kaydedilirken beklenmeyen bir hata oluştu.",
-        "modal-alert": "Kayıtlı aramalar tarayıcınızda yerel olarak depolanır ve yalnızca bu cihazda kullanılabilir.",
-        "modal-title": "Mevcut aramayı kaydet",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "Kaydet",
-        "success": "Arama başarıyla kaydedildi.",
+        "success": "",
         "title": "Başlık",
         "title-success": "Başarılı"
       }
@@ -420,6 +420,7 @@
           "tooltip-clear-line-filter": "Satır filtresini temizle"
         },
         "no-matching-labels-scene": {
+          "ask-assistant": "",
           "clear-filters": "Filtreleri temizle",
           "title": "Bu filtrelerle eşleşen {{type}} yok."
         },
@@ -725,6 +726,7 @@
         }
       },
       "logs-panel-error": {
+        "ask-assistant": "",
         "clear-filters": "Filtreleri temizle",
         "default": "Bir hata oluştu"
       },

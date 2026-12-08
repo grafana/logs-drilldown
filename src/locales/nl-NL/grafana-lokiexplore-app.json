@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "Geen opgeslagen zoekopdrachten om te laden",
-        "button-tooltip": "Opgeslagen zoekopdracht laden",
-        "saved-query-button-tooltip": "Opgeslagen query laden"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "Geen opgeslagen zoekopdrachten om weer te geven.",
-        "modal-title": "Een eerder opgeslagen zoekopdracht laden",
+        "empty": "",
+        "modal-title": "",
         "remove": "Verwijderen",
         "select": "Selecteren"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Selecteer een Loki-query."
       },
       "save-search-button": {
-        "button-tooltip": "Zoekopdracht opslaan",
-        "button-tooltip-saved-queries": "Opslaan in Opgeslagen query's"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "Er is al een eerder opgeslagen zoekopdracht met dezelfde zoekterm: {{title}}",
+        "already-exists-alert": "",
         "cancel": "Annuleren",
         "close": "Sluiten",
         "description": "Beschrijving",
-        "error": "Er is een onverwachte fout opgetreden bij het opslaan van deze zoekopdracht.",
-        "modal-alert": "Opgeslagen zoekopdrachten worden lokaal in je browser bewaard en zijn alleen op dit apparaat beschikbaar.",
-        "modal-title": "Huidige zoekopdracht opslaan",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "Opslaan",
-        "success": "Zoekopdracht is opgeslagen.",
+        "success": "",
         "title": "Titel",
         "title-success": "Succes"
       }
@@ -420,6 +420,7 @@
           "tooltip-clear-line-filter": "Regelfilter wissen"
         },
         "no-matching-labels-scene": {
+          "ask-assistant": "",
           "clear-filters": "Filters wissen",
           "title": "Er zijn geen {{type}} die aan deze filters voldoen."
         },
@@ -725,6 +726,7 @@
         }
       },
       "logs-panel-error": {
+        "ask-assistant": "",
         "clear-filters": "Filters wissen",
         "default": "Er is een fout opgetreden"
       },

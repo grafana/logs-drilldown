@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "Inga sparade sökningar att läsa in",
-        "button-tooltip": "Läs in sparad sökning",
-        "saved-query-button-tooltip": "Läs in sparad fråga"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "Inga sparade sökningar att visa.",
-        "modal-title": "Läs in en tidigare sparad sökning",
+        "empty": "",
+        "modal-title": "",
         "remove": "Ta bort",
         "select": "Välj"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Välj en Loki-sökfråga."
       },
       "save-search-button": {
-        "button-tooltip": "Spara sökning",
-        "button-tooltip-saved-queries": "Spara i Sparade frågor"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "Det finns en tidigare sparad sökning med samma fråga: {{title}}",
+        "already-exists-alert": "",
         "cancel": "Avbryt",
         "close": "Stäng",
         "description": "Beskrivning",
-        "error": "Ett oväntat fel uppstod när denna sökning skulle sparas.",
-        "modal-alert": "Sparade sökningar lagras lokalt i din webbläsare och kommer endast att vara tillgängliga på den här enheten.",
-        "modal-title": "Spara aktuell sökning",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "Spara",
-        "success": "Sökningen har sparats.",
+        "success": "",
         "title": "Titel",
         "title-success": "Lyckades"
       }
@@ -420,6 +420,7 @@
           "tooltip-clear-line-filter": "Rensa radfilter"
         },
         "no-matching-labels-scene": {
+          "ask-assistant": "",
           "clear-filters": "Rensa filter",
           "title": "Inga {{type}} matchar dessa filter."
         },
@@ -725,6 +726,7 @@
         }
       },
       "logs-panel-error": {
+        "ask-assistant": "",
         "clear-filters": "Rensa filter",
         "default": "Ett fel har uppstått"
       },

@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "Žádná uložená vyhledávání k načtení",
-        "button-tooltip": "Načíst uložené vyhledávání",
-        "saved-query-button-tooltip": "Načíst uložený dotaz"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "Žádná uložená vyhledávání k zobrazení.",
-        "modal-title": "Načíst dříve uložené vyhledávání",
+        "empty": "",
+        "modal-title": "",
         "remove": "Odebrat",
         "select": "Vybrat"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Vyberte dotaz Loki."
       },
       "save-search-button": {
-        "button-tooltip": "Uložit vyhledávání",
-        "button-tooltip-saved-queries": "Uložit do uložených dotazů"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "Existuje dříve uložené vyhledávání se stejným dotazem: {{title}}",
+        "already-exists-alert": "",
         "cancel": "Zrušit",
         "close": "Zavřít",
         "description": "Popis",
-        "error": "Při ukládání tohoto vyhledávání došlo k neočekávané chybě.",
-        "modal-alert": "Uložená vyhledávání se ukládají místně do vašeho prohlížeče a budou k dispozici pouze na tomto zařízení.",
-        "modal-title": "Uložit současné vyhledávání",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "Uložit",
-        "success": "Vyhledávání bylo úspěšně uloženo.",
+        "success": "",
         "title": "Název",
         "title-success": "Úspěch"
       }
@@ -420,6 +420,7 @@
           "tooltip-clear-line-filter": "Vymazat filtr řádků"
         },
         "no-matching-labels-scene": {
+          "ask-assistant": "",
           "clear-filters": "Vymazat filtry",
           "title": "Těmto filtrům neodpovídají žádné {{type}}."
         },
@@ -725,6 +726,7 @@
         }
       },
       "logs-panel-error": {
+        "ask-assistant": "",
         "clear-filters": "Vymazat filtry",
         "default": "Došlo k chybě"
       },

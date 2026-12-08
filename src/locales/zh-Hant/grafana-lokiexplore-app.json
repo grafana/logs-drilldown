@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "沒有要載入的已儲存搜尋結果",
-        "button-tooltip": "載入已儲存的搜尋",
-        "saved-query-button-tooltip": "載入已儲存的查詢"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "沒有要顯示的已儲存搜尋結果。",
-        "modal-title": "載入先前已儲存的搜尋",
+        "empty": "",
+        "modal-title": "",
         "remove": "移除",
         "select": "選取"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "請選擇一個 Loki 查詢。"
       },
       "save-search-button": {
-        "button-tooltip": "儲存搜尋結果",
-        "button-tooltip-saved-queries": "儲存在「已儲存的查詢」中"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "之前已儲存了一個具有相同查詢的搜尋：{{title}}",
+        "already-exists-alert": "",
         "cancel": "取消",
         "close": "關閉",
         "description": "描述",
-        "error": "儲存此搜尋時發生未預期的錯誤。",
-        "modal-alert": "已儲存的搜尋會儲存在瀏覽器的本機資料中，且僅能在此裝置上使用。",
-        "modal-title": "儲存目前的搜尋結果",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "儲存",
-        "success": "搜尋已成功儲存。",
+        "success": "",
         "title": "標題",
         "title-success": "成功"
       }
@@ -420,6 +420,7 @@
           "tooltip-clear-line-filter": "清除行篩選條件"
         },
         "no-matching-labels-scene": {
+          "ask-assistant": "",
           "clear-filters": "清除篩選條件",
           "title": "沒有符合這些篩選條件的 {{type}}。"
         },
@@ -725,6 +726,7 @@
         }
       },
       "logs-panel-error": {
+        "ask-assistant": "",
         "clear-filters": "清除篩選條件",
         "default": "發生錯誤"
       },

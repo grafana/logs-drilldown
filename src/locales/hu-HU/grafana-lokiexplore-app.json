@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "Nincsenek betölthető mentett keresések",
-        "button-tooltip": "Mentett keresés betöltése",
-        "saved-query-button-tooltip": "Mentett lekérdezés betöltése"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "Nincsenek megjeleníthető mentett keresések.",
-        "modal-title": "Korábban mentett keresés betöltése",
+        "empty": "",
+        "modal-title": "",
         "remove": "Eltávolítás",
         "select": "Kiválasztás"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Válasszon egy Loki-lekérdezést."
       },
       "save-search-button": {
-        "button-tooltip": "Keresés mentése",
-        "button-tooltip-saved-queries": "Mentés a mentett lekérdezések közé"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "Már létezik egy korábban mentett keresés ugyanezzel a lekérdezéssel: {{title}}",
+        "already-exists-alert": "",
         "cancel": "Mégse",
         "close": "Bezárás",
         "description": "Leírás",
-        "error": "Váratlan hiba történt a keresés mentése közben.",
-        "modal-alert": "A mentett kereséseket a böngésző helyileg tárolja, így azok csak ezen az eszközön lesznek elérhetőek.",
-        "modal-title": "Aktuális keresés mentése",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "Mentés",
-        "success": "Keresés sikeresen mentve.",
+        "success": "",
         "title": "Cím",
         "title-success": "Sikerült"
       }
@@ -420,6 +420,7 @@
           "tooltip-clear-line-filter": "Sorszűrő törlése"
         },
         "no-matching-labels-scene": {
+          "ask-assistant": "",
           "clear-filters": "Szűrők törlése",
           "title": "Egyetlen {{type}} sem felel meg ezeknek a szűrőknek."
         },
@@ -725,6 +726,7 @@
         }
       },
       "logs-panel-error": {
+        "ask-assistant": "",
         "clear-filters": "Szűrők törlése",
         "default": "Hiba történt"
       },

@@ -308,13 +308,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "No hay búsquedas guardadas para cargar.",
-        "button-tooltip": "Cargar una búsqueda guardada",
-        "saved-query-button-tooltip": "Cargar una consulta guardada"
+        "button-no-search-tooltip": "",
+        "button-tooltip": "",
+        "saved-query-button-tooltip": ""
       },
       "load-search-modal": {
-        "empty": "No hay búsquedas guardadas que mostrar.",
-        "modal-title": "Cargar una búsqueda guardada anteriormente",
+        "empty": "",
+        "modal-title": "",
         "remove": "Eliminar",
         "select": "Seleccionar"
       },
@@ -323,19 +323,19 @@
         "load-type-error": "Selecciona una consulta de Loki."
       },
       "save-search-button": {
-        "button-tooltip": "Guardar búsqueda",
-        "button-tooltip-saved-queries": "Guardar en Consultas guardadas"
+        "button-tooltip": "",
+        "button-tooltip-saved-queries": ""
       },
       "save-search-modal": {
-        "already-exists-alert": "Hay una búsqueda guardada anteriormente con la misma consulta: {{title}}",
+        "already-exists-alert": "",
         "cancel": "Cancelar",
         "close": "Cerrar",
         "description": "Descripción",
-        "error": "Se ha producido un error inesperado al guardar esta búsqueda.",
-        "modal-alert": "Las búsquedas guardadas se almacenan localmente en tu navegador y solo estarán disponibles en este dispositivo.",
-        "modal-title": "Guardar búsqueda actual",
+        "error": "",
+        "modal-alert": "",
+        "modal-title": "",
         "save": "Guardar",
-        "success": "Búsqueda guardada correctamente.",
+        "success": "",
         "title": "Título",
         "title-success": "Completado con éxito"
       }
@@ -420,6 +420,7 @@
           "tooltip-clear-line-filter": "Borrar filtro de línea"
         },
         "no-matching-labels-scene": {
+          "ask-assistant": "",
           "clear-filters": "Borrar filtros",
           "title": "Ningún {{type}} coincide con estos filtros."
         },
@@ -725,6 +726,7 @@
         }
       },
       "logs-panel-error": {
+        "ask-assistant": "",
         "clear-filters": "Borrar filtros",
         "default": "Se ha producido un error"
       },
