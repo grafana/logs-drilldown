@@ -77,6 +77,10 @@ export const testIds = {
       `data-testid service-selection-${encodeURIComponent(labelName)}:${encodeURIComponent(labelValue)}`,
   },
 
+  logsVolume: {
+    fieldSelect: 'data-testid logs-volume-field-select',
+    viewSwitch: 'data-testid logs-volume-view-switch',
+  },
   logsPanelHeader: {
     header: 'data-testid Panel header Logs',
     radio: 'data-testid radio-button',
