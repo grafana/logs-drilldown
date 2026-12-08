@@ -105,10 +105,18 @@ test.describe('Panels and links', () => {
     const infoPanel = page.getByTestId('data-testid Panel header info');
     const errorPanel = page.getByTestId('data-testid Panel header error');
 
-    const debugLegend = page.getByTestId('data-testid VizLegend series debug').getByRole('button', { name: 'debug' });
-    const warnLegend = page.getByTestId('data-testid VizLegend series warn').getByRole('button', { name: 'warn' });
-    const infoLegend = page.getByTestId('data-testid VizLegend series info').getByRole('button', { name: 'info' });
-    const errorLegend = page.getByTestId('data-testid VizLegend series error').getByRole('button', { name: 'error' });
+    const debugLegend = page
+      .getByTestId('data-testid VizLegend series debug')
+      .getByRole('button', { name: 'debug', exact: true });
+    const warnLegend = page
+      .getByTestId('data-testid VizLegend series warn')
+      .getByRole('button', { name: 'warn', exact: true });
+    const infoLegend = page
+      .getByTestId('data-testid VizLegend series info')
+      .getByRole('button', { name: 'info', exact: true });
+    const errorLegend = page
+      .getByTestId('data-testid VizLegend series error')
+      .getByRole('button', { name: 'error', exact: true });
 
     async function assertAllLevelsAreVisible() {
       // Assert the value panels are visible
