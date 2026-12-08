@@ -168,6 +168,26 @@ describe('runShardSplitQuery()', () => {
     });
   });
 
+  test('Forwards partial responses when shard splitting is not supported', async () => {
+    jest.mocked(datasource.languageProvider.fetchLabelValues).mockResolvedValue([]);
+    const { metricFrameA } = getMockFrames();
+    jest
+      .spyOn(datasource, 'query')
+      .mockReturnValue(
+        of(
+          { data: [metricFrameA], state: LoadingState.Streaming },
+          { data: [metricFrameA], state: LoadingState.Streaming },
+          { data: [metricFrameA], state: LoadingState.Done }
+        )
+      );
+
+    await expect(runShardSplitQuery(datasource, request)).toEmitValuesWith((response: DataQueryResponse[]) => {
+      expect(response.map((r) => r.state)).toEqual([LoadingState.Streaming, LoadingState.Streaming, LoadingState.Done]);
+      // @ts-expect-error
+      expect(datasource.runQuery).not.toHaveBeenCalled();
+    });
+  });
+
   test('Failed requests have loading state Error', async () => {
     jest.mocked(datasource.languageProvider.fetchLabelValues).mockResolvedValue(['1']);
     jest

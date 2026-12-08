@@ -210,7 +210,7 @@ function splitQueriesByStreamShard(
   const runNonSplitRequest = (subscriber: Subscriber<DataQueryResponse>) => {
     subquerySubscription = datasource.query(request).subscribe({
       complete: () => {
-        subscriber.next(mergedResponse);
+        subscriber.complete();
       },
       error: (error: unknown) => {
         logger.error(error, { msg: 'runNonSplitRequest subscription error' });
@@ -218,6 +218,7 @@ function splitQueriesByStreamShard(
       },
       next: (partialResponse: DataQueryResponse) => {
         mergedResponse = partialResponse;
+        subscriber.next(partialResponse);
       },
     });
   };
