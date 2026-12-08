@@ -7,6 +7,7 @@ import { RadioButtonGroup } from '@grafana/ui';
 
 import { getDetectedFieldsFrame, ServiceScene } from 'Components/ServiceScene/ServiceScene';
 import { getNumericFieldNames } from 'services/fieldExtremes';
+import { testIds } from 'services/testIds';
 
 export type LogsVolumeView = 'max' | 'min' | 'volume';
 
@@ -63,6 +64,7 @@ function Component({ model }: SceneComponentProps<LogsVolumeViewSwitch>) {
   return (
     <RadioButtonGroup<LogsVolumeView>
       aria-label={t('components.service-scene.logs-volume.view-switch.aria-label', 'Logs volume view')}
+      data-testid={testIds.logsVolume.viewSwitch}
       onChange={model.onChange}
       options={[
         {

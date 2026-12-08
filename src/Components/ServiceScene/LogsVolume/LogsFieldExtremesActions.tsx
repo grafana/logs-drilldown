@@ -7,6 +7,7 @@ import { Combobox, ComboboxOption, InlineField, Stack } from '@grafana/ui';
 import type { LogsVolumeViewSwitch } from './LogsVolumeViewSwitch';
 import { getDetectedFieldsFrame, ServiceScene } from 'Components/ServiceScene/ServiceScene';
 import { getFieldOptions } from 'services/fieldExtremes';
+import { testIds } from 'services/testIds';
 
 interface LogsFieldExtremesActionsState extends SceneObjectState {
   collapsed: boolean;
@@ -49,6 +50,7 @@ function Component({ model }: SceneComponentProps<LogsFieldExtremesActions>) {
       <InlineField transparent label={t('components.service-scene.logs-volume.field-extremes.label-field', 'Field')}>
         <Combobox<string>
           aria-label={t('components.service-scene.logs-volume.field-extremes.aria-label-field', 'Numeric field')}
+          data-testid={testIds.logsVolume.fieldSelect}
           minWidth={16}
           onChange={(option) => option && onFieldChange(option.value)}
           options={options}
