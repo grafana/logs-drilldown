@@ -8,9 +8,11 @@ import { usePluginUserStorage } from '@grafana/runtime';
 import { Alert, useStyles2 } from '@grafana/ui';
 
 import { logger } from 'services/logger';
+import { PLUGIN_ID } from 'services/plugin';
 import { testIds } from 'services/testIds';
 
 const storageKey = 'welcomeBannerDismissed';
+const legacyStorageKey = `${PLUGIN_ID}.interceptBannerStorageKey`;
 
 export function InterceptBanner() {
   const styles = useStyles2(getStyles);
@@ -20,11 +22,17 @@ export function InterceptBanner() {
   useEffect(() => {
     userStorage.getItem(storageKey).then(
       (value) => {
-        setInterceptBannerVisible(value !== 'true');
+        const legacyDismissed = value == null && !!localStorage.getItem(legacyStorageKey);
+        setInterceptBannerVisible(value !== 'true' && !legacyDismissed);
+        if (legacyDismissed) {
+          userStorage.setItem(storageKey, 'true').catch((error) => {
+            logger.error(error, { msg: 'Failed to save welcome banner preference' });
+          });
+        }
       },
       (error) => {
         logger.error(error, { msg: 'Failed to read welcome banner preference' });
-        setInterceptBannerVisible(true);
+        setInterceptBannerVisible(!localStorage.getItem(legacyStorageKey));
       }
     );
   }, [userStorage]);

@@ -7,6 +7,7 @@ import { usePluginUserStorage } from '@grafana/runtime';
 
 import { InterceptBanner } from './InterceptBanner';
 import { logger } from 'services/logger';
+import { PLUGIN_ID } from 'services/plugin';
 import { testIds } from 'services/testIds';
 
 jest.mock('@grafana/runtime', () => ({
@@ -25,6 +26,7 @@ const userStorage = {
 describe('welcome banner user preference', () => {
   beforeEach(() => {
     jest.clearAllMocks();
+    localStorage.clear();
     jest.mocked(usePluginUserStorage).mockReturnValue(userStorage);
     userStorage.getItem.mockResolvedValue(null);
     userStorage.setItem.mockResolvedValue(undefined);
@@ -48,6 +50,47 @@ describe('welcome banner user preference', () => {
       render(<InterceptBanner />);
     });
     expect(screen.queryByTestId(testIds.index.welcomeBanner)).not.toBeInTheDocument();
+    expect(userStorage.setItem).not.toHaveBeenCalled();
+  });
+
+  it('migrates a legacy localStorage dismissal and keeps the banner hidden', async () => {
+    localStorage.setItem(`${PLUGIN_ID}.interceptBannerStorageKey`, 'true');
+    await act(async () => {
+      render(<InterceptBanner />);
+    });
+    expect(screen.queryByTestId(testIds.index.welcomeBanner)).not.toBeInTheDocument();
+    expect(userStorage.setItem).toHaveBeenCalledWith('welcomeBannerDismissed', 'true');
+  });
+
+  it('prefers an existing user storage value over the legacy dismissal', async () => {
+    localStorage.setItem(`${PLUGIN_ID}.interceptBannerStorageKey`, 'true');
+    userStorage.getItem.mockResolvedValue('false');
+    render(<InterceptBanner />);
+    expect(await screen.findByTestId(testIds.index.welcomeBanner)).toBeVisible();
+    expect(userStorage.setItem).not.toHaveBeenCalled();
+  });
+
+  it('retains the legacy dismissal when migration fails so it can be retried', async () => {
+    const error = new Error('Migration failed');
+    localStorage.setItem(`${PLUGIN_ID}.interceptBannerStorageKey`, 'true');
+    userStorage.setItem.mockRejectedValueOnce(error);
+    await act(async () => {
+      render(<InterceptBanner />);
+    });
+    expect(screen.queryByTestId(testIds.index.welcomeBanner)).not.toBeInTheDocument();
+    expect(localStorage.getItem(`${PLUGIN_ID}.interceptBannerStorageKey`)).toBe('true');
+    expect(logger.error).toHaveBeenCalledWith(error, expect.any(Object));
+  });
+
+  it('honors the legacy dismissal when reading user storage fails', async () => {
+    const error = new Error('Read failed');
+    localStorage.setItem(`${PLUGIN_ID}.interceptBannerStorageKey`, 'true');
+    userStorage.getItem.mockRejectedValueOnce(error);
+    await act(async () => {
+      render(<InterceptBanner />);
+    });
+    expect(screen.queryByTestId(testIds.index.welcomeBanner)).not.toBeInTheDocument();
+    expect(logger.error).toHaveBeenCalledWith(error, expect.any(Object));
   });
 
   it('saves dismissal through user storage and hides the banner', async () => {
