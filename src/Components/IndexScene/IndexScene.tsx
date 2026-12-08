@@ -254,8 +254,9 @@ export class IndexScene extends SceneObjectBase<IndexSceneState> {
   static Component = ({ model }: SceneComponentProps<IndexScene>) => {
     const { body } = model.useState();
 
-    const dsVar = getDataSourceVariable(model);
-    if (!dsVar.state.options.length) {
+    const { options, loading } = getDataSourceVariable(model).useState();
+    // An unset loading flag means datasource discovery has not completed yet.
+    if (options.length === 0 && loading === false) {
       return <NoLokiSplash />;
     }
 
