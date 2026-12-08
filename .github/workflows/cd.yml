@@ -38,9 +38,11 @@ jobs:
       # Publish the github release automatically, turn draft off
       github-draft-release: false
 
-      # Use argo workflows, auto merge to dev,ops in deployment tools
+      # Use Argo workflows to approve deployments and merge PRs for all targeted environments.
       grafana-cloud-deployment-type: provisioned
-      auto-merge-environments: dev,ops
+      auto-merge-environments: dev,ops,prod-canary,prod
+      auto-approve-durations: |-
+        {"dev": 0, "ops": 0, "prod-canary": 0, "prod": 0}
       argo-workflow-slack-channel: '#drilldown-cd-alerts-dev-ops'
 
       # Node version comes from .nvmrc (shared workflow falls back to it)
