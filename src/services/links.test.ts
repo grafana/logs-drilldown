@@ -4,7 +4,13 @@ import { createShortLink } from './links';
 
 jest.mock('@grafana/runtime', () => ({
   ...jest.requireActual('@grafana/runtime'),
-  config: { appSubUrl: '', bootData: { user: { orgId: 3 } }, namespace: 'default' },
+  config: {
+    appSubUrl: '',
+    get bootData() {
+      return { user: { orgId: 3 } };
+    },
+    namespace: 'default',
+  },
   getAppEvents: jest.fn(),
 }));
 
@@ -24,6 +30,10 @@ describe('createShortLink', () => {
     config.namespace = 'default';
   });
 
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
   it('creates a ShortURL for the relative path and builds the goto link with the org id', async () => {
     const trigger = succeeds('sabc12');
 
@@ -41,10 +51,14 @@ describe('createShortLink', () => {
     });
   });
 
-  it('omits the org id on Cloud stacks', async () => {
+  it('omits the org id on Cloud stacks without reading boot data', async () => {
     config.namespace = 'stacks-123';
+    const bootData = jest.spyOn(config, 'bootData', 'get').mockImplementation(() => {
+      throw new Error('bootData is unavailable in MT');
+    });
 
     await expect(createShortLink('a/b', succeeds('sabc12'))).resolves.toBe(`${window.location.origin}/goto/sabc12`);
+    expect(bootData).not.toHaveBeenCalled();
   });
 
   it('reuses the request for the same path', async () => {
