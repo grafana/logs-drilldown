@@ -73,6 +73,7 @@ export const testIds = {
     buttonRemovePattern: 'data-testid button-remove-pattern',
     openExplore: 'data-testid open-explore',
     searchLogs: 'data-testid search-logs',
+    showLabelsIcon: 'icon-tag-alt',
     tabFields: 'data-testid tab-fields',
     tabLabels: 'data-testid tab-labels',
     tabLogs: 'data-testid tab-logs',
