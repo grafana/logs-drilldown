@@ -20,7 +20,7 @@ describe('IndexScene datasource discovery', () => {
     jest.mocked(LayoutScene.Component).mockRestore();
   });
 
-  it.each([undefined, true])('keeps the layout visible during datasource discovery with loading=%s', (loading) => {
+  it.each([undefined, true])('waits for datasource discovery before mounting the layout with loading=%s', (loading) => {
     const scene = new IndexScene({ datasourceUid: 'loki-uid' });
     const datasource = getDataSourceVariable(scene);
     datasource.setState({ loading });
@@ -28,12 +28,27 @@ describe('IndexScene datasource discovery', () => {
     render(<IndexScene.Component model={scene} />);
 
     expect(screen.queryByText('Welcome to Grafana Logs Drilldown')).not.toBeInTheDocument();
-    expect(screen.getByText('Logs content')).toBeInTheDocument();
+    expect(screen.getByText('Loading...')).toBeInTheDocument();
+    expect(screen.queryByText('Logs content')).not.toBeInTheDocument();
 
     jest.spyOn(datasource, 'getValueOptions').mockReturnValue(of([{ label: 'Loki', value: 'loki-uid' }]));
     act(() => {
       datasource.validateAndUpdate().subscribe();
     });
+
+    expect(screen.getByText('Logs content')).toBeInTheDocument();
+    expect(screen.queryByText('Loading...')).not.toBeInTheDocument();
+    expect(screen.queryByText('Welcome to Grafana Logs Drilldown')).not.toBeInTheDocument();
+  });
+
+  it('keeps the layout visible while refreshing resolved datasources', () => {
+    const scene = new IndexScene({ datasourceUid: 'loki-uid' });
+    getDataSourceVariable(scene).setState({
+      options: [{ label: 'Loki', value: 'loki-uid' }],
+      loading: true,
+    });
+
+    render(<IndexScene.Component model={scene} />);
 
     expect(screen.getByText('Logs content')).toBeInTheDocument();
     expect(screen.queryByText('Loading...')).not.toBeInTheDocument();
