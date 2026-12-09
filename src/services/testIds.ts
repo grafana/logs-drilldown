@@ -74,6 +74,7 @@ export const testIds = {
     openExplore: 'data-testid open-explore',
     searchLogs: 'data-testid search-logs',
     showLabelsIcon: 'icon-tag-alt',
+    showMetadataIcon: 'icon-document-info',
     tabFields: 'data-testid tab-fields',
     tabLabels: 'data-testid tab-labels',
     tabLogs: 'data-testid tab-logs',

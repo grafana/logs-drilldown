@@ -7,7 +7,6 @@ import { E2EComboboxStrings, ExplorePage, PlaywrightRequest } from '../fixtures/
 
 const EXPANDED_NODE_COUNT = 50;
 
-const selectedButtonColor = 'rgb(110, 159, 255)';
 const hoverButtonColor = 'rgb(255, 255, 255)';
 const fieldName = 'method';
 test.describe('JSON view breakdown (nginx-json)', () => {
@@ -231,9 +230,9 @@ test.describe('JSON view breakdown (nginx-json)', () => {
         'aria-pressed',
         'true'
       );
-      await expect(page.getByLabel('Include log lines that contain nested_object').nth(1)).toHaveCSS(
-        'color',
-        selectedButtonColor
+      await expect(page.getByLabel('Include log lines that contain nested_object').nth(1)).toHaveAttribute(
+        'aria-pressed',
+        'true'
       );
       await page.getByLabel('Include log lines that contain deeplyNestedObject').first().click();
       await page.getByLabel('Include log lines that contain extraDeeplyNestedObject').first().click();
@@ -283,8 +282,10 @@ test.describe('JSON view breakdown (nginx-json)', () => {
       await explorePage.goToLogsTab();
       await explorePage.getJsonToggleLocator().click();
 
-      // Show metadata node
-      await page.getByRole('button', { name: 'Show structured metadata' }).click();
+      // Wait for the loaded SVG so icon replacement cannot swallow the click.
+      const showMetadataButton = page.getByRole('button', { name: 'Show structured metadata' });
+      await showMetadataButton.getByTestId(testIds.exploreServiceDetails.showMetadataIcon).waitFor();
+      await showMetadataButton.click();
       await expect(page.getByText('Metadata', { exact: true }).first()).toBeVisible();
       // "All levels" is the MultiCombobox placeholder (not text content); use placeholder, not getByText
       const levelsFilterPlaceholder = page
