@@ -259,7 +259,7 @@ export class IndexScene extends SceneObjectBase<IndexSceneState> {
       return <NoLokiSplash />;
     }
 
-    if (body && options.length > 0) {
+    if (body) {
       return <body.Component model={body} />;
     }
 
