@@ -306,8 +306,10 @@ test.describe('JSON view breakdown (nginx-json)', () => {
       await explorePage.goToLogsTab();
       await explorePage.getJsonToggleLocator().click();
 
-      //show labels node
-      await page.getByRole('button', { name: 'Show labels' }).click();
+      // Wait for the loaded SVG so icon replacement cannot swallow the click.
+      const showLabelsButton = page.getByRole('button', { name: 'Show labels' });
+      await showLabelsButton.getByTestId(testIds.exploreServiceDetails.showLabelsIcon).waitFor();
+      await showLabelsButton.click();
       await expect(page.getByText('Labels', { exact: true }).first()).toBeVisible();
 
       // assert already selected label filter is active
@@ -408,9 +410,7 @@ test.describe('JSON view breakdown (nginx-json)', () => {
       await expect(page.getByRole('link', { name: 'traceID-zipkin' }).first()).toBeVisible();
 
       // Get the traceID string
-      const traceIdLoc = page
-        .getByText(/traceID:.*\b[0-9a-f]{32}\b/)
-        .first();
+      const traceIdLoc = page.getByText(/traceID:.*\b[0-9a-f]{32}\b/).first();
       const traceId = (await traceIdLoc.textContent())?.split(':')?.[1];
       if (!traceId) {
         throw new Error('No trace ID found.');
