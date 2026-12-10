@@ -47,6 +47,7 @@ The **Configuration** tab contains settings for administrators to configure a co
 - **Maximum time picker interval**: cap how far back users can query, typically to match your Loki retention period or protect query performance
 - **Disable Loki patterns**: turn off the Patterns tab and API calls if your Loki instance doesn't have pattern ingestion enabled
 - **Default visualization**: choose Logs, Table, or JSON as the initial view in the logs panel
+- **Expanded logs view**: choose whether the logs panel initially expands to fill the screen
 - **Logs panel**: choose default line wrapping, unwrapped columns, timestamps, font size, sort order, details mode, and syntax highlighting
 - **Table panel**: choose default line wrapping and sort order
 - **JSON panel**: choose default sort order, line wrapping, and syntax highlighting
@@ -65,6 +66,8 @@ Active users must reload the app for configuration changes to take effect.
 Select a setting to configure it:
 
 - **Default visualization** sets the initial logs panel view for users without a saved browser preference or a visualization in the URL. Select **Logs**, **Table**, or **JSON**, then click **Save settings**. Users can still switch views in the panel header.
+
+- **Expanded logs view** sets whether the logs panel initially expands to fill the screen in Logs, Table, and JSON views. Select **Enabled** or **Disabled**, then click **Save settings**. Saved browser preferences take precedence. Users can override the default with **Expand logs view** or **Condense logs view** in the panel menu. This setting doesn't affect embedded logs, which retain their separate browser preference and expanded default.
 
 - **Logs panel** sets default line wrapping to **Disabled**, **Enabled**, or **Enabled with JSON formatting**. When wrapping is disabled, **Columns for unwrapped fields** controls whether displayed fields are aligned in columns. You can also disable timestamps or show them with millisecond or nanosecond resolution, choose **Default** or **Small** font size, set the sort order to **Newest first** or **Oldest first**, open log details **Inline** or in a **Sidebar**, and enable or disable syntax highlighting.
 

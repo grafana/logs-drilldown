@@ -645,9 +645,9 @@ export function setTableLogLine(value: LogLineState) {
 export function getExpandedLogsView(sceneRef: SceneObject) {
   const embedded = isEmbeddedLogs(sceneRef);
   const stored = localStorage.getItem(`${pluginJson.id}.logs${embedded ? '.embedded' : ''}.expanded`);
-  // When embedded, default to an expanded logs view unless the user has set a preference.
-  if (stored === null && embedded) {
-    return true;
+  // Embedded logs keep their expanded default independently of the organization setting.
+  if (stored === null) {
+    return embedded ? true : (plugin.meta.jsonData?.defaultExpandedLogsView ?? false);
   }
   try {
     return Boolean(JSON.parse(String(stored)));

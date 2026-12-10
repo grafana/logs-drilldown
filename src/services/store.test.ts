@@ -178,12 +178,30 @@ describe('getExpandedLogsView', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     localStorage.clear();
+    plugin.meta.jsonData = {};
   });
 
   describe('when not embedded', () => {
     beforeEach(() => jest.mocked(isEmbeddedLogs).mockReturnValue(false));
 
     it('returns false when nothing is stored', () => {
+      expect(getExpandedLogsView(sceneRef)).toBe(false);
+    });
+
+    it('uses the organization default without saving a browser preference', () => {
+      plugin.meta.jsonData = { defaultExpandedLogsView: true };
+      expect(getExpandedLogsView(sceneRef)).toBe(true);
+      expect(localStorage.getItem(NON_EMBEDDED_KEY)).toBeNull();
+    });
+
+    it.each([true, false])('keeps a saved %s preference ahead of the organization default', (expanded) => {
+      plugin.meta.jsonData = { defaultExpandedLogsView: !expanded };
+      localStorage.setItem(NON_EMBEDDED_KEY, JSON.stringify(expanded));
+      expect(getExpandedLogsView(sceneRef)).toBe(expanded);
+    });
+
+    it('uses an explicitly disabled organization default', () => {
+      plugin.meta.jsonData = { defaultExpandedLogsView: false };
       expect(getExpandedLogsView(sceneRef)).toBe(false);
     });
 
@@ -210,7 +228,13 @@ describe('getExpandedLogsView', () => {
       expect(getExpandedLogsView(sceneRef)).toBe(true);
     });
 
+    it('keeps its expanded default when the organization default is disabled', () => {
+      plugin.meta.jsonData = { defaultExpandedLogsView: false };
+      expect(getExpandedLogsView(sceneRef)).toBe(true);
+    });
+
     it('respects a stored "false" preference over the embedded default', () => {
+      plugin.meta.jsonData = { defaultExpandedLogsView: true };
       localStorage.setItem(EMBEDDED_KEY, 'false');
       expect(getExpandedLogsView(sceneRef)).toBe(false);
     });

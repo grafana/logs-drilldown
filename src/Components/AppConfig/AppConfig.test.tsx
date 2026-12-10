@@ -111,6 +111,38 @@ describe('AppConfig', () => {
   });
 
   describe('render', () => {
+    it('saves the expanded logs view default', async () => {
+      const user = userEvent.setup();
+      renderAppConfig();
+      const group = screen.getByRole('radiogroup', { name: 'Expanded logs view' });
+      expect(within(group).getByRole('radio', { name: 'Disabled' })).toBeChecked();
+      await user.click(within(group).getByRole('radio', { name: 'Enabled' }));
+      await user.click(screen.getByRole('button', { name: 'Save settings' }));
+      await waitFor(() =>
+        expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
+          'grafana-lokiexplore-app',
+          expect.objectContaining({ jsonData: expect.objectContaining({ defaultExpandedLogsView: true }) })
+        )
+      );
+    });
+
+    it('saves an explicitly disabled expanded logs view default', async () => {
+      const user = userEvent.setup();
+      const plugin = createPluginMeta();
+      plugin.meta.jsonData = { defaultExpandedLogsView: true };
+      renderAppConfig(plugin);
+      const group = screen.getByTestId(testIds.appConfig.defaultExpandedLogsView);
+      expect(within(group).getByRole('radio', { name: 'Enabled' })).toBeChecked();
+      await user.click(within(group).getByRole('radio', { name: 'Disabled' }));
+      await user.click(screen.getByTestId(testIds.appConfig.submit));
+      await waitFor(() =>
+        expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
+          'grafana-lokiexplore-app',
+          expect.objectContaining({ jsonData: expect.objectContaining({ defaultExpandedLogsView: false }) })
+        )
+      );
+    });
+
     it('starts with Logs when no default visualization is configured', () => {
       renderAppConfig();
       const group = screen.getByRole('radiogroup', { name: 'Default visualization' });
@@ -436,6 +468,7 @@ describe('AppConfig', () => {
       const plugin = createPluginMeta();
       plugin.meta.jsonData = {
         defaultDetailsMode: 'inline',
+        defaultExpandedLogsView: false,
         defaultJSONWrapLogMessage: true,
         defaultFontSize: 'default',
         defaultSyntaxHighlighting: false,

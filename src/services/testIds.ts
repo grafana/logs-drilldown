@@ -7,6 +7,7 @@ export const testIds = {
     defaultTimeRangeFrom: 'data-testid ac-default-time-range-from',
     defaultTimeRangeTo: 'data-testid ac-default-time-range-to',
     defaultVisualizationType: 'data-testid ac-default-visualization-type',
+    defaultExpandedLogsView: 'data-testid ac-default-expanded-logs-view',
     interval: 'data-testid ac-interval-input',
     logsPanel: {
       wrapping: 'data-testid ac-logs-panel-wrapping',
@@ -107,7 +108,11 @@ export const testIds = {
     viewSwitch: 'data-testid logs-volume-view-switch',
   },
   logsPanelHeader: {
+    condenseLogs: 'data-testid Panel menu item Condense logs view',
+    expandLogs: 'data-testid Panel menu item Expand logs view',
     header: 'data-testid Panel header Logs',
+    jsonMenu: 'data-testid Panel menu JSON',
+    menu: 'data-testid Panel menu Logs',
     radio: 'data-testid radio-button',
     visualizationType: 'data-testid logs-visualization-type',
   },

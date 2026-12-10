@@ -28,6 +28,7 @@ import { getObjectKeys, isValidTimeRange } from 'services/utils';
 export type JsonData = {
   dataSource?: string;
   defaultDetailsMode?: 'inline' | 'sidebar';
+  defaultExpandedLogsView?: boolean;
   defaultFontSize?: 'default' | 'small';
   defaultJSONSortOrder?: LogsSortOrder;
   defaultJSONSyntaxHighlighting?: boolean;
@@ -51,6 +52,7 @@ export type JsonData = {
 type State = {
   dataSource: string;
   defaultDetailsMode: 'inline' | 'sidebar';
+  defaultExpandedLogsView: boolean;
   defaultFontSize: 'default' | 'small';
   defaultJSONSortOrder: LogsSortOrder;
   defaultJSONSyntaxHighlighting: boolean;
@@ -118,6 +120,7 @@ const AppConfig = ({ plugin }: Props) => {
     defaultTimeRangeFrom: jsonData?.defaultTimeRange?.from ?? 'now-15m',
     defaultTimeRangeTo: jsonData?.defaultTimeRange?.to ?? 'now',
     defaultVisualizationType: jsonData?.defaultVisualizationType ?? 'logs',
+    defaultExpandedLogsView: jsonData?.defaultExpandedLogsView ?? false,
     defaultWrapLogMessage: jsonData?.defaultWrapLogMessage ?? false,
     defaultPrettifyLogMessage: jsonData?.defaultPrettifyLogMessage ?? false,
     defaultUnwrappedColumns: jsonData?.defaultUnwrappedColumns ?? false,
@@ -198,6 +201,7 @@ const AppConfig = ({ plugin }: Props) => {
 
   const panelDefaults = {
     defaultVisualizationType: state.defaultVisualizationType,
+    defaultExpandedLogsView: state.defaultExpandedLogsView,
     defaultWrapLogMessage: state.defaultWrapLogMessage,
     defaultPrettifyLogMessage: state.defaultPrettifyLogMessage,
     defaultUnwrappedColumns: state.defaultUnwrappedColumns,
@@ -393,6 +397,26 @@ const AppConfig = ({ plugin }: Props) => {
               value={state.defaultVisualizationType}
               size="sm"
               onChange={(defaultVisualizationType) => setState({ ...state, defaultVisualizationType })}
+            />
+          </Field>
+
+          <Field
+            label={t('components.app-config.expanded-logs-view.title', 'Expanded logs view')}
+            description={t(
+              'components.app-config.expanded-logs-view.description',
+              'Expand the logs panel to fill the screen in Logs, Table, and JSON views. Saved browser preferences take precedence. Does not affect embedded logs.'
+            )}
+          >
+            <RadioButtonGroup<boolean>
+              aria-label={t('components.app-config.expanded-logs-view.title', 'Expanded logs view')}
+              data-testid={testIds.appConfig.defaultExpandedLogsView}
+              options={[
+                { label: t('components.app-config.logs-panel.enabled', 'Enabled'), value: true },
+                { label: t('components.app-config.logs-panel.disabled', 'Disabled'), value: false },
+              ]}
+              value={state.defaultExpandedLogsView}
+              size="sm"
+              onChange={(defaultExpandedLogsView) => setState({ ...state, defaultExpandedLogsView })}
             />
           </Field>
 
