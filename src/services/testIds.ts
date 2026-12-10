@@ -111,7 +111,6 @@ export const testIds = {
     condenseLogs: 'data-testid Panel menu item Condense logs view',
     expandLogs: 'data-testid Panel menu item Expand logs view',
     header: 'data-testid Panel header Logs',
-    jsonMenu: 'data-testid Panel menu JSON',
     menu: 'data-testid Panel menu Logs',
     radio: 'data-testid radio-button',
     visualizationType: 'data-testid logs-visualization-type',

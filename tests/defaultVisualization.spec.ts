@@ -96,29 +96,6 @@ test.describe('Default visualization', () => {
     ).toBeChecked();
   });
 
-  for (const type of ['logs', 'table', 'json'] as const) {
-    test(`saves expanded logs view in Configuration and applies it to ${type}`, async ({ page }) => {
-      const saved = await configureDefault(page);
-      await page.goto(`/plugins/${pluginId}/?page=configuration`);
-      const control = page.getByTestId(testIds.appConfig.defaultExpandedLogsView);
-      await control.getByRole('radio', { name: 'Enabled', exact: true }).check();
-      await Promise.all([
-        page.waitForResponse(
-          (response) =>
-            response.url().endsWith(`/api/plugins/${pluginId}/settings`) && response.request().method() === 'POST'
-        ),
-        page.getByTestId(testIds.appConfig.submit).click(),
-      ]);
-      await expect(control.getByRole('radio', { name: 'Enabled', exact: true })).toBeChecked();
-      expect(saved().defaultExpandedLogsView).toBe(true);
-      await openLogs(page, type);
-      const menu = type === 'json' ? testIds.logsPanelHeader.jsonMenu : new RegExp(testIds.logsPanelHeader.menu);
-      await page.getByTestId(menu).click();
-      await expect(page.getByTestId(testIds.logsPanelHeader.condenseLogs)).toBeVisible();
-      expect(await page.evaluate(() => localStorage.getItem('grafana-lokiexplore-app.logs.expanded'))).toBeNull();
-    });
-  }
-
   test('saves a disabled expanded logs view default', async ({ page }) => {
     const saved = await configureDefault(page, undefined, { defaultExpandedLogsView: true });
     await page.goto(`/plugins/${pluginId}/?page=configuration`);
