@@ -36,6 +36,11 @@ interface PatternsLogsSampleSceneState extends SceneObjectState {
   body?: SceneFlexLayout;
   pattern: string;
 }
+// Scenes emits an empty Done result (no request) when annotation layers return before the query runs.
+export function isNotQueryResult(value: SceneDataProviderResult): boolean {
+  return value.data.state === LoadingState.Done && !value.data.request;
+}
+
 export class PatternsLogsSampleScene extends SceneObjectBase<PatternsLogsSampleSceneState> {
   constructor(state: PatternsLogsSampleSceneState) {
     super(state);
@@ -139,6 +144,10 @@ export class PatternsLogsSampleScene extends SceneObjectBase<PatternsLogsSampleS
    * @param value
    */
   private onQueryError = (value: SceneDataProviderResult) => {
+    if (isNotQueryResult(value)) {
+      return;
+    }
+
     if (
       (value.data.state === LoadingState.Done &&
         (value.data.series.length === 0 || value.data.series.every((frame) => frame.length === 0))) ||
@@ -218,6 +227,10 @@ export class PatternsLogsSampleScene extends SceneObjectBase<PatternsLogsSampleS
    * @param value
    */
   private onQueryWithFiltersResult = (value: SceneDataProviderResult) => {
+    if (isNotQueryResult(value)) {
+      return;
+    }
+
     const queryWithoutFilters = buildDataQuery(PATTERNS_SAMPLE_SELECTOR_EXPR);
     this.replacePatternsInQuery(queryWithoutFilters);
 
