@@ -98,6 +98,20 @@ To explore fields with your own data, follow these steps:
 
 To remove the filter, select **All** from the **Field** search menu or click the **x** next to the selection in the Filter fields at the top of the page.
 
+### Match multiple values with OR
+
+You can filter for multiple values of the same field. Logs Drilldown combines separate **=** filters for that field with OR, so a log line only needs to match one of the values. This works for both extracted fields and structured metadata.
+
+1. In **Fields** at the top of the page, click **Filter by fields**.
+1. Select a field, choose **=**, and select a value.
+1. Click **Filter by fields** again, select the same field and **=**, and select another value.
+
+For example, `pod = pod-a` and `pod = pod-b` match logs from either pod. Repeat these steps to include more values of the same field.
+
+Filters on different fields use AND. Adding `stream = stderr` to the example returns logs from either pod that also have `stream = stderr`. The Fields input does not support OR between different field names.
+
+Exclusions and numeric range filters use AND. For example, `status != error` and `status != warn` exclude both statuses, while `duration > 1s` and `duration < 5s` require both bounds to match.
+
 ## What next?
 
 Learn how [Log patterns](../patterns/) can help you work with different types of log lines in bulk.
