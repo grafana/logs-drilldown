@@ -20,7 +20,7 @@ describe('IndexScene datasource discovery', () => {
     jest.mocked(LayoutScene.Component).mockRestore();
   });
 
-  it.each([undefined, true])('keeps the layout visible during datasource discovery with loading=%s', (loading) => {
+  it.each([undefined, true])('waits for datasource discovery with loading=%s', (loading) => {
     const scene = new IndexScene({ datasourceUid: 'loki-uid' });
     const datasource = getDataSourceVariable(scene);
     datasource.setState({ loading });
@@ -28,7 +28,7 @@ describe('IndexScene datasource discovery', () => {
     render(<IndexScene.Component model={scene} />);
 
     expect(screen.queryByText('Welcome to Grafana Logs Drilldown')).not.toBeInTheDocument();
-    expect(screen.getByText('Logs content')).toBeInTheDocument();
+    expect(screen.queryByText('Logs content')).not.toBeInTheDocument();
 
     jest.spyOn(datasource, 'getValueOptions').mockReturnValue(of([{ label: 'Loki', value: 'loki-uid' }]));
     act(() => {

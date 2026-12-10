@@ -255,11 +255,12 @@ export class IndexScene extends SceneObjectBase<IndexSceneState> {
     const { body } = model.useState();
 
     const { options, loading } = getDataSourceVariable(model).useState();
+
     if (options.length === 0 && loading === false) {
       return <NoLokiSplash />;
     }
 
-    if (body) {
+    if (body && loading === false) {
       return <body.Component model={body} />;
     }
 
