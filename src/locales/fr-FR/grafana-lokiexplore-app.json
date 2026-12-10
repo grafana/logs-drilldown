@@ -750,6 +750,17 @@
         "view-details": "Afficher les détails"
       },
       "logs-volume": {
+        "field-extremes": {
+          "annotation-max": "",
+          "annotation-min": "",
+          "aria-label-field": "",
+          "label-field": "",
+          "no-value": "",
+          "placeholder": "",
+          "title": "",
+          "title-max": "",
+          "title-min": ""
+        },
         "logs-volume-actions": {
           "aria-label-group-by": "Regrouper le volume de journaux par champ",
           "group-fields": "Autres champs",
@@ -758,6 +769,15 @@
         "logs-volume-panel": {
           "title": "Volume de journaux",
           "title-with-count": "Volume de journaux ({{formattedCount}})"
+        },
+        "view-switch": {
+          "aria-label": "",
+          "description-max": "",
+          "description-min": "",
+          "description-volume": "",
+          "max": "",
+          "min": "",
+          "volume": ""
         }
       },
       "text-loading": "Chargement…"

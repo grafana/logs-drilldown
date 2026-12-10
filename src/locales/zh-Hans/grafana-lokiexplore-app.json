@@ -750,6 +750,17 @@
         "view-details": "查看详情"
       },
       "logs-volume": {
+        "field-extremes": {
+          "annotation-max": "",
+          "annotation-min": "",
+          "aria-label-field": "",
+          "label-field": "",
+          "no-value": "",
+          "placeholder": "",
+          "title": "",
+          "title-max": "",
+          "title-min": ""
+        },
         "logs-volume-actions": {
           "aria-label-group-by": "按字段对日志卷进行分组",
           "group-fields": "其他字段",
@@ -758,6 +769,15 @@
         "logs-volume-panel": {
           "title": "日志卷",
           "title-with-count": "日志卷（{{formattedCount}} 个）"
+        },
+        "view-switch": {
+          "aria-label": "",
+          "description-max": "",
+          "description-min": "",
+          "description-volume": "",
+          "max": "",
+          "min": "",
+          "volume": ""
         }
       },
       "text-loading": "正在加载..."

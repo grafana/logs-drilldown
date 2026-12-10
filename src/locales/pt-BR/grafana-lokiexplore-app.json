@@ -750,6 +750,17 @@
         "view-details": "Ver detalhes"
       },
       "logs-volume": {
+        "field-extremes": {
+          "annotation-max": "",
+          "annotation-min": "",
+          "aria-label-field": "",
+          "label-field": "",
+          "no-value": "",
+          "placeholder": "",
+          "title": "",
+          "title-max": "",
+          "title-min": ""
+        },
         "logs-volume-actions": {
           "aria-label-group-by": "Agrupar volume de log por campo",
           "group-fields": "Outros campos",
@@ -758,6 +769,15 @@
         "logs-volume-panel": {
           "title": "Volume de log",
           "title-with-count": "Volume de log ({{formattedCount}})"
+        },
+        "view-switch": {
+          "aria-label": "",
+          "description-max": "",
+          "description-min": "",
+          "description-volume": "",
+          "max": "",
+          "min": "",
+          "volume": ""
         }
       },
       "text-loading": "Carregando…"
