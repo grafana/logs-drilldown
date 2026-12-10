@@ -750,6 +750,17 @@
         "view-details": "詳細を表示"
       },
       "logs-volume": {
+        "field-extremes": {
+          "annotation-max": "",
+          "annotation-min": "",
+          "aria-label-field": "",
+          "label-field": "",
+          "no-value": "",
+          "placeholder": "",
+          "title": "",
+          "title-max": "",
+          "title-min": ""
+        },
         "logs-volume-actions": {
           "aria-label-group-by": "ログ量をフィールドごとにグループ化",
           "group-fields": "その他のフィールド",
@@ -758,6 +769,15 @@
         "logs-volume-panel": {
           "title": "ログ量",
           "title-with-count": "ログ量（{{formattedCount}}）"
+        },
+        "view-switch": {
+          "aria-label": "",
+          "description-max": "",
+          "description-min": "",
+          "description-volume": "",
+          "max": "",
+          "min": "",
+          "volume": ""
         }
       },
       "text-loading": "読み込み中..."

@@ -750,6 +750,17 @@
         "view-details": "세부 정보 보기"
       },
       "logs-volume": {
+        "field-extremes": {
+          "annotation-max": "",
+          "annotation-min": "",
+          "aria-label-field": "",
+          "label-field": "",
+          "no-value": "",
+          "placeholder": "",
+          "title": "",
+          "title-max": "",
+          "title-min": ""
+        },
         "logs-volume-actions": {
           "aria-label-group-by": "필드별로 로그 볼륨 그룹화",
           "group-fields": "기타 필드",
@@ -758,6 +769,15 @@
         "logs-volume-panel": {
           "title": "로그 볼륨",
           "title-with-count": "로그 볼륨({{formattedCount}})"
+        },
+        "view-switch": {
+          "aria-label": "",
+          "description-max": "",
+          "description-min": "",
+          "description-volume": "",
+          "max": "",
+          "min": "",
+          "volume": ""
         }
       },
       "text-loading": "로딩 중..."

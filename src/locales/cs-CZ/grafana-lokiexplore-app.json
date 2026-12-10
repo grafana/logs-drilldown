@@ -750,6 +750,17 @@
         "view-details": "Zobrazit podrobnosti"
       },
       "logs-volume": {
+        "field-extremes": {
+          "annotation-max": "",
+          "annotation-min": "",
+          "aria-label-field": "",
+          "label-field": "",
+          "no-value": "",
+          "placeholder": "",
+          "title": "",
+          "title-max": "",
+          "title-min": ""
+        },
         "logs-volume-actions": {
           "aria-label-group-by": "Seřadit objem protokolu podle pole",
           "group-fields": "Jiná pole",
@@ -758,6 +769,15 @@
         "logs-volume-panel": {
           "title": "Objem protokolu",
           "title-with-count": "Objem protokolu ({{formattedCount}})"
+        },
+        "view-switch": {
+          "aria-label": "",
+          "description-max": "",
+          "description-min": "",
+          "description-volume": "",
+          "max": "",
+          "min": "",
+          "volume": ""
         }
       },
       "text-loading": "Načítání…"
