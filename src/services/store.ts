@@ -1,8 +1,10 @@
-import { DataSourceInstanceListItem, LogsDedupStrategy } from '@grafana/data';
+import { DataSourceInstanceListItem, LogsDedupStrategy, LogsSortOrder } from '@grafana/data';
 import { getDataSourceInstanceList, getDefaultDataSourceInstanceListItem } from '@grafana/plugin-compat/datasources';
+import { locationService } from '@grafana/runtime';
 import { sceneGraph, SceneObject, VariableValue } from '@grafana/scenes';
 import { Options } from '@grafana/schema/dist/esm/raw/composable/logs/panelcfg/x/LogsPanelCfg_types.gen';
 
+import { plugin } from '../module';
 import { isEmbeddedLogs } from './extensions/embedding';
 import { escapePrimaryLabel } from './extensions/links';
 import { isDedupStrategy } from './guards';
@@ -420,8 +422,27 @@ export function setLogsFieldExtremesField(sceneRef: SceneObject, value: string) 
 // Log visualization options
 export type LogsVisualizationType = 'json' | 'logs' | 'table';
 
+export function getLogsSortOrder(visualizationType: LogsVisualizationType): LogsSortOrder {
+  const jsonData = plugin.meta.jsonData;
+  const defaultSortOrder =
+    visualizationType === 'table'
+      ? jsonData?.defaultTableSortOrder
+      : visualizationType === 'json'
+        ? jsonData?.defaultJSONSortOrder
+        : jsonData?.defaultSortOrder;
+  return getLogOption('sortOrder', defaultSortOrder ?? LogsSortOrder.Descending);
+}
+
 const VISUALIZATION_TYPE_LOCALSTORAGE_KEY = 'grafana.explore.logs.visualisationType';
 export function getLogsVisualizationType(): LogsVisualizationType {
+  const visualizationTypeFromURL = new URLSearchParams(locationService.getLocation().search).get('visualizationType');
+  const visualizationType = (['logs', 'table', 'json'] as const).find(
+    (type) => JSON.stringify(type) === visualizationTypeFromURL
+  );
+  if (visualizationType) {
+    return visualizationType;
+  }
+
   const storedType = localStorage.getItem(VISUALIZATION_TYPE_LOCALSTORAGE_KEY) ?? '';
   switch (storedType) {
     case 'table':
@@ -430,7 +451,7 @@ export function getLogsVisualizationType(): LogsVisualizationType {
     case 'json':
       return 'json';
     default:
-      return 'logs';
+      return plugin.meta.jsonData?.defaultVisualizationType ?? 'logs';
   }
 }
 
@@ -467,7 +488,8 @@ export function setJSONMetadataVisibility(state: boolean) {
 // JSON viz metadata node visibility
 const JSON_VIZ_HIGHLIGHT_VISIBLE_KEY = `${pluginJson.id}.jsonViz.highlight`;
 export function getJSONHighlightState(): boolean {
-  return !!localStorage.getItem(JSON_VIZ_HIGHLIGHT_VISIBLE_KEY);
+  const storedValue = localStorage.getItem(JSON_VIZ_HIGHLIGHT_VISIBLE_KEY);
+  return storedValue === null ? (plugin.meta.jsonData?.defaultJSONSyntaxHighlighting ?? false) : !!storedValue;
 }
 
 export function setJSONHighlightVisibility(state: boolean) {
@@ -623,9 +645,9 @@ export function setTableLogLine(value: LogLineState) {
 export function getExpandedLogsView(sceneRef: SceneObject) {
   const embedded = isEmbeddedLogs(sceneRef);
   const stored = localStorage.getItem(`${pluginJson.id}.logs${embedded ? '.embedded' : ''}.expanded`);
-  // When embedded, default to an expanded logs view unless the user has set a preference.
-  if (stored === null && embedded) {
-    return true;
+  // Embedded logs keep their expanded default independently of the organization setting.
+  if (stored === null) {
+    return embedded ? true : (plugin.meta.jsonData?.defaultExpandedLogsView ?? false);
   }
   try {
     return Boolean(JSON.parse(String(stored)));

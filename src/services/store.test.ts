@@ -1,10 +1,20 @@
 import { DataSourceInstanceListItem } from '@grafana/data';
 import { getDataSourceInstanceList } from '@grafana/plugin-compat/datasources';
+import { locationService } from '@grafana/runtime';
 import { SceneObject } from '@grafana/scenes';
 
+import { plugin } from '../module';
 import { isEmbeddedLogs } from './extensions/embedding';
-import { getDefaultDatasourceUid, getExpandedLogsView, getLogsVolumeView, setLogsVolumeView } from './store';
+import {
+  getDefaultDatasourceUid,
+  getExpandedLogsView,
+  getLogsVisualizationType,
+  getLogsVolumeView,
+  setLogsVolumeView,
+} from './store';
 import pluginJson from 'plugin.json';
+
+jest.mock('../module', () => ({ plugin: { meta: { jsonData: {} } } }));
 
 jest.mock('@grafana/plugin-compat/datasources', () => ({
   getDataSourceInstanceList: jest.fn(),
@@ -37,6 +47,59 @@ function makeDs(overrides: Partial<DataSourceInstanceListItem> & { isDefault?: b
     ...overrides,
   } as DataSourceInstanceListItem;
 }
+
+describe('getLogsVisualizationType', () => {
+  beforeEach(() => {
+    locationService.replace('/a/grafana-lokiexplore-app/explore');
+    localStorage.clear();
+    plugin.meta.jsonData = {};
+  });
+
+  afterEach(() => {
+    locationService.replace('/a/grafana-lokiexplore-app/explore');
+  });
+
+  it('uses Logs when no browser preference or configured default exists', () => {
+    expect(getLogsVisualizationType()).toBe('logs');
+  });
+
+  it.each(['logs', 'table', 'json'] as const)('uses the saved browser preference %s', (type) => {
+    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    localStorage.setItem('grafana.explore.logs.visualisationType', type);
+    expect(getLogsVisualizationType()).toBe(type);
+  });
+
+  it.each(['logs', 'table', 'json'] as const)('uses the configured default %s without a browser preference', (type) => {
+    plugin.meta.jsonData = { defaultVisualizationType: type };
+    expect(getLogsVisualizationType()).toBe(type);
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('ignores invalid browser choices', () => {
+    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    localStorage.setItem('grafana.explore.logs.visualisationType', 'invalid');
+    expect(getLogsVisualizationType()).toBe('table');
+  });
+
+  it.each(['logs', 'table', 'json'] as const)('prefers the %s visualization in the URL', (type) => {
+    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    localStorage.setItem('grafana.explore.logs.visualisationType', 'json');
+    const params = new URLSearchParams({ visualizationType: JSON.stringify(type) });
+    locationService.replace(`/a/grafana-lokiexplore-app/explore?${params}`);
+    expect(getLogsVisualizationType()).toBe(type);
+    expect(localStorage.getItem('grafana.explore.logs.visualisationType')).toBe('json');
+  });
+
+  it.each(['invalid', '"invalid"', '{}', 'null', ''])('ignores an invalid URL visualization %s', (value) => {
+    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    localStorage.setItem('grafana.explore.logs.visualisationType', 'json');
+    const params = new URLSearchParams({ visualizationType: value });
+    locationService.replace(`/a/grafana-lokiexplore-app/explore?${params}`);
+    expect(getLogsVisualizationType()).toBe('json');
+    localStorage.removeItem('grafana.explore.logs.visualisationType');
+    expect(getLogsVisualizationType()).toBe('table');
+  });
+});
 
 describe('getDefaultDatasourceUid', () => {
   beforeEach(() => {
@@ -115,12 +178,30 @@ describe('getExpandedLogsView', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     localStorage.clear();
+    plugin.meta.jsonData = {};
   });
 
   describe('when not embedded', () => {
     beforeEach(() => jest.mocked(isEmbeddedLogs).mockReturnValue(false));
 
     it('returns false when nothing is stored', () => {
+      expect(getExpandedLogsView(sceneRef)).toBe(false);
+    });
+
+    it('uses the organization default without saving a browser preference', () => {
+      plugin.meta.jsonData = { defaultExpandedLogsView: true };
+      expect(getExpandedLogsView(sceneRef)).toBe(true);
+      expect(localStorage.getItem(NON_EMBEDDED_KEY)).toBeNull();
+    });
+
+    it.each([true, false])('keeps a saved %s preference ahead of the organization default', (expanded) => {
+      plugin.meta.jsonData = { defaultExpandedLogsView: !expanded };
+      localStorage.setItem(NON_EMBEDDED_KEY, JSON.stringify(expanded));
+      expect(getExpandedLogsView(sceneRef)).toBe(expanded);
+    });
+
+    it('uses an explicitly disabled organization default', () => {
+      plugin.meta.jsonData = { defaultExpandedLogsView: false };
       expect(getExpandedLogsView(sceneRef)).toBe(false);
     });
 
@@ -147,7 +228,13 @@ describe('getExpandedLogsView', () => {
       expect(getExpandedLogsView(sceneRef)).toBe(true);
     });
 
+    it('keeps its expanded default when the organization default is disabled', () => {
+      plugin.meta.jsonData = { defaultExpandedLogsView: false };
+      expect(getExpandedLogsView(sceneRef)).toBe(true);
+    });
+
     it('respects a stored "false" preference over the embedded default', () => {
+      plugin.meta.jsonData = { defaultExpandedLogsView: true };
       localStorage.setItem(EMBEDDED_KEY, 'false');
       expect(getExpandedLogsView(sceneRef)).toBe(false);
     });
