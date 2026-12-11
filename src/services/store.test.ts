@@ -1,5 +1,5 @@
 import { DataSourceInstanceListItem } from '@grafana/data';
-import { getDataSourceInstanceList } from '@grafana/plugin-compat/datasources';
+import { getDataSourceInstanceList, getDefaultDataSourceInstanceListItem } from '@grafana/plugin-compat/datasources';
 import { SceneObject } from '@grafana/scenes';
 
 import { isEmbeddedLogs } from './extensions/embedding';
@@ -8,9 +8,7 @@ import pluginJson from 'plugin.json';
 
 jest.mock('@grafana/plugin-compat/datasources', () => ({
   getDataSourceInstanceList: jest.fn(),
-  getDefaultDataSourceInstanceListItem: jest.fn(async (items: Array<{ isDefault?: boolean }>) =>
-    items.find((i) => i.isDefault)
-  ),
+  getDefaultDataSourceInstanceListItem: jest.fn().mockResolvedValue(undefined),
 }));
 
 jest.mock('./extensions/embedding', () => ({
@@ -58,6 +56,17 @@ describe('getDefaultDatasourceUid', () => {
     jest.mocked(getDataSourceInstanceList).mockResolvedValue(items);
 
     await expect(getDefaultDatasourceUid()).resolves.toBe('default-uid');
+  });
+
+  it('uses the default data source helper when list items have no isDefault property', async () => {
+    const defaultDs = makeDs({ uid: 'default-uid', name: 'Default Loki' });
+    const otherDs = makeDs({ uid: 'other-uid', name: 'grafanacloud-mystack-logs' });
+    const items = [otherDs, defaultDs];
+    jest.mocked(getDataSourceInstanceList).mockResolvedValue(items);
+    jest.mocked(getDefaultDataSourceInstanceListItem).mockResolvedValueOnce(defaultDs);
+
+    await expect(getDefaultDatasourceUid()).resolves.toBe('default-uid');
+    expect(getDefaultDataSourceInstanceListItem).toHaveBeenCalledWith(items);
   });
 
   it('prefers grafanacloud-*-logs by name when no default is set', async () => {

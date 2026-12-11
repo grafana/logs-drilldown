@@ -45,6 +45,7 @@ export const testIds = {
     labels: {},
   },
   exploreServiceDetails: {
+    copyUrl: 'data-testid copy-url',
     buttonFilterExclude: 'data-testid button-filter-exclude',
     buttonFilterInclude: 'data-testid button-filter-include',
     buttonRemovePattern: 'data-testid button-remove-pattern',

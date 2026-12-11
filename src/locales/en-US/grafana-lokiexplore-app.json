@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Reset label filters to initial values."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Copy shortened URL",
         "aria-label-open-copy-link-options": "Open copy link options",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Copy absolute shortened URL",
             "copy-absolute-url": "Copy absolute URL",
-            "copy-shortened-url": "Copy shortened URL",
             "copy-url": "Copy URL",
             "normal-url-links": "Normal URL links",
             "timesync-links-share-range-intact": "Time-sync URL links (share with time range intact)"
