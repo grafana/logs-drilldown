@@ -15,6 +15,14 @@ minimumReleaseAgeExclude:
   - '@grafana/faro-core@2.15.0-alpha.0'
   - '@grafana/faro-web-sdk@2.15.0-alpha.0'
   - '@grafana/faro-web-tracing@2.15.0-alpha.0'
+  # Remove these once the versions are older than minimumReleaseAge (published 2026-12-08).
+  - '@grafana/api-clients@13.4.0'
+  - '@grafana/data@13.4.0'
+  - '@grafana/e2e-selectors@13.4.0'
+  - '@grafana/i18n@13.4.0'
+  - '@grafana/runtime@13.4.0'
+  - '@grafana/schema@13.4.0'
+  - '@grafana/ui@13.4.0'
 # Fail install if a package's trust evidence is weaker than an earlier release (e.g. lost trusted publisher).
 trustPolicy: no-downgrade
 # Exemptions for entries that cannot resolve to an attested version: each is a
