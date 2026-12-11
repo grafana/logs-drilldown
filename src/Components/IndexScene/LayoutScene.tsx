@@ -10,6 +10,7 @@ import { IndexScene } from './IndexScene';
 import { InterceptBanner } from './InterceptBanner';
 import { LevelsVariableScene } from './LevelsVariableScene';
 import { LineFilterVariablesScene } from './LineFilter/LineFilterVariablesScene';
+import { QueryCodeScene } from './QueryCodeScene';
 import { VariableLayoutScene } from './VariableLayoutScene';
 import { PageSlugs } from 'services/enums';
 import { logger } from 'services/logger';
@@ -20,6 +21,7 @@ interface LayoutSceneState extends SceneObjectState {
   interceptDismissed: boolean;
   levelsRenderer?: LevelsVariableScene;
   lineFilterRenderer?: LineFilterVariablesScene;
+  queryCode?: QueryCodeScene;
   variableLayout?: SceneObject;
 }
 
@@ -52,7 +54,6 @@ export class LayoutScene extends SceneObjectBase<LayoutSceneState> {
     const { contentScene, embedded } = indexScene.useState();
     const { interceptDismissed, variableLayout } = model.useState();
     const styles = useStyles2(getStyles);
-
     if (!contentScene) {
       logger.warn('content scene not defined');
       return null;

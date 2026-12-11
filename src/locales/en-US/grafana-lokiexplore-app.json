@@ -968,6 +968,26 @@
       "report-issue": "Report an issue"
     }
   },
+  "query-code": {
+    "data-source-preview": "Query sent to data source",
+    "discard": "Discard edits",
+    "editor": "LogQL query editor",
+    "explore": "Open in Explore",
+    "expression": "LogQL query",
+    "invalid": "Enter a complete LogQL log query.",
+    "loading": "Loading query editor",
+    "parsing": "Drilldown uses your parser settings to expose fields in the returned logs.",
+    "reload": "Reload from filters",
+    "replace-filters": "Replace filters",
+    "run": "Run query",
+    "run-hint": "Edits run when you choose Run query or press Shift+Enter.",
+    "show-code": "Edit LogQL query",
+    "stale": "The applied filters or data source changed while you were editing.",
+    "stale-description": "Reload from filters to start again, or run this draft to replace the current filters.",
+    "toolbar-context": "The selected data source and time range apply to this query. Running it updates the Drilldown filters.",
+    "unsupported": "This query cannot be represented by Drilldown filters.",
+    "unsupported-description": "Open the query in Explore to keep all of its stages and filters."
+  },
   "services": {
     "create-annotation-layers": {
       "severities": {
