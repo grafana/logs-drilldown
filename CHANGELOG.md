@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.4.1](https://github.com/grafana/logs-drilldown/compare/v3.4.0...v3.4.1) (2026-12-11)
+
+
+### 🐛 Bug Fixes
+
+* **IndexScene:** prevent empty state flicker while loading datasources ([#2223](https://github.com/grafana/logs-drilldown/issues/2223)) ([2ca6d3c](https://github.com/grafana/logs-drilldown/commit/2ca6d3ce1119943451465e70dfb87895697abfea))
+
+
+### 📝 Documentation
+
+* explain OR filtering for field values ([#2227](https://github.com/grafana/logs-drilldown/issues/2227)) ([11d6803](https://github.com/grafana/logs-drilldown/commit/11d6803e7e927897a11c47f45b3345c282711959))
+
 ## [3.4.0](https://github.com/grafana/logs-drilldown/compare/v3.3.0...v3.4.0) (2026-12-10)
 
 
