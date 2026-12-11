@@ -157,6 +157,9 @@
       "table-panel": {
         "title": "Table panel"
       },
+      "visual-settings": {
+        "title": "Visual settings"
+      },
       "visualization": {
         "description": "Choose the initial visualization for your organization. URL settings and browser preferences take precedence.",
         "json": "JSON",

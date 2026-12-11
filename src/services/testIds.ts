@@ -3,6 +3,7 @@ export const testIds = {
     apiKey: 'data-testid ac-api-key',
     apiUrl: 'data-testid ac-api-url',
     container: 'data-testid ac-container',
+    visualSettings: 'data-testid ac-visual-settings',
     defaultTimeRangeEnabled: 'data-testid ac-default-time-range-enabled',
     defaultTimeRangeFrom: 'data-testid ac-default-time-range-from',
     defaultTimeRangeTo: 'data-testid ac-default-time-range-to',

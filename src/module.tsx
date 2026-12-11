@@ -60,6 +60,11 @@ const AppConfig = lazy(async () => {
   return await import('./Components/AppConfig/AppConfig');
 });
 
+const VisualSettings = lazy(async () => {
+  await initPluginI18n();
+  return await import('./Components/AppConfig/VisualSettings');
+});
+
 const DefaultColumnsConfig = lazy(async () => {
   await initPluginI18n();
   return await import('./Components/AppConfig/DefaultColumns/Config');
@@ -78,6 +83,12 @@ export const plugin = new AppPlugin<JsonData>()
     icon: 'cog',
     id: 'configuration',
     title: 'Configuration',
+  })
+  .addConfigPage({
+    body: VisualSettings,
+    icon: 'sliders-v-alt',
+    id: 'visual-settings',
+    title: 'Visual settings',
   })
   .addConfigPage({
     body: ServiceSelectionConfig,

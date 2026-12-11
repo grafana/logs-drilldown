@@ -8,7 +8,9 @@ import { updateAppPluginSettings } from '@grafana/plugin-compat/apps';
 import { locationService } from '@grafana/runtime';
 import { LogsSortOrder } from '@grafana/schema';
 
-import AppConfig, { updatePlugin, type JsonData } from './AppConfig';
+import AppConfig, { type JsonData } from './AppConfig';
+import { updatePlugin } from './ConfigFooter';
+import VisualSettings from './VisualSettings';
 import { useDefaultDatasourceUid } from 'services/initialDatasourceInfo';
 import { getLastUsedDataSourceFromStorage } from 'services/store';
 import { testIds } from 'services/testIds';
@@ -97,6 +99,10 @@ function renderAppConfig(plugin = createPluginMeta()) {
   return render(<AppConfig plugin={plugin} query={{}} />);
 }
 
+function renderVisualSettings(plugin = createPluginMeta()) {
+  return render(<VisualSettings plugin={plugin} query={{}} />);
+}
+
 /** Interval input is the first input with placeholder "7d" (patterns checkbox incorrectly shares it in the component). */
 function getIntervalInput() {
   return screen.getAllByPlaceholderText('7d')[0];
@@ -110,10 +116,50 @@ describe('AppConfig', () => {
     mockUpdateAppPluginSettings.mockResolvedValue({} as PluginMeta);
   });
 
+  it('keeps visualization controls out of Configuration', () => {
+    renderAppConfig();
+    expect(screen.queryByTestId(testIds.appConfig.defaultVisualizationType)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(testIds.appConfig.logsPanel.wrapping)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(testIds.appConfig.tablePanel.wrapping)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(testIds.appConfig.jsonPanel.wrapping)).not.toBeInTheDocument();
+  });
+
+  it('saves visual settings without resolving or changing general settings', async () => {
+    const user = userEvent.setup();
+    const plugin = createPluginMeta();
+    plugin.meta.jsonData = {
+      dataSource: 'saved-ds',
+      interval: '30m',
+      patternsDisabled: true,
+      defaultTimeRange: { from: 'now-1h', to: 'now' },
+    };
+    mockUseDefaultDatasourceUid.mockReturnValue({ dsUID: undefined, isLoading: true });
+    renderVisualSettings(plugin);
+
+    expect(screen.getByText('Visual settings')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Default data source')).not.toBeInTheDocument();
+    expect(screen.queryByTestId(testIds.appConfig.defaultTimeRangeEnabled)).not.toBeInTheDocument();
+    expect(screen.queryByTestId(testIds.appConfig.interval)).not.toBeInTheDocument();
+    expect(mockUseDefaultDatasourceUid).not.toHaveBeenCalled();
+    await user.click(
+      within(screen.getByTestId(testIds.appConfig.defaultVisualizationType)).getByRole('radio', { name: 'JSON' })
+    );
+    await user.click(screen.getByTestId(testIds.appConfig.submit));
+
+    await waitFor(() =>
+      expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith('grafana-lokiexplore-app', {
+        enabled: true,
+        pinned: false,
+        jsonData: { ...plugin.meta.jsonData, defaultVisualizationType: 'json' },
+      })
+    );
+    expect(mockLocationServiceReload).toHaveBeenCalled();
+  });
+
   describe('render', () => {
     it('saves the expanded logs view default', async () => {
       const user = userEvent.setup();
-      renderAppConfig();
+      renderVisualSettings();
       const group = screen.getByRole('radiogroup', { name: 'Expanded logs view' });
       expect(within(group).getByRole('radio', { name: 'Disabled' })).toBeChecked();
       await user.click(within(group).getByRole('radio', { name: 'Enabled' }));
@@ -130,7 +176,7 @@ describe('AppConfig', () => {
       const user = userEvent.setup();
       const plugin = createPluginMeta();
       plugin.meta.jsonData = { defaultExpandedLogsView: true };
-      renderAppConfig(plugin);
+      renderVisualSettings(plugin);
       const group = screen.getByTestId(testIds.appConfig.defaultExpandedLogsView);
       expect(within(group).getByRole('radio', { name: 'Enabled' })).toBeChecked();
       await user.click(within(group).getByRole('radio', { name: 'Disabled' }));
@@ -144,7 +190,7 @@ describe('AppConfig', () => {
     });
 
     it('starts with Logs when no default visualization is configured', () => {
-      renderAppConfig();
+      renderVisualSettings();
       const group = screen.getByRole('radiogroup', { name: 'Default visualization' });
       expect(within(group).getByRole('radio', { name: 'Logs' })).toBeChecked();
     });
@@ -153,7 +199,7 @@ describe('AppConfig', () => {
       const plugin = createPluginMeta();
       plugin.meta.jsonData = { interval: '24h', patternsDisabled: true, defaultVisualizationType: 'table' };
       const user = userEvent.setup();
-      renderAppConfig(plugin);
+      renderVisualSettings(plugin);
       const group = screen.getByRole('radiogroup', { name: 'Default visualization' });
       expect(within(group).getByRole('radio', { name: 'Table' })).toBeChecked();
       await user.click(within(group).getByRole('radio', { name: 'JSON' }));
@@ -184,7 +230,7 @@ describe('AppConfig', () => {
       ['Enabled with JSON formatting', true, true],
     ] as const)('saves %s line wrapping and retains the columns preference', async (label, wrap, prettify) => {
       const user = userEvent.setup();
-      renderAppConfig();
+      renderVisualSettings();
       const wrapping = screen.getByTestId(testIds.appConfig.logsPanel.wrapping);
       const columns = screen.getByRole('radiogroup', { name: 'Columns for unwrapped fields' });
       expect(within(wrapping).getByRole('radio', { name: 'Disabled' })).toBeChecked();
@@ -224,7 +270,7 @@ describe('AppConfig', () => {
         defaultPrettifyLogMessage: true,
         defaultUnwrappedColumns: true,
       };
-      renderAppConfig(plugin);
+      renderVisualSettings(plugin);
       const wrapping = screen.getByTestId(testIds.appConfig.logsPanel.wrapping);
       expect(within(wrapping).getByRole('radio', { name: 'Enabled with JSON formatting' })).toBeChecked();
       await user.click(within(wrapping).getByRole('radio', { name: 'Disabled' }));
@@ -261,7 +307,7 @@ describe('AppConfig', () => {
       [testIds.appConfig.jsonPanel.syntaxHighlighting, 'Enabled', { defaultJSONSyntaxHighlighting: true }],
     ] as const)('saves %s as %s', async (testId, label, expected) => {
       const user = userEvent.setup();
-      renderAppConfig();
+      renderVisualSettings();
       await user.click(within(screen.getByTestId(testId)).getByRole('radio', { name: label }));
       await user.click(screen.getByTestId(testIds.appConfig.submit));
       await waitFor(() =>
@@ -287,7 +333,7 @@ describe('AppConfig', () => {
         defaultJSONWrapLogMessage: false,
         defaultJSONSyntaxHighlighting: true,
       };
-      renderAppConfig(plugin);
+      renderVisualSettings(plugin);
       for (const [testId, label] of [
         [testIds.appConfig.logsPanel.timestamps, 'Disabled'],
         [testIds.appConfig.logsPanel.fontSize, 'Small'],
@@ -494,7 +540,7 @@ describe('AppConfig', () => {
 
     it('only creates an override for the changed panel setting', async () => {
       const user = userEvent.setup();
-      renderAppConfig();
+      renderVisualSettings();
       await user.click(
         within(screen.getByTestId(testIds.appConfig.tablePanel.wrapping)).getByRole('radio', { name: 'Disabled' })
       );
@@ -504,10 +550,6 @@ describe('AppConfig', () => {
           'grafana-lokiexplore-app',
           expect.objectContaining({
             jsonData: {
-              dataSource: '',
-              interval: '',
-              patternsDisabled: false,
-              defaultTimeRange: undefined,
               defaultTableWrapText: false,
             },
           })

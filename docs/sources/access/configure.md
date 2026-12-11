@@ -1,6 +1,6 @@
 ---
 canonical: https://grafana.com/docs/grafana/latest/explore/simplified-exploration/logs/access/configure/
-description: Describes the plugin configuration settings for Grafana Logs Drilldown, including the Configuration tab, Landing Page default labels, and Default fields.
+description: Describes the plugin configuration settings for Grafana Logs Drilldown, including Configuration, Visual settings, Landing Page default labels, and Default fields.
 keywords:
   - Logs
   - Explore
@@ -20,7 +20,7 @@ weight: 200
 # Configure Grafana Logs Drilldown
 
 You can use the Configuration page to configure the Grafana Logs Drilldown app like other apps or plugins in Grafana.
-By accessing the app's Administration page, you can view the version history, changelog, configuration, landing page settings, and default fields.
+By accessing the app's Administration page, you can view the version history, changelog, configuration, visual settings, landing page settings, and default fields.
 
 ## Before you begin
 
@@ -46,11 +46,6 @@ The **Configuration** tab contains settings for administrators to configure a co
 - **Default time range**: override the built-in 15-minute default with a range that matches your team's workflows
 - **Maximum time picker interval**: cap how far back users can query, typically to match your Loki retention period or protect query performance
 - **Disable Loki patterns**: turn off the Patterns tab and API calls if your Loki instance doesn't have pattern ingestion enabled
-- **Default visualization**: choose Logs, Table, or JSON as the initial view in the logs panel
-- **Expanded logs view**: choose whether the logs panel initially expands to fill the screen
-- **Logs panel**: choose default line wrapping, unwrapped columns, timestamps, font size, sort order, details mode, and syntax highlighting
-- **Table panel**: choose default line wrapping and sort order
-- **JSON panel**: choose default sort order, line wrapping, and syntax highlighting
 
 ### Configure settings
 
@@ -65,6 +60,30 @@ Active users must reload the app for configuration changes to take effect.
 
 Select a setting to configure it:
 
+- **Default data source** sets the Loki data source used when a new user opens Logs Drilldown for the first time. Individual users can override this by selecting a different data source inside the app. Only Loki data sources are supported.
+
+- **Default time range** controls the time range applied when a user opens Logs Drilldown without a time range already set in the URL. Select the **Use custom default time range** checkbox to enable this setting, which reveals **From** and **To** input fields. Both fields are required. Use relative time expressions such as `now-15m`, `now-1h`, or `now-24h` for the start, and `now` for the end. Absolute date-time values are also accepted. The **From** value must be earlier than the **To** value; if either value is missing or invalid, the **Save settings** button is disabled and an inline error is displayed. When disabled, the app uses its built-in default of the last 15 minutes.
+
+- **Maximum time picker interval** sets an upper bound on the time range interval that users can select in the time picker. The minimum accepted value is one hour (`60m`). Example values: `7d`, `24h`, `2w`. If left empty, users can select any time range.
+
+- **Quick time ranges** aren't set on this page. They come from the Grafana server setting `quick_ranges` in the `[time_picker]` section of `grafana.ini` (or `GF_TIME_PICKER_QUICK_RANGES`). When set, the time picker shows those ranges instead of the built-in list, and the custom default time range above is pinned to the top if the list doesn't already include it. Ranges longer than your Loki retention period or the **Maximum time picker interval** are hidden.
+
+- **Disable Loki patterns** controls whether the Patterns tab and the [Loki Patterns API](https://grafana.com/docs/loki/latest/reference/loki-http-api/#patterns-detection) endpoint are used by Logs Drilldown.
+
+After configuring a setting, click **Save settings** to apply the changes.
+
+## Visual settings tab
+
+The **Visual settings** tab contains the organization defaults for log visualizations:
+
+- **Default visualization**: choose Logs, Table, or JSON as the initial view in the logs panel
+- **Expanded logs view**: choose whether the logs panel initially expands to fill the screen
+- **Logs panel**: choose default line wrapping, unwrapped columns, timestamps, font size, sort order, details mode, and syntax highlighting
+- **Table panel**: choose default line wrapping and sort order
+- **JSON panel**: choose default sort order, line wrapping, and syntax highlighting
+
+To configure these defaults, open **Administration** > **Plugins and data** > **Plugins** > **Grafana Logs Drilldown**, then select **Visual settings**.
+
 - **Default visualization** sets the initial logs panel view for users without a saved browser preference or a visualization in the URL. Select **Logs**, **Table**, or **JSON**, then click **Save settings**. Users can still switch views in the panel header.
 
 - **Expanded logs view** sets whether the logs panel initially expands to fill the screen in Logs, Table, and JSON views. Select **Enabled** or **Disabled**, then click **Save settings**. Saved browser preferences take precedence. Users can override the default with **Expand logs view** or **Condense logs view** in the panel menu. This setting doesn't affect embedded logs, which retain their separate browser preference and expanded default.
@@ -77,17 +96,7 @@ Select a setting to configure it:
 
 Saved browser preferences take precedence over panel defaults. Sort order, visualization, wrapping, and formatting options in the URL also take precedence where supported. Changing a default doesn't overwrite browser preferences. Sort order is shared across visualizations once a user changes it; Logs and JSON also share a saved wrapping preference.
 
-- **Default data source** sets the Loki data source used when a new user opens Logs Drilldown for the first time. Individual users can override this by selecting a different data source inside the app. Only Loki data sources are supported.
-
-- **Default time range** controls the time range applied when a user opens Logs Drilldown without a time range already set in the URL. Select the **Use custom default time range** checkbox to enable this setting, which reveals **From** and **To** input fields. Both fields are required. Use relative time expressions such as `now-15m`, `now-1h`, or `now-24h` for the start, and `now` for the end. Absolute date-time values are also accepted. The **From** value must be earlier than the **To** value; if either value is missing or invalid, the **Save settings** button is disabled and an inline error is displayed. When disabled, the app uses its built-in default of the last 15 minutes.
-
-- **Maximum time picker interval** sets an upper bound on the time range interval that users can select in the time picker. The minimum accepted value is one hour (`60m`). Example values: `7d`, `24h`, `2w`. If left empty, users can select any time range.
-
-- **Quick time ranges** aren't set on this page. They come from the Grafana server setting `quick_ranges` in the `[time_picker]` section of `grafana.ini` (or `GF_TIME_PICKER_QUICK_RANGES`). When set, the time picker shows those ranges instead of the built-in list, and the custom default time range above is pinned to the top if the list doesn't already include it. Ranges longer than your Loki retention period or the **Maximum time picker interval** are hidden.
-
-- **Disable Loki patterns** controls whether the Patterns tab and the [Loki Patterns API](https://grafana.com/docs/loki/latest/reference/loki-http-api/#patterns-detection) endpoint are used by Logs Drilldown.
-
-After configuring a setting, click **Save settings** to apply the changes.
+Click **Save settings** to apply the changes. Active users must reload the app for changes to take effect.
 
 ## Default fields (Beta)
 

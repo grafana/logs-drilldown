@@ -62,14 +62,25 @@ test.describe('Default visualization', () => {
     await page.unrouteAll({ behavior: 'wait' });
   });
 
+  test('opens Visual settings from Configuration', async ({ page }) => {
+    await page.goto(`/plugins/${pluginId}/?page=configuration`);
+    await expect(page.getByTestId(testIds.appConfig.container)).toBeVisible();
+    await expect(page.getByTestId(testIds.appConfig.defaultVisualizationType)).toHaveCount(0);
+    await page.getByRole('tab', { name: 'Visual settings', exact: true }).click();
+    await expect(page.getByTestId(testIds.appConfig.visualSettings)).toBeVisible();
+    await expect(page.getByTestId(testIds.appConfig.defaultVisualizationType)).toBeVisible();
+    await expect(page.getByTestId(testIds.appConfig.interval)).toHaveCount(0);
+    await expect(page.getByTestId(testIds.appConfig.defaultTimeRangeEnabled)).toHaveCount(0);
+  });
+
   for (const [type, label] of [
     ['logs', 'Logs'],
     ['table', 'Table'],
     ['json', 'JSON'],
   ] as const) {
-    test(`saves ${label} in Configuration and opens that panel view`, async ({ page }) => {
+    test(`saves ${label} in Visual settings and opens that panel view`, async ({ page }) => {
       const saved = await configureDefault(page);
-      await page.goto(`/plugins/${pluginId}/?page=configuration`);
+      await page.goto(`/plugins/${pluginId}/?page=visual-settings`);
       const control = page.getByTestId(testIds.appConfig.defaultVisualizationType);
       await control.getByRole('radio', { name: label, exact: true }).check();
       await Promise.all([
@@ -98,7 +109,7 @@ test.describe('Default visualization', () => {
 
   test('saves a disabled expanded logs view default', async ({ page }) => {
     const saved = await configureDefault(page, undefined, { defaultExpandedLogsView: true });
-    await page.goto(`/plugins/${pluginId}/?page=configuration`);
+    await page.goto(`/plugins/${pluginId}/?page=visual-settings`);
     const control = page.getByTestId(testIds.appConfig.defaultExpandedLogsView);
     await control.getByRole('radio', { name: 'Disabled', exact: true }).check();
     await Promise.all([
@@ -227,7 +238,7 @@ test.describe('Default visualization', () => {
   ] as const) {
     test(`applies saved ${label} wrapping and unwrapped columns to the Logs panel`, async ({ page }) => {
       const saved = await configureDefault(page);
-      await page.goto(`/plugins/${pluginId}/?page=configuration`);
+      await page.goto(`/plugins/${pluginId}/?page=visual-settings`);
       await page
         .getByTestId(testIds.appConfig.logsPanel.wrapping)
         .getByRole('radio', { name: 'Disabled', exact: true })
@@ -317,7 +328,7 @@ test.describe('Default visualization', () => {
     page,
   }) => {
     const saved = await configureDefault(page);
-    await page.goto(`/plugins/${pluginId}/?page=configuration`);
+    await page.goto(`/plugins/${pluginId}/?page=visual-settings`);
     for (const [id, name] of [
       [testIds.appConfig.logsPanel.wrapping, 'Disabled'],
       [testIds.appConfig.logsPanel.timestamps, 'Nanoseconds'],
@@ -365,7 +376,7 @@ test.describe('Default visualization', () => {
   test('applies saved Table wrapping and sort order after clearing localStorage', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('grafana.openfeature.logsTablePanelNG', 'true'));
     const saved = await configureDefault(page);
-    await page.goto(`/plugins/${pluginId}/?page=configuration`);
+    await page.goto(`/plugins/${pluginId}/?page=visual-settings`);
     await page
       .getByTestId(testIds.appConfig.tablePanel.wrapping)
       .getByRole('radio', { name: 'Disabled', exact: true })
@@ -397,7 +408,7 @@ test.describe('Default visualization', () => {
 
   test('applies saved JSON sort order, wrapping, and highlighting after clearing localStorage', async ({ page }) => {
     const saved = await configureDefault(page);
-    await page.goto(`/plugins/${pluginId}/?page=configuration`);
+    await page.goto(`/plugins/${pluginId}/?page=visual-settings`);
     await page
       .getByTestId(testIds.appConfig.jsonPanel.sortOrder)
       .getByRole('radio', { name: 'Oldest first', exact: true })
