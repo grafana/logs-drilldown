@@ -23,7 +23,7 @@ function getLogsQuery(request: Request): LokiQuery | undefined {
 async function configureDefault(
   page: Page,
   preference?: LogsVisualizationType,
-  initialJsonData: JsonData = { defaultVisualizationType: 'table' }
+  initialJsonData: JsonData = { visualSettings: { defaultVisualization: 'table' } }
 ) {
   let jsonData: JsonData = { dataSource: 'gdev-loki', ...initialJsonData };
   await page.route(`**/api/plugins/${pluginId}/settings`, async (route) => {
@@ -91,7 +91,7 @@ test.describe('Default visualization', () => {
         page.getByTestId(testIds.appConfig.submit).click(),
       ]);
       await expect(control.getByRole('radio', { name: label, exact: true })).toBeChecked();
-      expect(saved().defaultVisualizationType).toBe(type);
+      expect(saved().visualSettings?.defaultVisualization).toBe(type);
       await openLogs(page);
       await expect(
         page.getByTestId(testIds.logsPanelHeader.visualizationType).getByRole('radio', { name: label, exact: true })
@@ -107,8 +107,41 @@ test.describe('Default visualization', () => {
     ).toBeChecked();
   });
 
+  test('preserves nested panel settings when saving another panel', async ({ page }) => {
+    const visualSettings = {
+      defaultVisualization: 'table' as const,
+      logs: { fontSize: 'small' as const, showTime: false },
+      table: { sortOrder: LogsSortOrder.Ascending },
+      json: { syntaxHighlighting: true },
+    };
+    const saved = await configureDefault(page, undefined, { visualSettings });
+    await page.goto(`/plugins/${pluginId}/?page=visual-settings`);
+    await page
+      .getByTestId(testIds.appConfig.tablePanel.wrapping)
+      .getByRole('radio', { name: 'Disabled', exact: true })
+      .check();
+    await Promise.all([
+      page.waitForResponse(
+        (response) =>
+          response.url().endsWith(`/api/plugins/${pluginId}/settings`) && response.request().method() === 'POST'
+      ),
+      page.getByTestId(testIds.appConfig.submit).click(),
+    ]);
+
+    await expect(
+      page.getByTestId(testIds.appConfig.tablePanel.wrapping).getByRole('radio', { name: 'Disabled', exact: true })
+    ).toBeChecked();
+    await expect(
+      page.getByTestId(testIds.appConfig.logsPanel.fontSize).getByRole('radio', { name: 'Small', exact: true })
+    ).toBeChecked();
+    expect(saved()).toEqual({
+      dataSource: 'gdev-loki',
+      visualSettings: { ...visualSettings, table: { ...visualSettings.table, wrapText: false } },
+    });
+  });
+
   test('saves a disabled expanded logs view default', async ({ page }) => {
-    const saved = await configureDefault(page, undefined, { defaultExpandedLogsView: true });
+    const saved = await configureDefault(page, undefined, { visualSettings: { expandedLogsView: true } });
     await page.goto(`/plugins/${pluginId}/?page=visual-settings`);
     const control = page.getByTestId(testIds.appConfig.defaultExpandedLogsView);
     await control.getByRole('radio', { name: 'Disabled', exact: true }).check();
@@ -120,7 +153,7 @@ test.describe('Default visualization', () => {
       page.getByTestId(testIds.appConfig.submit).click(),
     ]);
     await expect(control.getByRole('radio', { name: 'Disabled', exact: true })).toBeChecked();
-    expect(saved().defaultExpandedLogsView).toBe(false);
+    expect(saved().visualSettings?.expandedLogsView).toBe(false);
     await openLogs(page, 'logs');
     await page.getByTestId(new RegExp(testIds.logsPanelHeader.menu)).click();
     await expect(page.getByTestId(testIds.logsPanelHeader.expandLogs)).toBeVisible();
@@ -129,7 +162,7 @@ test.describe('Default visualization', () => {
   test('keeps the condensed browser preference after reloading with an expanded organization default', async ({
     page,
   }) => {
-    await configureDefault(page, undefined, { defaultExpandedLogsView: true });
+    await configureDefault(page, undefined, { visualSettings: { expandedLogsView: true } });
     await openLogs(page, 'logs');
     const menu = page.getByTestId(new RegExp(testIds.logsPanelHeader.menu));
     await menu.click();
@@ -167,7 +200,7 @@ test.describe('Default visualization', () => {
       page.getByTestId(testIds.appConfig.submit).click(),
     ]);
     await expect(page.getByTestId(testIds.appConfig.defaultTimeRangeFrom)).toHaveValue('now-1h');
-    expect(Object.keys(saved()).filter((key) => key.startsWith('default'))).toEqual(['defaultTimeRange']);
+    expect(saved()).not.toHaveProperty('visualSettings');
   });
 
   for (const logsTablePanelNG of [true, false]) {
@@ -179,10 +212,12 @@ test.describe('Default visualization', () => {
         logsTablePanelNG
       );
       await configureDefault(page, undefined, {
-        defaultVisualizationType: 'logs',
-        defaultSortOrder: LogsSortOrder.Descending,
-        defaultTableSortOrder: LogsSortOrder.Ascending,
-        defaultJSONSortOrder: LogsSortOrder.Descending,
+        visualSettings: {
+          defaultVisualization: 'logs',
+          logs: { sortOrder: LogsSortOrder.Descending },
+          table: { sortOrder: LogsSortOrder.Ascending },
+          json: { sortOrder: LogsSortOrder.Descending },
+        },
       });
       const queries: LokiQuery[] = [];
       page.on('request', (request) => {
@@ -209,8 +244,7 @@ test.describe('Default visualization', () => {
     await page.addInitScript(() => localStorage.setItem('grafana.openfeature.logsTablePanelNG', 'true'));
     await page.addInitScript(() => localStorage.setItem('grafana.explore.logs.sortOrder', 'Descending'));
     await configureDefault(page, undefined, {
-      defaultSortOrder: LogsSortOrder.Descending,
-      defaultTableSortOrder: LogsSortOrder.Ascending,
+      visualSettings: { logs: { sortOrder: LogsSortOrder.Descending }, table: { sortOrder: LogsSortOrder.Ascending } },
     });
     let requests = 0;
     page.on('request', (request) => {
@@ -259,9 +293,13 @@ test.describe('Default visualization', () => {
         page.getByTestId(testIds.appConfig.submit).click(),
       ]);
       expect(saved()).toMatchObject({
-        ...(wrap ? { defaultWrapLogMessage: true } : {}),
-        ...(prettify ? { defaultPrettifyLogMessage: true } : {}),
-        defaultUnwrappedColumns: true,
+        visualSettings: {
+          logs: {
+            ...(wrap ? { wrapLogMessage: true } : {}),
+            ...(prettify ? { prettifyLogMessage: true } : {}),
+            unwrappedColumns: true,
+          },
+        },
       });
       await openLogs(page, 'logs');
       const wrapping = page.getByRole('button', { name: 'Set line wrap', exact: true });
@@ -287,8 +325,7 @@ test.describe('Default visualization', () => {
   test('applies the configured sort order to the legacy Table and its Loki query', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('grafana.openfeature.logsTablePanelNG', 'false'));
     await configureDefault(page, undefined, {
-      defaultTableSortOrder: LogsSortOrder.Ascending,
-      defaultSortOrder: LogsSortOrder.Descending,
+      visualSettings: { table: { sortOrder: LogsSortOrder.Ascending }, logs: { sortOrder: LogsSortOrder.Descending } },
     });
     const directions: string[] = [];
     page.on('request', (request) => {
@@ -314,8 +351,7 @@ test.describe('Default visualization', () => {
     test(`keeps responsive details mode at width ${width} when no default is configured`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1100 });
       await configureDefault(page, undefined, {
-        defaultDetailsMode: undefined,
-        defaultWrapLogMessage: false,
+        visualSettings: { logs: { detailsMode: undefined, wrapLogMessage: false } },
       });
       await page.addInitScript(() => localStorage.removeItem('grafana.explore.logs.detailsMode'));
       await openLogs(page, 'logs');
@@ -349,11 +385,15 @@ test.describe('Default visualization', () => {
       page.getByTestId(testIds.appConfig.logsPanel.fontSize).getByRole('radio', { name: 'Small', exact: true })
     ).toBeChecked();
     expect(saved()).toMatchObject({
-      defaultTimestampResolution: 'ns',
-      defaultFontSize: 'small',
-      defaultSortOrder: LogsSortOrder.Ascending,
-      defaultDetailsMode: 'sidebar',
-      defaultSyntaxHighlighting: false,
+      visualSettings: {
+        logs: {
+          timestampResolution: 'ns',
+          fontSize: 'small',
+          sortOrder: LogsSortOrder.Ascending,
+          detailsMode: 'sidebar',
+          syntaxHighlighting: false,
+        },
+      },
     });
     await page.evaluate(() => localStorage.clear());
     await openLogs(page, 'logs');
@@ -394,7 +434,9 @@ test.describe('Default visualization', () => {
     await expect(
       page.getByTestId(testIds.appConfig.tablePanel.wrapping).getByRole('radio', { name: 'Disabled', exact: true })
     ).toBeChecked();
-    expect(saved()).toMatchObject({ defaultTableWrapText: false, defaultTableSortOrder: LogsSortOrder.Ascending });
+    expect(saved()).toMatchObject({
+      visualSettings: { table: { wrapText: false, sortOrder: LogsSortOrder.Ascending } },
+    });
     await page.evaluate(() => localStorage.clear());
     await openLogs(page, 'table');
     await expect(page.getByRole('button', { name: 'Enable text wrapping', exact: true })).toHaveAttribute(
@@ -431,9 +473,7 @@ test.describe('Default visualization', () => {
       page.getByTestId(testIds.appConfig.jsonPanel.wrapping).getByRole('radio', { name: 'Disabled', exact: true })
     ).toBeChecked();
     expect(saved()).toMatchObject({
-      defaultJSONSortOrder: LogsSortOrder.Ascending,
-      defaultJSONWrapLogMessage: false,
-      defaultJSONSyntaxHighlighting: true,
+      visualSettings: { json: { sortOrder: LogsSortOrder.Ascending, wrapLogMessage: false, syntaxHighlighting: true } },
     });
     await page.evaluate(() => localStorage.clear());
     await openLogs(page, 'json');

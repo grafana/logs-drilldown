@@ -74,10 +74,13 @@ export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
       dedupStrategy: LogsDedupStrategy.none,
       prettifyLogMessage: getBooleanLogOption(
         'prettifyLogMessage',
-        plugin.meta.jsonData?.defaultPrettifyLogMessage ?? false
+        plugin.meta.jsonData?.visualSettings?.logs?.prettifyLogMessage ?? false
       ),
       sortOrder: getLogsSortOrder('logs'),
-      wrapLogMessage: getBooleanLogOption('wrapLogMessage', plugin.meta.jsonData?.defaultWrapLogMessage ?? false),
+      wrapLogMessage: getBooleanLogOption(
+        'wrapLogMessage',
+        plugin.meta.jsonData?.visualSettings?.logs?.wrapLogMessage ?? false
+      ),
       series: [],
       ...state,
     });
@@ -353,15 +356,21 @@ export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
       .setOption('sortOrder', this.state.sortOrder)
       .setOption('wrapLogMessage', this.state.wrapLogMessage)
       .setOption('prettifyLogMessage', this.state.prettifyLogMessage)
-      .setOption('fontSize', getLogOption('fontSize', plugin.meta.jsonData?.defaultFontSize ?? 'default'))
-      .setOption('detailsMode', getLogOption('detailsMode', plugin.meta.jsonData?.defaultDetailsMode))
+      .setOption(
+        'fontSize',
+        getLogOption('fontSize', plugin.meta.jsonData?.visualSettings?.logs?.fontSize ?? 'default')
+      )
+      .setOption('detailsMode', getLogOption('detailsMode', plugin.meta.jsonData?.visualSettings?.logs?.detailsMode))
       .setOption(
         'syntaxHighlighting',
-        getBooleanLogOption('syntaxHighlighting', plugin.meta.jsonData?.defaultSyntaxHighlighting ?? true)
+        getBooleanLogOption(
+          'syntaxHighlighting',
+          plugin.meta.jsonData?.visualSettings?.logs?.syntaxHighlighting ?? true
+        )
       )
       .setOption(
         'unwrappedColumns',
-        getBooleanLogOption('unwrappedColumns', plugin.meta.jsonData?.defaultUnwrappedColumns ?? false)
+        getBooleanLogOption('unwrappedColumns', plugin.meta.jsonData?.visualSettings?.logs?.unwrappedColumns ?? false)
       )
       .setOption('dedupStrategy', this.state.dedupStrategy);
 
@@ -369,10 +378,13 @@ export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
       panel.setOption('showTime', true);
     } else {
       panel
-        .setOption('showTime', getBooleanLogOption('showTime', plugin.meta.jsonData?.defaultShowTime ?? true))
+        .setOption(
+          'showTime',
+          getBooleanLogOption('showTime', plugin.meta.jsonData?.visualSettings?.logs?.showTime ?? true)
+        )
         .setOption(
           'timestampResolution',
-          getLogOption('timestampResolution', plugin.meta.jsonData?.defaultTimestampResolution ?? 'ms')
+          getLogOption('timestampResolution', plugin.meta.jsonData?.visualSettings?.logs?.timestampResolution ?? 'ms')
         )
         .setOption('showControls', true)
         .setOption('controlsStorageKey', LOG_OPTIONS_LOCALSTORAGE_KEY)

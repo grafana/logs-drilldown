@@ -155,7 +155,7 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
       showCopyLogLink: true,
       sortOrder: this.state.sortOrder,
       displayedFields: parentScene.state.displayedFields,
-      wrapText: getBooleanLogOption('wrapText', plugin.meta.jsonData?.defaultTableWrapText ?? true),
+      wrapText: getBooleanLogOption('wrapText', plugin.meta.jsonData?.visualSettings?.table?.wrapText ?? true),
     }));
 
     panelBuilder.setOverrides((builder: FieldConfigOverridesBuilder<FieldConfig>) => {

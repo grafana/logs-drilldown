@@ -150,7 +150,7 @@ describe('AppConfig', () => {
       expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith('grafana-lokiexplore-app', {
         enabled: true,
         pinned: false,
-        jsonData: { ...plugin.meta.jsonData, defaultVisualizationType: 'json' },
+        jsonData: { ...plugin.meta.jsonData, visualSettings: { defaultVisualization: 'json' } },
       })
     );
     expect(mockLocationServiceReload).toHaveBeenCalled();
@@ -167,7 +167,7 @@ describe('AppConfig', () => {
       await waitFor(() =>
         expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
           'grafana-lokiexplore-app',
-          expect.objectContaining({ jsonData: expect.objectContaining({ defaultExpandedLogsView: true }) })
+          expect.objectContaining({ jsonData: expect.objectContaining({ visualSettings: { expandedLogsView: true } }) })
         )
       );
     });
@@ -175,7 +175,7 @@ describe('AppConfig', () => {
     it('saves an explicitly disabled expanded logs view default', async () => {
       const user = userEvent.setup();
       const plugin = createPluginMeta();
-      plugin.meta.jsonData = { defaultExpandedLogsView: true };
+      plugin.meta.jsonData = { visualSettings: { expandedLogsView: true } };
       renderVisualSettings(plugin);
       const group = screen.getByTestId(testIds.appConfig.defaultExpandedLogsView);
       expect(within(group).getByRole('radio', { name: 'Enabled' })).toBeChecked();
@@ -184,7 +184,9 @@ describe('AppConfig', () => {
       await waitFor(() =>
         expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
           'grafana-lokiexplore-app',
-          expect.objectContaining({ jsonData: expect.objectContaining({ defaultExpandedLogsView: false }) })
+          expect.objectContaining({
+            jsonData: expect.objectContaining({ visualSettings: { expandedLogsView: false } }),
+          })
         )
       );
     });
@@ -197,7 +199,11 @@ describe('AppConfig', () => {
 
     it('saves the selected default visualization alongside existing settings', async () => {
       const plugin = createPluginMeta();
-      plugin.meta.jsonData = { interval: '24h', patternsDisabled: true, defaultVisualizationType: 'table' };
+      plugin.meta.jsonData = {
+        interval: '24h',
+        patternsDisabled: true,
+        visualSettings: { defaultVisualization: 'table' },
+      };
       const user = userEvent.setup();
       renderVisualSettings(plugin);
       const group = screen.getByRole('radiogroup', { name: 'Default visualization' });
@@ -209,9 +215,9 @@ describe('AppConfig', () => {
           'grafana-lokiexplore-app',
           expect.objectContaining({
             jsonData: expect.objectContaining({
-              defaultVisualizationType: 'json',
               interval: '24h',
               patternsDisabled: true,
+              visualSettings: { defaultVisualization: 'json' },
             }),
           })
         )
@@ -246,9 +252,13 @@ describe('AppConfig', () => {
           'grafana-lokiexplore-app',
           expect.objectContaining({
             jsonData: expect.objectContaining({
-              ...(wrap ? { defaultWrapLogMessage: true } : {}),
-              ...(prettify ? { defaultPrettifyLogMessage: true } : {}),
-              defaultUnwrappedColumns: true,
+              visualSettings: {
+                logs: {
+                  ...(wrap ? { wrapLogMessage: true } : {}),
+                  ...(prettify ? { prettifyLogMessage: true } : {}),
+                  unwrappedColumns: true,
+                },
+              },
             }),
           })
         )
@@ -265,10 +275,10 @@ describe('AppConfig', () => {
       const user = userEvent.setup();
       const plugin = createPluginMeta();
       plugin.meta.jsonData = {
-        defaultVisualizationType: 'json',
-        defaultWrapLogMessage: true,
-        defaultPrettifyLogMessage: true,
-        defaultUnwrappedColumns: true,
+        visualSettings: {
+          defaultVisualization: 'json',
+          logs: { wrapLogMessage: true, prettifyLogMessage: true, unwrappedColumns: true },
+        },
       };
       renderVisualSettings(plugin);
       const wrapping = screen.getByTestId(testIds.appConfig.logsPanel.wrapping);
@@ -283,10 +293,10 @@ describe('AppConfig', () => {
           'grafana-lokiexplore-app',
           expect.objectContaining({
             jsonData: expect.objectContaining({
-              defaultVisualizationType: 'json',
-              defaultWrapLogMessage: false,
-              defaultPrettifyLogMessage: false,
-              defaultUnwrappedColumns: false,
+              visualSettings: {
+                defaultVisualization: 'json',
+                logs: { wrapLogMessage: false, prettifyLogMessage: false, unwrappedColumns: false },
+              },
             }),
           })
         )
@@ -294,17 +304,41 @@ describe('AppConfig', () => {
     });
 
     it.each([
-      [testIds.appConfig.logsPanel.timestamps, 'Disabled', { defaultShowTime: false }],
-      [testIds.appConfig.logsPanel.timestamps, 'Nanoseconds', { defaultTimestampResolution: 'ns' }],
-      [testIds.appConfig.logsPanel.fontSize, 'Small', { defaultFontSize: 'small' }],
-      [testIds.appConfig.logsPanel.sortOrder, 'Oldest first', { defaultSortOrder: LogsSortOrder.Ascending }],
-      [testIds.appConfig.logsPanel.detailsMode, 'Sidebar', { defaultDetailsMode: 'sidebar' }],
-      [testIds.appConfig.logsPanel.syntaxHighlighting, 'Disabled', { defaultSyntaxHighlighting: false }],
-      [testIds.appConfig.tablePanel.wrapping, 'Disabled', { defaultTableWrapText: false }],
-      [testIds.appConfig.tablePanel.sortOrder, 'Oldest first', { defaultTableSortOrder: LogsSortOrder.Ascending }],
-      [testIds.appConfig.jsonPanel.sortOrder, 'Oldest first', { defaultJSONSortOrder: LogsSortOrder.Ascending }],
-      [testIds.appConfig.jsonPanel.wrapping, 'Disabled', { defaultJSONWrapLogMessage: false }],
-      [testIds.appConfig.jsonPanel.syntaxHighlighting, 'Enabled', { defaultJSONSyntaxHighlighting: true }],
+      [testIds.appConfig.logsPanel.timestamps, 'Disabled', { visualSettings: { logs: { showTime: false } } }],
+      [
+        testIds.appConfig.logsPanel.timestamps,
+        'Nanoseconds',
+        { visualSettings: { logs: { timestampResolution: 'ns' } } },
+      ],
+      [testIds.appConfig.logsPanel.fontSize, 'Small', { visualSettings: { logs: { fontSize: 'small' } } }],
+      [
+        testIds.appConfig.logsPanel.sortOrder,
+        'Oldest first',
+        { visualSettings: { logs: { sortOrder: LogsSortOrder.Ascending } } },
+      ],
+      [testIds.appConfig.logsPanel.detailsMode, 'Sidebar', { visualSettings: { logs: { detailsMode: 'sidebar' } } }],
+      [
+        testIds.appConfig.logsPanel.syntaxHighlighting,
+        'Disabled',
+        { visualSettings: { logs: { syntaxHighlighting: false } } },
+      ],
+      [testIds.appConfig.tablePanel.wrapping, 'Disabled', { visualSettings: { table: { wrapText: false } } }],
+      [
+        testIds.appConfig.tablePanel.sortOrder,
+        'Oldest first',
+        { visualSettings: { table: { sortOrder: LogsSortOrder.Ascending } } },
+      ],
+      [
+        testIds.appConfig.jsonPanel.sortOrder,
+        'Oldest first',
+        { visualSettings: { json: { sortOrder: LogsSortOrder.Ascending } } },
+      ],
+      [testIds.appConfig.jsonPanel.wrapping, 'Disabled', { visualSettings: { json: { wrapLogMessage: false } } }],
+      [
+        testIds.appConfig.jsonPanel.syntaxHighlighting,
+        'Enabled',
+        { visualSettings: { json: { syntaxHighlighting: true } } },
+      ],
     ] as const)('saves %s as %s', async (testId, label, expected) => {
       const user = userEvent.setup();
       renderVisualSettings();
@@ -321,17 +355,18 @@ describe('AppConfig', () => {
     it('loads all panel defaults from jsonData', () => {
       const plugin = createPluginMeta();
       plugin.meta.jsonData = {
-        defaultShowTime: false,
-        defaultTimestampResolution: 'ns',
-        defaultFontSize: 'small',
-        defaultSortOrder: LogsSortOrder.Ascending,
-        defaultDetailsMode: 'sidebar',
-        defaultSyntaxHighlighting: false,
-        defaultTableWrapText: false,
-        defaultTableSortOrder: LogsSortOrder.Ascending,
-        defaultJSONSortOrder: LogsSortOrder.Ascending,
-        defaultJSONWrapLogMessage: false,
-        defaultJSONSyntaxHighlighting: true,
+        visualSettings: {
+          logs: {
+            showTime: false,
+            timestampResolution: 'ns',
+            fontSize: 'small',
+            sortOrder: LogsSortOrder.Ascending,
+            detailsMode: 'sidebar',
+            syntaxHighlighting: false,
+          },
+          table: { wrapText: false, sortOrder: LogsSortOrder.Ascending },
+          json: { sortOrder: LogsSortOrder.Ascending, wrapLogMessage: false, syntaxHighlighting: true },
+        },
       };
       renderVisualSettings(plugin);
       for (const [testId, label] of [
@@ -488,6 +523,53 @@ describe('AppConfig', () => {
   });
 
   describe('Save settings', () => {
+    it('does not create visualization overrides when visual settings are saved unchanged', async () => {
+      const user = userEvent.setup();
+      const plugin = createPluginMeta();
+      plugin.meta.jsonData = { interval: '24h' };
+      renderVisualSettings(plugin);
+      await user.click(screen.getByTestId(testIds.appConfig.submit));
+
+      await waitFor(() =>
+        expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
+          'grafana-lokiexplore-app',
+          expect.objectContaining({ jsonData: { interval: '24h' } })
+        )
+      );
+    });
+
+    it('preserves sibling options and other panels when changing one log option', async () => {
+      const user = userEvent.setup();
+      const plugin = createPluginMeta();
+      const visualSettings = {
+        defaultVisualization: 'json' as const,
+        expandedLogsView: true,
+        logs: { fontSize: 'default' as const, sortOrder: LogsSortOrder.Ascending },
+        table: { wrapText: false },
+        json: { syntaxHighlighting: true },
+      };
+      plugin.meta.jsonData = { interval: '24h', visualSettings };
+      renderVisualSettings(plugin);
+      await user.click(
+        within(screen.getByTestId(testIds.appConfig.logsPanel.syntaxHighlighting)).getByRole('radio', {
+          name: 'Disabled',
+        })
+      );
+      await user.click(screen.getByTestId(testIds.appConfig.submit));
+
+      await waitFor(() =>
+        expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
+          'grafana-lokiexplore-app',
+          expect.objectContaining({
+            jsonData: {
+              interval: '24h',
+              visualSettings: { ...visualSettings, logs: { ...visualSettings.logs, syntaxHighlighting: false } },
+            },
+          })
+        )
+      );
+    });
+
     it('does not create panel overrides when only the default time range changes', async () => {
       const user = userEvent.setup();
       renderAppConfig();
@@ -513,11 +595,11 @@ describe('AppConfig', () => {
       const user = userEvent.setup();
       const plugin = createPluginMeta();
       plugin.meta.jsonData = {
-        defaultDetailsMode: 'inline',
-        defaultExpandedLogsView: false,
-        defaultJSONWrapLogMessage: true,
-        defaultFontSize: 'default',
-        defaultSyntaxHighlighting: false,
+        visualSettings: {
+          expandedLogsView: false,
+          logs: { detailsMode: 'inline', fontSize: 'default', syntaxHighlighting: false },
+          json: { wrapLogMessage: true },
+        },
       };
       renderAppConfig(plugin);
       fireEvent.change(getIntervalInput(), { target: { value: '24h' } });
@@ -549,9 +631,7 @@ describe('AppConfig', () => {
         expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
           'grafana-lokiexplore-app',
           expect.objectContaining({
-            jsonData: {
-              defaultTableWrapText: false,
-            },
+            jsonData: { visualSettings: { table: { wrapText: false } } },
           })
         )
       );

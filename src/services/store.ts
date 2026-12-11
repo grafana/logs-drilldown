@@ -423,13 +423,7 @@ export function setLogsFieldExtremesField(sceneRef: SceneObject, value: string) 
 export type LogsVisualizationType = 'json' | 'logs' | 'table';
 
 export function getLogsSortOrder(visualizationType: LogsVisualizationType): LogsSortOrder {
-  const jsonData = plugin.meta.jsonData;
-  const defaultSortOrder =
-    visualizationType === 'table'
-      ? jsonData?.defaultTableSortOrder
-      : visualizationType === 'json'
-        ? jsonData?.defaultJSONSortOrder
-        : jsonData?.defaultSortOrder;
+  const defaultSortOrder = plugin.meta.jsonData?.visualSettings?.[visualizationType]?.sortOrder;
   return getLogOption('sortOrder', defaultSortOrder ?? LogsSortOrder.Descending);
 }
 
@@ -451,7 +445,7 @@ export function getLogsVisualizationType(): LogsVisualizationType {
     case 'json':
       return 'json';
     default:
-      return plugin.meta.jsonData?.defaultVisualizationType ?? 'logs';
+      return plugin.meta.jsonData?.visualSettings?.defaultVisualization ?? 'logs';
   }
 }
 
@@ -489,7 +483,9 @@ export function setJSONMetadataVisibility(state: boolean) {
 const JSON_VIZ_HIGHLIGHT_VISIBLE_KEY = `${pluginJson.id}.jsonViz.highlight`;
 export function getJSONHighlightState(): boolean {
   const storedValue = localStorage.getItem(JSON_VIZ_HIGHLIGHT_VISIBLE_KEY);
-  return storedValue === null ? (plugin.meta.jsonData?.defaultJSONSyntaxHighlighting ?? false) : !!storedValue;
+  return storedValue === null
+    ? (plugin.meta.jsonData?.visualSettings?.json?.syntaxHighlighting ?? false)
+    : !!storedValue;
 }
 
 export function setJSONHighlightVisibility(state: boolean) {
@@ -647,7 +643,7 @@ export function getExpandedLogsView(sceneRef: SceneObject) {
   const stored = localStorage.getItem(`${pluginJson.id}.logs${embedded ? '.embedded' : ''}.expanded`);
   // Embedded logs keep their expanded default independently of the organization setting.
   if (stored === null) {
-    return embedded ? true : (plugin.meta.jsonData?.defaultExpandedLogsView ?? false);
+    return embedded ? true : (plugin.meta.jsonData?.visualSettings?.expandedLogsView ?? false);
   }
   try {
     return Boolean(JSON.parse(String(stored)));

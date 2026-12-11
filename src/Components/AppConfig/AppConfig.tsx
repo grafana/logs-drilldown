@@ -25,26 +25,34 @@ import { isValidTimeRange } from 'services/utils';
 
 export type JsonData = {
   dataSource?: string;
-  defaultDetailsMode?: 'inline' | 'sidebar';
-  defaultExpandedLogsView?: boolean;
-  defaultFontSize?: 'default' | 'small';
-  defaultJSONSortOrder?: LogsSortOrder;
-  defaultJSONSyntaxHighlighting?: boolean;
-  defaultJSONWrapLogMessage?: boolean;
-  defaultPrettifyLogMessage?: boolean;
-  defaultShowTime?: boolean;
-  defaultSortOrder?: LogsSortOrder;
-  defaultSyntaxHighlighting?: boolean;
-  defaultTableSortOrder?: LogsSortOrder;
-  defaultTableWrapText?: boolean;
   /** When set, used as the initial time range when opening the app (if URL has no from/to). */
   defaultTimeRange?: { from: string; to: string };
-  defaultTimestampResolution?: 'ms' | 'ns';
-  defaultUnwrappedColumns?: boolean;
-  defaultVisualizationType?: LogsVisualizationType;
-  defaultWrapLogMessage?: boolean;
   interval?: string;
   patternsDisabled?: boolean;
+  visualSettings?: {
+    defaultVisualization?: LogsVisualizationType;
+    expandedLogsView?: boolean;
+    json?: {
+      sortOrder?: LogsSortOrder;
+      syntaxHighlighting?: boolean;
+      wrapLogMessage?: boolean;
+    };
+    logs?: {
+      detailsMode?: 'inline' | 'sidebar';
+      fontSize?: 'default' | 'small';
+      prettifyLogMessage?: boolean;
+      showTime?: boolean;
+      sortOrder?: LogsSortOrder;
+      syntaxHighlighting?: boolean;
+      timestampResolution?: 'ms' | 'ns';
+      unwrappedColumns?: boolean;
+      wrapLogMessage?: boolean;
+    };
+    table?: {
+      sortOrder?: LogsSortOrder;
+      wrapText?: boolean;
+    };
+  };
 };
 
 type State = {

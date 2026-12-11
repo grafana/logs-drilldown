@@ -64,25 +64,25 @@ describe('getLogsVisualizationType', () => {
   });
 
   it.each(['logs', 'table', 'json'] as const)('uses the saved browser preference %s', (type) => {
-    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    plugin.meta.jsonData = { visualSettings: { defaultVisualization: 'table' } };
     localStorage.setItem('grafana.explore.logs.visualisationType', type);
     expect(getLogsVisualizationType()).toBe(type);
   });
 
   it.each(['logs', 'table', 'json'] as const)('uses the configured default %s without a browser preference', (type) => {
-    plugin.meta.jsonData = { defaultVisualizationType: type };
+    plugin.meta.jsonData = { visualSettings: { defaultVisualization: type } };
     expect(getLogsVisualizationType()).toBe(type);
     expect(localStorage.length).toBe(0);
   });
 
   it('ignores invalid browser choices', () => {
-    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    plugin.meta.jsonData = { visualSettings: { defaultVisualization: 'table' } };
     localStorage.setItem('grafana.explore.logs.visualisationType', 'invalid');
     expect(getLogsVisualizationType()).toBe('table');
   });
 
   it.each(['logs', 'table', 'json'] as const)('prefers the %s visualization in the URL', (type) => {
-    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    plugin.meta.jsonData = { visualSettings: { defaultVisualization: 'table' } };
     localStorage.setItem('grafana.explore.logs.visualisationType', 'json');
     const params = new URLSearchParams({ visualizationType: JSON.stringify(type) });
     locationService.replace(`/a/grafana-lokiexplore-app/explore?${params}`);
@@ -91,7 +91,7 @@ describe('getLogsVisualizationType', () => {
   });
 
   it.each(['invalid', '"invalid"', '{}', 'null', ''])('ignores an invalid URL visualization %s', (value) => {
-    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    plugin.meta.jsonData = { visualSettings: { defaultVisualization: 'table' } };
     localStorage.setItem('grafana.explore.logs.visualisationType', 'json');
     const params = new URLSearchParams({ visualizationType: value });
     locationService.replace(`/a/grafana-lokiexplore-app/explore?${params}`);
@@ -189,19 +189,19 @@ describe('getExpandedLogsView', () => {
     });
 
     it('uses the organization default without saving a browser preference', () => {
-      plugin.meta.jsonData = { defaultExpandedLogsView: true };
+      plugin.meta.jsonData = { visualSettings: { expandedLogsView: true } };
       expect(getExpandedLogsView(sceneRef)).toBe(true);
       expect(localStorage.getItem(NON_EMBEDDED_KEY)).toBeNull();
     });
 
     it.each([true, false])('keeps a saved %s preference ahead of the organization default', (expanded) => {
-      plugin.meta.jsonData = { defaultExpandedLogsView: !expanded };
+      plugin.meta.jsonData = { visualSettings: { expandedLogsView: !expanded } };
       localStorage.setItem(NON_EMBEDDED_KEY, JSON.stringify(expanded));
       expect(getExpandedLogsView(sceneRef)).toBe(expanded);
     });
 
     it('uses an explicitly disabled organization default', () => {
-      plugin.meta.jsonData = { defaultExpandedLogsView: false };
+      plugin.meta.jsonData = { visualSettings: { expandedLogsView: false } };
       expect(getExpandedLogsView(sceneRef)).toBe(false);
     });
 
@@ -229,12 +229,12 @@ describe('getExpandedLogsView', () => {
     });
 
     it('keeps its expanded default when the organization default is disabled', () => {
-      plugin.meta.jsonData = { defaultExpandedLogsView: false };
+      plugin.meta.jsonData = { visualSettings: { expandedLogsView: false } };
       expect(getExpandedLogsView(sceneRef)).toBe(true);
     });
 
     it('respects a stored "false" preference over the embedded default', () => {
-      plugin.meta.jsonData = { defaultExpandedLogsView: true };
+      plugin.meta.jsonData = { visualSettings: { expandedLogsView: true } };
       localStorage.setItem(EMBEDDED_KEY, 'false');
       expect(getExpandedLogsView(sceneRef)).toBe(false);
     });

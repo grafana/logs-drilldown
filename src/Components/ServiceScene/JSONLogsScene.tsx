@@ -84,7 +84,10 @@ export class JSONLogsScene extends SceneObjectBase<JSONLogsSceneState> {
       JSONFiltersSupported: null,
       lineLimitScene: state.lineLimitScene ?? new LineLimitScene({}),
       sortOrder: getLogsSortOrder('json'),
-      wrapLogMessage: getBooleanLogOption('wrapLogMessage', plugin.meta.jsonData?.defaultJSONWrapLogMessage ?? true),
+      wrapLogMessage: getBooleanLogOption(
+        'wrapLogMessage',
+        plugin.meta.jsonData?.visualSettings?.json?.wrapLogMessage ?? true
+      ),
     });
 
     this.addActivationHandler(this.onActivate.bind(this));

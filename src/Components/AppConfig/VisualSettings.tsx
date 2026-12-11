@@ -11,52 +11,64 @@ import type { LogsVisualizationType } from 'services/store';
 import { testIds } from 'services/testIds';
 import { getObjectKeys } from 'services/utils';
 
+type VisualSettingsConfig = NonNullable<JsonData['visualSettings']>;
+
 type State = {
-  defaultDetailsMode: 'inline' | 'sidebar';
-  defaultExpandedLogsView: boolean;
-  defaultFontSize: 'default' | 'small';
-  defaultJSONSortOrder: LogsSortOrder;
-  defaultJSONSyntaxHighlighting: boolean;
-  defaultJSONWrapLogMessage: boolean;
-  defaultPrettifyLogMessage: boolean;
-  defaultShowTime: boolean;
-  defaultSortOrder: LogsSortOrder;
-  defaultSyntaxHighlighting: boolean;
-  defaultTableSortOrder: LogsSortOrder;
-  defaultTableWrapText: boolean;
-  defaultTimestampResolution: 'ms' | 'ns';
-  defaultUnwrappedColumns: boolean;
-  defaultVisualizationType: LogsVisualizationType;
-  defaultWrapLogMessage: boolean;
+  defaultVisualization: LogsVisualizationType;
+  expandedLogsView: boolean;
+  json: Required<NonNullable<VisualSettingsConfig['json']>>;
+  logs: Required<NonNullable<VisualSettingsConfig['logs']>>;
+  table: Required<NonNullable<VisualSettingsConfig['table']>>;
 };
 
 const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData>>) => {
   const { jsonData } = plugin.meta;
+  const configuredVisualSettings = jsonData?.visualSettings;
   const initialState: State = {
-    defaultVisualizationType: jsonData?.defaultVisualizationType ?? 'logs',
-    defaultExpandedLogsView: jsonData?.defaultExpandedLogsView ?? false,
-    defaultWrapLogMessage: jsonData?.defaultWrapLogMessage ?? false,
-    defaultPrettifyLogMessage: jsonData?.defaultPrettifyLogMessage ?? false,
-    defaultUnwrappedColumns: jsonData?.defaultUnwrappedColumns ?? false,
-    defaultShowTime: jsonData?.defaultShowTime ?? true,
-    defaultTimestampResolution: jsonData?.defaultTimestampResolution ?? 'ms',
-    defaultFontSize: jsonData?.defaultFontSize ?? 'default',
-    defaultSortOrder: jsonData?.defaultSortOrder ?? LogsSortOrder.Descending,
-    defaultDetailsMode: jsonData?.defaultDetailsMode ?? 'inline',
-    defaultSyntaxHighlighting: jsonData?.defaultSyntaxHighlighting ?? true,
-    defaultTableWrapText: jsonData?.defaultTableWrapText ?? true,
-    defaultTableSortOrder: jsonData?.defaultTableSortOrder ?? LogsSortOrder.Descending,
-    defaultJSONSortOrder: jsonData?.defaultJSONSortOrder ?? LogsSortOrder.Descending,
-    defaultJSONWrapLogMessage: jsonData?.defaultJSONWrapLogMessage ?? true,
-    defaultJSONSyntaxHighlighting: jsonData?.defaultJSONSyntaxHighlighting ?? false,
+    defaultVisualization: configuredVisualSettings?.defaultVisualization ?? 'logs',
+    expandedLogsView: configuredVisualSettings?.expandedLogsView ?? false,
+    logs: {
+      wrapLogMessage: configuredVisualSettings?.logs?.wrapLogMessage ?? false,
+      prettifyLogMessage: configuredVisualSettings?.logs?.prettifyLogMessage ?? false,
+      unwrappedColumns: configuredVisualSettings?.logs?.unwrappedColumns ?? false,
+      showTime: configuredVisualSettings?.logs?.showTime ?? true,
+      timestampResolution: configuredVisualSettings?.logs?.timestampResolution ?? 'ms',
+      fontSize: configuredVisualSettings?.logs?.fontSize ?? 'default',
+      sortOrder: configuredVisualSettings?.logs?.sortOrder ?? LogsSortOrder.Descending,
+      detailsMode: configuredVisualSettings?.logs?.detailsMode ?? 'inline',
+      syntaxHighlighting: configuredVisualSettings?.logs?.syntaxHighlighting ?? true,
+    },
+    table: {
+      wrapText: configuredVisualSettings?.table?.wrapText ?? true,
+      sortOrder: configuredVisualSettings?.table?.sortOrder ?? LogsSortOrder.Descending,
+    },
+    json: {
+      sortOrder: configuredVisualSettings?.json?.sortOrder ?? LogsSortOrder.Descending,
+      wrapLogMessage: configuredVisualSettings?.json?.wrapLogMessage ?? true,
+      syntaxHighlighting: configuredVisualSettings?.json?.syntaxHighlighting ?? false,
+    },
   };
   const [state, setState] = useState<State>(initialState);
 
-  const changedPanelDefaults = Object.fromEntries(
-    getObjectKeys(state)
-      .filter((key) => state[key] !== initialState[key])
-      .map((key) => [key, state[key]])
-  );
+  const visualSettings: VisualSettingsConfig = { ...configuredVisualSettings };
+  if (state.defaultVisualization !== initialState.defaultVisualization) {
+    visualSettings.defaultVisualization = state.defaultVisualization;
+  }
+  if (state.expandedLogsView !== initialState.expandedLogsView) {
+    visualSettings.expandedLogsView = state.expandedLogsView;
+  }
+  for (const panel of ['logs', 'table', 'json'] as const) {
+    const current = state[panel];
+    const initial = initialState[panel];
+    const changes = Object.fromEntries(
+      getObjectKeys(current)
+        .filter((key) => current[key] !== initial[key])
+        .map((key) => [key, current[key]])
+    );
+    if (Object.keys(changes).length) {
+      visualSettings[panel] = { ...configuredVisualSettings?.[panel], ...changes };
+    }
+  }
 
   return (
     <FeatureFlagContext>
@@ -77,9 +89,9 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                 { label: t('components.app-config.visualization.table', 'Table'), value: 'table' },
                 { label: t('components.app-config.visualization.json', 'JSON'), value: 'json' },
               ]}
-              value={state.defaultVisualizationType}
+              value={state.defaultVisualization}
               size="sm"
-              onChange={(defaultVisualizationType) => setState({ ...state, defaultVisualizationType })}
+              onChange={(defaultVisualization) => setState({ ...state, defaultVisualization })}
             />
           </Field>
 
@@ -97,9 +109,9 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                 { label: t('components.app-config.logs-panel.enabled', 'Enabled'), value: true },
                 { label: t('components.app-config.logs-panel.disabled', 'Disabled'), value: false },
               ]}
-              value={state.defaultExpandedLogsView}
+              value={state.expandedLogsView}
               size="sm"
-              onChange={(defaultExpandedLogsView) => setState({ ...state, defaultExpandedLogsView })}
+              onChange={(expandedLogsView) => setState({ ...state, expandedLogsView })}
             />
           </Field>
 
@@ -124,18 +136,21 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                       value: 'json',
                     },
                   ]}
-                  value={!state.defaultWrapLogMessage ? 'off' : state.defaultPrettifyLogMessage ? 'json' : 'on'}
+                  value={!state.logs.wrapLogMessage ? 'off' : state.logs.prettifyLogMessage ? 'json' : 'on'}
                   size="sm"
                   onChange={(wrapping) =>
                     setState({
                       ...state,
-                      defaultWrapLogMessage: wrapping !== 'off',
-                      defaultPrettifyLogMessage: wrapping === 'json',
+                      logs: {
+                        ...state.logs,
+                        wrapLogMessage: wrapping !== 'off',
+                        prettifyLogMessage: wrapping === 'json',
+                      },
                     })
                   }
                 />
               </Field>
-              {!state.defaultWrapLogMessage && (
+              {!state.logs.wrapLogMessage && (
                 <Field
                   label={t('components.app-config.logs-panel.columns', 'Columns for unwrapped fields')}
                   description={t(
@@ -150,9 +165,9 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                       { label: t('components.app-config.logs-panel.enabled', 'Enabled'), value: true },
                       { label: t('components.app-config.logs-panel.disabled', 'Disabled'), value: false },
                     ]}
-                    value={state.defaultUnwrappedColumns}
+                    value={state.logs.unwrappedColumns}
                     size="sm"
-                    onChange={(defaultUnwrappedColumns) => setState({ ...state, defaultUnwrappedColumns })}
+                    onChange={(unwrappedColumns) => setState({ ...state, logs: { ...state.logs, unwrappedColumns } })}
                   />
                 </Field>
               )}
@@ -165,28 +180,31 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                     { label: t('components.app-config.logs-panel.milliseconds', 'Milliseconds'), value: 'ms' },
                     { label: t('components.app-config.logs-panel.nanoseconds', 'Nanoseconds'), value: 'ns' },
                   ]}
-                  value={state.defaultShowTime ? state.defaultTimestampResolution : 'off'}
+                  value={state.logs.showTime ? state.logs.timestampResolution : 'off'}
                   size="sm"
                   onChange={(resolution) =>
                     setState({
                       ...state,
-                      defaultShowTime: resolution !== 'off',
-                      defaultTimestampResolution: resolution === 'off' ? state.defaultTimestampResolution : resolution,
+                      logs: {
+                        ...state.logs,
+                        showTime: resolution !== 'off',
+                        timestampResolution: resolution === 'off' ? state.logs.timestampResolution : resolution,
+                      },
                     })
                   }
                 />
               </Field>
               <Field label={t('components.app-config.logs-panel.font-size', 'Font size')}>
-                <RadioButtonGroup<State['defaultFontSize']>
+                <RadioButtonGroup<State['logs']['fontSize']>
                   aria-label={t('components.app-config.logs-panel.font-size', 'Font size')}
                   data-testid={testIds.appConfig.logsPanel.fontSize}
                   options={[
                     { label: t('components.app-config.logs-panel.font-default', 'Default'), value: 'default' },
                     { label: t('components.app-config.logs-panel.font-small', 'Small'), value: 'small' },
                   ]}
-                  value={state.defaultFontSize}
+                  value={state.logs.fontSize}
                   size="sm"
-                  onChange={(defaultFontSize) => setState({ ...state, defaultFontSize })}
+                  onChange={(fontSize) => setState({ ...state, logs: { ...state.logs, fontSize } })}
                 />
               </Field>
               <Field label={t('components.app-config.visualization.sort-order', 'Sort order')}>
@@ -203,22 +221,22 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                       value: LogsSortOrder.Ascending,
                     },
                   ]}
-                  value={state.defaultSortOrder}
+                  value={state.logs.sortOrder}
                   size="sm"
-                  onChange={(defaultSortOrder) => setState({ ...state, defaultSortOrder })}
+                  onChange={(sortOrder) => setState({ ...state, logs: { ...state.logs, sortOrder } })}
                 />
               </Field>
               <Field label={t('components.app-config.logs-panel.details-mode', 'Details mode')}>
-                <RadioButtonGroup<State['defaultDetailsMode']>
+                <RadioButtonGroup<State['logs']['detailsMode']>
                   aria-label={t('components.app-config.logs-panel.details-mode', 'Details mode')}
                   data-testid={testIds.appConfig.logsPanel.detailsMode}
                   options={[
                     { label: t('components.app-config.logs-panel.details-inline', 'Inline'), value: 'inline' },
                     { label: t('components.app-config.logs-panel.details-sidebar', 'Sidebar'), value: 'sidebar' },
                   ]}
-                  value={state.defaultDetailsMode}
+                  value={state.logs.detailsMode}
                   size="sm"
-                  onChange={(defaultDetailsMode) => setState({ ...state, defaultDetailsMode })}
+                  onChange={(detailsMode) => setState({ ...state, logs: { ...state.logs, detailsMode } })}
                 />
               </Field>
               <Field label={t('components.app-config.visualization.syntax-highlighting', 'Syntax highlighting')}>
@@ -229,9 +247,9 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                     { label: t('components.app-config.logs-panel.enabled', 'Enabled'), value: true },
                     { label: t('components.app-config.logs-panel.disabled', 'Disabled'), value: false },
                   ]}
-                  value={state.defaultSyntaxHighlighting}
+                  value={state.logs.syntaxHighlighting}
                   size="sm"
-                  onChange={(defaultSyntaxHighlighting) => setState({ ...state, defaultSyntaxHighlighting })}
+                  onChange={(syntaxHighlighting) => setState({ ...state, logs: { ...state.logs, syntaxHighlighting } })}
                 />
               </Field>
             </FieldSet>
@@ -254,9 +272,9 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                     { label: t('components.app-config.logs-panel.enabled', 'Enabled'), value: true },
                     { label: t('components.app-config.logs-panel.disabled', 'Disabled'), value: false },
                   ]}
-                  value={state.defaultTableWrapText}
+                  value={state.table.wrapText}
                   size="sm"
-                  onChange={(defaultTableWrapText) => setState({ ...state, defaultTableWrapText })}
+                  onChange={(wrapText) => setState({ ...state, table: { ...state.table, wrapText } })}
                 />
               </Field>
               <Field label={t('components.app-config.visualization.sort-order', 'Sort order')}>
@@ -273,9 +291,9 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                       value: LogsSortOrder.Ascending,
                     },
                   ]}
-                  value={state.defaultTableSortOrder}
+                  value={state.table.sortOrder}
                   size="sm"
-                  onChange={(defaultTableSortOrder) => setState({ ...state, defaultTableSortOrder })}
+                  onChange={(sortOrder) => setState({ ...state, table: { ...state.table, sortOrder } })}
                 />
               </Field>
             </FieldSet>
@@ -304,9 +322,9 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                       value: LogsSortOrder.Ascending,
                     },
                   ]}
-                  value={state.defaultJSONSortOrder}
+                  value={state.json.sortOrder}
                   size="sm"
-                  onChange={(defaultJSONSortOrder) => setState({ ...state, defaultJSONSortOrder })}
+                  onChange={(sortOrder) => setState({ ...state, json: { ...state.json, sortOrder } })}
                 />
               </Field>
               <Field label={t('components.app-config.logs-panel.wrapping', 'Line wrapping')}>
@@ -317,9 +335,9 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                     { label: t('components.app-config.logs-panel.enabled', 'Enabled'), value: true },
                     { label: t('components.app-config.logs-panel.disabled', 'Disabled'), value: false },
                   ]}
-                  value={state.defaultJSONWrapLogMessage}
+                  value={state.json.wrapLogMessage}
                   size="sm"
-                  onChange={(defaultJSONWrapLogMessage) => setState({ ...state, defaultJSONWrapLogMessage })}
+                  onChange={(wrapLogMessage) => setState({ ...state, json: { ...state.json, wrapLogMessage } })}
                 />
               </Field>
               <Field label={t('components.app-config.visualization.syntax-highlighting', 'Syntax highlighting')}>
@@ -330,15 +348,18 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                     { label: t('components.app-config.logs-panel.enabled', 'Enabled'), value: true },
                     { label: t('components.app-config.logs-panel.disabled', 'Disabled'), value: false },
                   ]}
-                  value={state.defaultJSONSyntaxHighlighting}
+                  value={state.json.syntaxHighlighting}
                   size="sm"
-                  onChange={(defaultJSONSyntaxHighlighting) => setState({ ...state, defaultJSONSyntaxHighlighting })}
+                  onChange={(syntaxHighlighting) => setState({ ...state, json: { ...state.json, syntaxHighlighting } })}
                 />
               </Field>
             </FieldSet>
           </Box>
         </FieldSet>
-        <ConfigFooter plugin={plugin} jsonData={{ ...jsonData, ...changedPanelDefaults }} />
+        <ConfigFooter
+          plugin={plugin}
+          jsonData={{ ...jsonData, ...(Object.keys(visualSettings).length ? { visualSettings } : {}) }}
+        />
       </div>
     </FeatureFlagContext>
   );

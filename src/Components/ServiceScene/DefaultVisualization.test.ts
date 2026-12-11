@@ -26,12 +26,12 @@ describe('default visualization', () => {
   });
 
   it.each(['logs', 'table', 'json'] as const)('initializes the panel with the configured %s view', (type) => {
-    plugin.meta.jsonData = { defaultVisualizationType: type };
+    plugin.meta.jsonData = { visualSettings: { defaultVisualization: type } };
     expect(new LogsListScene({}).state.visualizationType).toBe(type);
   });
 
   it('keeps a visualization specified in the URL ahead of the administrator default and browser preference', () => {
-    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    plugin.meta.jsonData = { visualSettings: { defaultVisualization: 'table' } };
     localStorage.setItem('grafana.explore.logs.visualisationType', 'json');
     const scene = new LogsListScene({});
     expect(scene.state.visualizationType).toBe('json');
@@ -40,7 +40,7 @@ describe('default visualization', () => {
   });
 
   it.each(['logs', 'table', 'json'] as const)('initializes the %s visualization directly from the URL', (type) => {
-    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    plugin.meta.jsonData = { visualSettings: { defaultVisualization: 'table' } };
     localStorage.setItem('grafana.explore.logs.visualisationType', 'json');
     const params = new URLSearchParams({ visualizationType: JSON.stringify(type) });
     locationService.replace(`/a/grafana-lokiexplore-app/explore?${params}`);
@@ -48,26 +48,26 @@ describe('default visualization', () => {
   });
 
   it('falls back to the configured default when the saved browser preference is invalid', () => {
-    plugin.meta.jsonData = { defaultVisualizationType: 'table' };
+    plugin.meta.jsonData = { visualSettings: { defaultVisualization: 'table' } };
     localStorage.setItem('grafana.explore.logs.visualisationType', 'invalid');
     expect(new LogsListScene({}).state.visualizationType).toBe('table');
   });
 
   it('uses configured line wrapping and formatting without saving browser preferences', () => {
-    plugin.meta.jsonData = { defaultWrapLogMessage: true, defaultPrettifyLogMessage: true };
+    plugin.meta.jsonData = { visualSettings: { logs: { wrapLogMessage: true, prettifyLogMessage: true } } };
     expect(new LogsPanelScene({}).state).toMatchObject({ wrapLogMessage: true, prettifyLogMessage: true });
     expect(localStorage.length).toBe(0);
   });
 
   it('keeps saved false wrapping and formatting preferences ahead of the configured defaults', () => {
-    plugin.meta.jsonData = { defaultWrapLogMessage: true, defaultPrettifyLogMessage: true };
+    plugin.meta.jsonData = { visualSettings: { logs: { wrapLogMessage: true, prettifyLogMessage: true } } };
     localStorage.setItem('grafana.explore.logs.wrapLogMessage', 'false');
     localStorage.setItem('grafana.explore.logs.prettifyLogMessage', 'false');
     expect(new LogsPanelScene({}).state).toMatchObject({ wrapLogMessage: false, prettifyLogMessage: false });
   });
 
   it('keeps URL wrapping and formatting ahead of configured defaults', () => {
-    plugin.meta.jsonData = { defaultWrapLogMessage: true, defaultPrettifyLogMessage: true };
+    plugin.meta.jsonData = { visualSettings: { logs: { wrapLogMessage: true, prettifyLogMessage: true } } };
     const panel = new LogsPanelScene({});
     panel.updateFromUrl({ wrapLogMessage: 'false', prettifyLogMessage: 'false' });
     expect(panel.state).toMatchObject({ wrapLogMessage: false, prettifyLogMessage: false });
@@ -75,9 +75,11 @@ describe('default visualization', () => {
 
   it('applies independent configured sort orders to each visualization', () => {
     plugin.meta.jsonData = {
-      defaultSortOrder: LogsSortOrder.Ascending,
-      defaultTableSortOrder: LogsSortOrder.Descending,
-      defaultJSONSortOrder: LogsSortOrder.Ascending,
+      visualSettings: {
+        logs: { sortOrder: LogsSortOrder.Ascending },
+        table: { sortOrder: LogsSortOrder.Descending },
+        json: { sortOrder: LogsSortOrder.Ascending },
+      },
     };
     expect(new LogsPanelScene({}).state.sortOrder).toBe(LogsSortOrder.Ascending);
     expect(new LogsTablePanelScene({}).state.sortOrder).toBe(LogsSortOrder.Descending);
@@ -86,9 +88,11 @@ describe('default visualization', () => {
 
   it('preserves the saved sort order across all visualizations', () => {
     plugin.meta.jsonData = {
-      defaultSortOrder: LogsSortOrder.Ascending,
-      defaultTableSortOrder: LogsSortOrder.Ascending,
-      defaultJSONSortOrder: LogsSortOrder.Ascending,
+      visualSettings: {
+        logs: { sortOrder: LogsSortOrder.Ascending },
+        table: { sortOrder: LogsSortOrder.Ascending },
+        json: { sortOrder: LogsSortOrder.Ascending },
+      },
     };
     localStorage.setItem('grafana.explore.logs.sortOrder', LogsSortOrder.Descending);
     expect(new LogsPanelScene({}).state.sortOrder).toBe(LogsSortOrder.Descending);
@@ -98,13 +102,13 @@ describe('default visualization', () => {
   });
 
   it('applies the configured sort order to the legacy Table without saving a browser preference', () => {
-    plugin.meta.jsonData = { defaultTableSortOrder: LogsSortOrder.Ascending };
+    plugin.meta.jsonData = { visualSettings: { table: { sortOrder: LogsSortOrder.Ascending } } };
     expect(new LogsTableScene({}).state.sortOrder).toBe(LogsSortOrder.Ascending);
     expect(localStorage.length).toBe(0);
   });
 
   it('keeps the URL sort order ahead of the configured legacy Table default', () => {
-    plugin.meta.jsonData = { defaultTableSortOrder: LogsSortOrder.Ascending };
+    plugin.meta.jsonData = { visualSettings: { table: { sortOrder: LogsSortOrder.Ascending } } };
     const panel = new LogsTableScene({});
     expect(panel.state.sortOrder).toBe(LogsSortOrder.Ascending);
     panel.updateFromUrl({ sortOrder: JSON.stringify(LogsSortOrder.Descending) });
@@ -112,20 +116,20 @@ describe('default visualization', () => {
   });
 
   it('applies JSON wrapping and highlighting defaults without saving browser preferences', () => {
-    plugin.meta.jsonData = { defaultJSONWrapLogMessage: false, defaultJSONSyntaxHighlighting: true };
+    plugin.meta.jsonData = { visualSettings: { json: { wrapLogMessage: false, syntaxHighlighting: true } } };
     expect(new JSONLogsScene({}).state).toMatchObject({ wrapLogMessage: false, hasHighlight: true });
     expect(localStorage.length).toBe(0);
   });
 
   it('preserves explicitly disabled JSON highlighting and enabled wrapping preferences', () => {
-    plugin.meta.jsonData = { defaultJSONWrapLogMessage: false, defaultJSONSyntaxHighlighting: true };
+    plugin.meta.jsonData = { visualSettings: { json: { wrapLogMessage: false, syntaxHighlighting: true } } };
     localStorage.setItem('grafana.explore.logs.wrapLogMessage', 'true');
     localStorage.setItem('grafana-lokiexplore-app.jsonViz.highlight', '');
     expect(new JSONLogsScene({}).state).toMatchObject({ wrapLogMessage: true, hasHighlight: false });
   });
 
   it('applies false JSON wrapping and sort order from the URL ahead of defaults', () => {
-    plugin.meta.jsonData = { defaultJSONWrapLogMessage: true, defaultJSONSortOrder: LogsSortOrder.Ascending };
+    plugin.meta.jsonData = { visualSettings: { json: { wrapLogMessage: true, sortOrder: LogsSortOrder.Ascending } } };
     const panel = new JSONLogsScene({});
     panel.updateFromUrl({ wrapLogMessage: 'false', sortOrder: JSON.stringify(LogsSortOrder.Descending) });
     expect(panel.state).toMatchObject({ wrapLogMessage: false, sortOrder: LogsSortOrder.Descending });
