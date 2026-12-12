@@ -1,5 +1,6 @@
 import { LogsSortOrder } from '@grafana/data';
 import { locationService } from '@grafana/runtime';
+import { VizPanel } from '@grafana/scenes';
 
 import { plugin } from '../../module';
 import { JSONLogsScene } from './JSONLogsScene';
@@ -134,6 +135,21 @@ describe('default visualization', () => {
     expect(panel.state.sortOrder).toBe(LogsSortOrder.Ascending);
     panel.updateFromUrl({ sortOrder: JSON.stringify(LogsSortOrder.Descending) });
     expect(panel.state.sortOrder).toBe(LogsSortOrder.Descending);
+  });
+
+  it('synchronizes the Table panel with URL sort changes without replacing the browser preference', () => {
+    localStorage.setItem('grafana.explore.logs.sortOrder', LogsSortOrder.Descending);
+    const panel = new VizPanel({ pluginId: 'logstable', options: { sortOrder: LogsSortOrder.Descending } });
+    const scene = new LogsTablePanelScene({ panel });
+
+    scene.updateFromUrl({ sortOrder: JSON.stringify(LogsSortOrder.Ascending) });
+    expect(scene.state.sortOrder).toBe(LogsSortOrder.Ascending);
+    expect(panel.state.options.sortOrder).toBe(LogsSortOrder.Ascending);
+    expect(localStorage.getItem('grafana.explore.logs.sortOrder')).toBe(LogsSortOrder.Descending);
+
+    scene.updateFromUrl({ sortOrder: JSON.stringify(LogsSortOrder.Descending) });
+    expect(scene.state.sortOrder).toBe(LogsSortOrder.Descending);
+    expect(panel.state.options.sortOrder).toBe(LogsSortOrder.Descending);
   });
 
   it('applies JSON wrapping and highlighting defaults without saving browser preferences', () => {

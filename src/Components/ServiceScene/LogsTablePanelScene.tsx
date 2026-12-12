@@ -115,6 +115,12 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
         const decodedSortOrder = narrowLogsSortOrder(JSON.parse(values.sortOrder));
         if (decodedSortOrder) {
           this.setState({ sortOrder: decodedSortOrder });
+          this.state.panel?.setState({
+            options: {
+              ...this.getPanelOptions(),
+              sortOrder: decodedSortOrder,
+            },
+          });
         }
       }
     } catch (e) {
@@ -146,6 +152,7 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
   }
 
   public onActivate() {
+    this.setStateFromUrl();
     const parentScene = this.getParentScene();
     const panelBuilder = new VizConfigBuilder<LogsTableOptions, {}>('logstable', pluginVersion, () => ({
       ...defaultOptions,
@@ -194,7 +201,6 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
       panel,
     });
     setControlsExpandedStateFromLocalStorage(this.getParentScene());
-    this.setStateFromUrl();
 
     this._subs.add(
       this.getParentScene().subscribeToState((newState, prevState) => {
