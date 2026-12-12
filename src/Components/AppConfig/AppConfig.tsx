@@ -48,6 +48,9 @@ export type JsonData = {
       unwrappedColumns?: boolean;
       wrapLogMessage?: boolean;
     };
+    logsVolume?: {
+      collapsed?: boolean;
+    };
     table?: {
       sortOrder?: LogsSortOrder;
       wrapText?: boolean;

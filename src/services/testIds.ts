@@ -10,6 +10,9 @@ export const testIds = {
     defaultVisualizationType: 'data-testid ac-default-visualization-type',
     defaultExpandedLogsView: 'data-testid ac-default-expanded-logs-view',
     interval: 'data-testid ac-interval-input',
+    logsVolume: {
+      collapsed: 'data-testid ac-logs-volume-collapsed',
+    },
     logsPanel: {
       wrapping: 'data-testid ac-logs-panel-wrapping',
       columns: 'data-testid ac-logs-panel-columns',

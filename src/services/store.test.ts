@@ -9,7 +9,9 @@ import {
   getDefaultDatasourceUid,
   getExpandedLogsView,
   getLogsVisualizationType,
+  getLogsVolumeOption,
   getLogsVolumeView,
+  setLogsVolumeOption,
   setLogsVolumeView,
 } from './store';
 import pluginJson from 'plugin.json';
@@ -166,6 +168,33 @@ describe('getDefaultDatasourceUid', () => {
     jest.mocked(getDataSourceInstanceList).mockRejectedValue(error);
 
     await expect(getDefaultDatasourceUid()).rejects.toThrow(error);
+  });
+});
+
+describe('getLogsVolumeOption', () => {
+  const key = 'grafana.explore.logs.logsVolume.collapsed';
+
+  beforeEach(() => {
+    localStorage.clear();
+    plugin.meta.jsonData = {};
+  });
+
+  it('starts expanded without saving a browser preference', () => {
+    expect(getLogsVolumeOption('collapsed')).toBe(false);
+    expect(localStorage.getItem(key)).toBeNull();
+  });
+
+  it.each([true, false])('uses the organization collapsed default %s without saving a preference', (collapsed) => {
+    plugin.meta.jsonData = { visualSettings: { logsVolume: { collapsed } } };
+    expect(getLogsVolumeOption('collapsed')).toBe(collapsed);
+    expect(localStorage.getItem(key)).toBeNull();
+  });
+
+  it.each([true, false])('keeps the saved collapsed preference %s ahead of the organization default', (collapsed) => {
+    plugin.meta.jsonData = { visualSettings: { logsVolume: { collapsed: !collapsed } } };
+    setLogsVolumeOption('collapsed', JSON.stringify(collapsed));
+    expect(getLogsVolumeOption('collapsed')).toBe(collapsed);
+    expect(localStorage.getItem(key)).toBe(JSON.stringify(collapsed));
   });
 });
 

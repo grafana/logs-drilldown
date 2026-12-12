@@ -312,7 +312,7 @@ export class LogsVolumePanel extends SceneObjectBase<LogsVolumePanelState> {
   }
 
   private setCollapsed(collapsed: boolean | undefined) {
-    setLogsVolumeOption('collapsed', collapsed ? 'true' : undefined);
+    setLogsVolumeOption('collapsed', collapsed ? 'true' : 'false');
     this.setPanel();
     syncLogsListPanelHeightFromScene(sceneGraph.getAncestor(this, ServiceScene));
   }

@@ -18,6 +18,7 @@ type State = {
   expandedLogsView: boolean;
   json: Required<NonNullable<VisualSettingsConfig['json']>>;
   logs: Required<NonNullable<VisualSettingsConfig['logs']>>;
+  logsVolume: Required<NonNullable<VisualSettingsConfig['logsVolume']>>;
   table: Required<NonNullable<VisualSettingsConfig['table']>>;
 };
 
@@ -38,6 +39,9 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
       detailsMode: configuredVisualSettings?.logs?.detailsMode ?? 'inline',
       syntaxHighlighting: configuredVisualSettings?.logs?.syntaxHighlighting ?? true,
     },
+    logsVolume: {
+      collapsed: configuredVisualSettings?.logsVolume?.collapsed ?? false,
+    },
     table: {
       wrapText: configuredVisualSettings?.table?.wrapText ?? true,
       sortOrder: configuredVisualSettings?.table?.sortOrder ?? LogsSortOrder.Descending,
@@ -57,7 +61,7 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
   if (state.expandedLogsView !== initialState.expandedLogsView) {
     visualSettings.expandedLogsView = state.expandedLogsView;
   }
-  for (const panel of ['logs', 'table', 'json'] as const) {
+  for (const panel of ['logs', 'table', 'json', 'logsVolume'] as const) {
     const current = state[panel];
     const initial = initialState[panel];
     const changes = Object.fromEntries(
@@ -96,18 +100,38 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
           </Field>
 
           <Field
-            label={t('components.app-config.expanded-logs-view.title', 'Expanded logs view')}
+            label={t('components.app-config.logs-volume.title', 'Log volume')}
             description={t(
-              'components.app-config.expanded-logs-view.description',
-              'Expand the logs panel to fill the screen in Logs, Table, and JSON views. Saved browser preferences take precedence. Does not affect embedded logs.'
+              'components.app-config.logs-volume.description',
+              'Choose whether the log volume chart starts expanded or collapsed. Saved browser preferences take precedence.'
             )}
           >
             <RadioButtonGroup<boolean>
-              aria-label={t('components.app-config.expanded-logs-view.title', 'Expanded logs view')}
+              aria-label={t('components.app-config.logs-volume.title', 'Log volume')}
+              data-testid={testIds.appConfig.logsVolume.collapsed}
+              options={[
+                { label: t('components.app-config.interface.expanded', 'Expanded'), value: false },
+                { label: t('components.app-config.interface.collapsed', 'Collapsed'), value: true },
+              ]}
+              value={state.logsVolume.collapsed}
+              size="sm"
+              onChange={(collapsed) => setState({ ...state, logsVolume: { ...state.logsVolume, collapsed } })}
+            />
+          </Field>
+
+          <Field
+            label={t('components.app-config.expanded-logs-view.title', 'Logs view')}
+            description={t(
+              'components.app-config.expanded-logs-view.description',
+              'Choose whether the logs panel fills the screen in Logs, Table, and JSON views. Saved browser preferences take precedence. Does not affect embedded logs.'
+            )}
+          >
+            <RadioButtonGroup<boolean>
+              aria-label={t('components.app-config.expanded-logs-view.title', 'Logs view')}
               data-testid={testIds.appConfig.defaultExpandedLogsView}
               options={[
-                { label: t('components.app-config.logs-panel.enabled', 'Enabled'), value: true },
-                { label: t('components.app-config.logs-panel.disabled', 'Disabled'), value: false },
+                { label: t('components.app-config.interface.expanded', 'Expanded'), value: true },
+                { label: t('components.app-config.interface.collapsed', 'Collapsed'), value: false },
               ]}
               value={state.expandedLogsView}
               size="sm"

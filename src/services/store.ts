@@ -370,7 +370,8 @@ export function setLogsVolumeOption(option: 'collapsed', value: string | undefin
 }
 
 export function getLogsVolumeOption(option: 'collapsed') {
-  return Boolean(localStorage.getItem(`${LOGS_VOLUME_LOCALSTORAGE_KEY}.${option}`));
+  const stored = localStorage.getItem(`${LOGS_VOLUME_LOCALSTORAGE_KEY}.${option}`);
+  return stored === null ? (plugin.meta.jsonData?.visualSettings?.logsVolume?.collapsed ?? false) : stored === 'true';
 }
 
 function getLogsVolumeAggregateByKey(sceneRef: SceneObject) {

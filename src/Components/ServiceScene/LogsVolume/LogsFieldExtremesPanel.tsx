@@ -208,7 +208,7 @@ export class LogsFieldExtremesPanel extends SceneObjectBase<LogsFieldExtremesPan
   }
 
   private onCollapsedChange(isCollapsed: boolean) {
-    setLogsVolumeOption('collapsed', isCollapsed ? 'true' : undefined);
+    setLogsVolumeOption('collapsed', isCollapsed ? 'true' : 'false');
     this.setState({ collapsed: isCollapsed });
     this.setPanel();
     syncLogsListPanelHeightFromScene(sceneGraph.getAncestor(this, ServiceScene));

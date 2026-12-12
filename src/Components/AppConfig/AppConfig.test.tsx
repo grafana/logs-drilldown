@@ -160,9 +160,12 @@ describe('AppConfig', () => {
     it('saves the expanded logs view default', async () => {
       const user = userEvent.setup();
       renderVisualSettings();
-      const group = screen.getByRole('radiogroup', { name: 'Expanded logs view' });
-      expect(within(group).getByRole('radio', { name: 'Disabled' })).toBeChecked();
-      await user.click(within(group).getByRole('radio', { name: 'Enabled' }));
+      const group = screen.getByRole('radiogroup', { name: 'Logs view' });
+      expect(within(group).getByRole('radio', { name: 'Collapsed' })).toBeChecked();
+      expect(
+        within(screen.getByTestId(testIds.appConfig.logsVolume.collapsed)).getByRole('radio', { name: 'Expanded' })
+      ).toBeChecked();
+      await user.click(within(group).getByRole('radio', { name: 'Expanded' }));
       await user.click(screen.getByRole('button', { name: 'Save settings' }));
       await waitFor(() =>
         expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
@@ -178,8 +181,8 @@ describe('AppConfig', () => {
       plugin.meta.jsonData = { visualSettings: { expandedLogsView: true } };
       renderVisualSettings(plugin);
       const group = screen.getByTestId(testIds.appConfig.defaultExpandedLogsView);
-      expect(within(group).getByRole('radio', { name: 'Enabled' })).toBeChecked();
-      await user.click(within(group).getByRole('radio', { name: 'Disabled' }));
+      expect(within(group).getByRole('radio', { name: 'Expanded' })).toBeChecked();
+      await user.click(within(group).getByRole('radio', { name: 'Collapsed' }));
       await user.click(screen.getByTestId(testIds.appConfig.submit));
       await waitFor(() =>
         expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
@@ -190,6 +193,29 @@ describe('AppConfig', () => {
         )
       );
     });
+
+    it.each([true, false])(
+      'saves the log volume collapsed default %s alongside existing settings',
+      async (collapsed) => {
+        const user = userEvent.setup();
+        const plugin = createPluginMeta();
+        const visualSettings = { expandedLogsView: true, logsVolume: { collapsed: !collapsed } };
+        plugin.meta.jsonData = { interval: '24h', visualSettings };
+        renderVisualSettings(plugin);
+        const group = screen.getByTestId(testIds.appConfig.logsVolume.collapsed);
+        expect(within(group).getByRole('radio', { name: collapsed ? 'Expanded' : 'Collapsed' })).toBeChecked();
+        await user.click(within(group).getByRole('radio', { name: collapsed ? 'Collapsed' : 'Expanded' }));
+        await user.click(screen.getByTestId(testIds.appConfig.submit));
+        await waitFor(() =>
+          expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
+            'grafana-lokiexplore-app',
+            expect.objectContaining({
+              jsonData: { interval: '24h', visualSettings: { ...visualSettings, logsVolume: { collapsed } } },
+            })
+          )
+        );
+      }
+    );
 
     it('starts with Logs when no default visualization is configured', () => {
       renderVisualSettings();
@@ -545,6 +571,7 @@ describe('AppConfig', () => {
         defaultVisualization: 'json' as const,
         expandedLogsView: true,
         logs: { fontSize: 'default' as const, sortOrder: LogsSortOrder.Ascending },
+        logsVolume: { collapsed: true },
         table: { wrapText: false },
         json: { syntaxHighlighting: true },
       };

@@ -77,7 +77,8 @@ After configuring a setting, click **Save settings** to apply the changes.
 The **Visual settings** tab contains the organization defaults for log visualizations:
 
 - **Default visualization**: choose Logs, Table, or JSON as the initial view in the logs panel
-- **Expanded logs view**: choose whether the logs panel initially expands to fill the screen
+- **Log volume**: choose whether the chart initially appears expanded or collapsed; expanded by default
+- **Logs view**: choose whether the logs panel initially expands to fill the screen; collapsed by default
 - **Logs panel**: choose default line wrapping, unwrapped columns, timestamps, font size, sort order, details mode, and syntax highlighting
 - **Table panel**: choose default line wrapping and sort order
 - **JSON panel**: choose default sort order, line wrapping, and syntax highlighting
@@ -86,7 +87,9 @@ To configure these defaults, open **Administration** > **Plugins and data** > **
 
 - **Default visualization** sets the initial logs panel view for users without a saved browser preference or a visualization in the URL. Select **Logs**, **Table**, or **JSON**, then click **Save settings**. Users can still switch views in the panel header.
 
-- **Expanded logs view** sets whether the logs panel initially expands to fill the screen in Logs, Table, and JSON views. Select **Enabled** or **Disabled**, then click **Save settings**. Saved browser preferences take precedence. Users can override the default with **Expand logs view** or **Condense logs view** in the panel menu. This setting doesn't affect embedded logs, which retain their separate browser preference and expanded default.
+- **Log volume** sets whether the chart initially appears **Expanded** or **Collapsed**. The built-in default is **Expanded**. Saved browser preferences take precedence, and users can expand or collapse the chart from its header.
+
+- **Logs view** sets whether the logs panel initially expands to fill the screen in Logs, Table, and JSON views. Select **Expanded** or **Collapsed**, then click **Save settings**. The built-in default is **Collapsed**. Saved browser preferences take precedence. Users can override the default with **Expand logs view** or **Condense logs view** in the panel menu. This setting doesn't affect embedded logs, which retain their separate browser preference and expanded default.
 
 - **Logs panel** sets default line wrapping to **Disabled**, **Enabled**, or **Enabled with JSON formatting**. When wrapping is disabled, **Columns for unwrapped fields** controls whether displayed fields are aligned in columns. You can also disable timestamps or show them with millisecond or nanosecond resolution, choose **Default** or **Small** font size, set the sort order to **Newest first** or **Oldest first**, open log details **Inline** or in a **Sidebar**, and enable or disable syntax highlighting.
 

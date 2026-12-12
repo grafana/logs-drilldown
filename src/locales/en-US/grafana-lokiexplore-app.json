@@ -76,8 +76,12 @@
       "description-start-range": "Start of the range (e.g. now-15m, now-1h, now-24h)",
       "disable-patterns-description": "Disables Logs Drilldown's usage of the <2>Loki Patterns API</2> endpoint, and removes the Patterns tab.",
       "expanded-logs-view": {
-        "description": "Expand the logs panel to fill the screen in Logs, Table, and JSON views. Saved browser preferences take precedence. Does not affect embedded logs.",
-        "title": "Expanded logs view"
+        "description": "Choose whether the logs panel fills the screen in Logs, Table, and JSON views. Saved browser preferences take precedence. Does not affect embedded logs.",
+        "title": "Logs view"
+      },
+      "interface": {
+        "collapsed": "Collapsed",
+        "expanded": "Expanded"
       },
       "interval-invalid-error": "Interval is invalid. Please enter an interval longer than \"60m\". For example: 3d, 1w, 1m",
       "interval-placeholder": "7d",
@@ -112,6 +116,10 @@
         "wrapping-disabled": "Disabled",
         "wrapping-enabled": "Enabled",
         "wrapping-json": "Enabled with JSON formatting"
+      },
+      "logs-volume": {
+        "description": "Choose whether the log volume chart starts expanded or collapsed. Saved browser preferences take precedence.",
+        "title": "Log volume"
       },
       "max-interval-description": "The maximum interval that can be selected in the time picker within the Grafana Logs Drilldown app. If empty, users can select any time range interval in Grafana Logs Drilldown. <br/>Example values: 7d, 24h, 2w",
       "patterns-placeholder": "7d",
