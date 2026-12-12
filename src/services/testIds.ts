@@ -1,4 +1,14 @@
 export const testIds = {
+  queryCode: {
+    toggle: 'data-testid query-code-toggle',
+    editor: 'data-testid query-code-editor',
+    run: 'data-testid query-code-run',
+    reload: 'data-testid query-code-reload',
+    validation: 'data-testid query-code-validation',
+    preview: 'data-testid query-code-preview',
+    previewToggle: 'data-testid query-code-preview-toggle',
+    explore: 'data-testid query-code-explore',
+  },
   appConfig: {
     apiKey: 'data-testid ac-api-key',
     apiUrl: 'data-testid ac-api-url',
@@ -60,6 +70,7 @@ export const testIds = {
     search: 'data-testid search-services',
   },
   header: {
+    filters: 'data-testid exploration-filters',
     pluginHeaderToolbar: 'data-testid plugin-header-toolbar',
     pluginInfoButton: 'data-testid plugin-info-button',
     refreshPicker: 'data-testid RefreshPicker run button',

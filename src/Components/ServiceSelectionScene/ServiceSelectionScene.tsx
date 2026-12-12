@@ -1257,6 +1257,14 @@ function getStyles(theme: GrafanaTheme2) {
       position: 'relative',
     }),
     tabsButtons: css({
+      [theme.breakpoints.down('md')]: {
+        position: 'static',
+        justifyContent: 'flex-start',
+        marginTop: theme.spacing(1),
+      },
+      alignItems: 'center',
+      display: 'flex',
+      gap: theme.spacing(1),
       position: 'absolute',
       right: 0,
       bottom: theme.spacing(0.75),

@@ -76,6 +76,7 @@ export const SERVICE_URL_KEYS_NO_TIMERANGE = [`var-${VAR_DATASOURCE}`, `var-${VA
 export const SERVICE_URL_EXCLUDED_KEYS = [`var-${VAR_JSON_FIELDS}`, `var-${VAR_LINE_FORMAT}`];
 //@todo why patterns and var-patterns?
 export const DRILLDOWN_URL_KEYS = [
+  'queryCode',
   'from',
   'to',
   'mode',

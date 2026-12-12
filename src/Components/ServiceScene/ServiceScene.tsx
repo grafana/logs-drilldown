@@ -1097,9 +1097,9 @@ function getDetectedFieldsQueryRunner() {
   );
 }
 
-function getLogsQueryQueryRunner(sceneRef: SceneObject) {
-  const query = {
-    ...buildDataQuery(LOG_STREAM_SELECTOR_EXPR, { refId: LOGS_PANEL_QUERY_REFID }),
+export function buildLogsQuery(sceneRef: SceneObject, expression = LOG_STREAM_SELECTOR_EXPR) {
+  return {
+    ...buildDataQuery(expression, { refId: LOGS_PANEL_QUERY_REFID }),
     get direction() {
       const sortOrder =
         getLogsPanelSortOrderFromURL() || getLogOption<LogsSortOrder>('sortOrder', LogsSortOrder.Descending);
@@ -1109,8 +1109,10 @@ function getLogsQueryQueryRunner(sceneRef: SceneObject) {
       return getMaxLines(sceneRef);
     },
   };
+}
 
-  return getQueryRunner([query], undefined);
+function getLogsQueryQueryRunner(sceneRef: SceneObject) {
+  return getQueryRunner([buildLogsQuery(sceneRef)], undefined);
 }
 
 function getLogCountQueryRunner() {
