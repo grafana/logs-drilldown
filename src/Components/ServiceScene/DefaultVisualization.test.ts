@@ -66,11 +66,32 @@ describe('default visualization', () => {
     expect(new LogsPanelScene({}).state).toMatchObject({ wrapLogMessage: false, prettifyLogMessage: false });
   });
 
-  it('keeps URL wrapping and formatting ahead of configured defaults', () => {
+  it('ignores URL wrapping and formatting in favor of configured defaults', () => {
     plugin.meta.jsonData = { visualSettings: { logs: { wrapLogMessage: true, prettifyLogMessage: true } } };
     const panel = new LogsPanelScene({});
     panel.updateFromUrl({ wrapLogMessage: 'false', prettifyLogMessage: 'false' });
+    expect(panel.state).toMatchObject({ wrapLogMessage: true, prettifyLogMessage: true });
+    expect(panel.getUrlState()).not.toHaveProperty('wrapLogMessage');
+    expect(panel.getUrlState()).not.toHaveProperty('prettifyLogMessage');
+  });
+
+  it('ignores URL wrapping and formatting in favor of saved browser preferences', () => {
+    plugin.meta.jsonData = { visualSettings: { logs: { wrapLogMessage: true, prettifyLogMessage: true } } };
+    localStorage.setItem('grafana.explore.logs.wrapLogMessage', 'false');
+    localStorage.setItem('grafana.explore.logs.prettifyLogMessage', 'false');
+    const panel = new LogsPanelScene({});
+    panel.updateFromUrl({ wrapLogMessage: 'true', prettifyLogMessage: 'true' });
     expect(panel.state).toMatchObject({ wrapLogMessage: false, prettifyLogMessage: false });
+  });
+
+  it('uses built-in wrapping defaults when legacy URL options are present', () => {
+    const logs = new LogsPanelScene({});
+    logs.updateFromUrl({ wrapLogMessage: 'true', prettifyLogMessage: 'true' });
+    expect(logs.state).toMatchObject({ wrapLogMessage: false, prettifyLogMessage: false });
+
+    const json = new JSONLogsScene({});
+    json.updateFromUrl({ wrapLogMessage: 'false' });
+    expect(json.state.wrapLogMessage).toBe(true);
   });
 
   it('applies independent configured sort orders to each visualization', () => {
@@ -128,10 +149,19 @@ describe('default visualization', () => {
     expect(new JSONLogsScene({}).state).toMatchObject({ wrapLogMessage: true, hasHighlight: false });
   });
 
-  it('applies false JSON wrapping and sort order from the URL ahead of defaults', () => {
+  it('ignores URL wrapping for JSON while applying its sort order', () => {
     plugin.meta.jsonData = { visualSettings: { json: { wrapLogMessage: true, sortOrder: LogsSortOrder.Ascending } } };
     const panel = new JSONLogsScene({});
     panel.updateFromUrl({ wrapLogMessage: 'false', sortOrder: JSON.stringify(LogsSortOrder.Descending) });
-    expect(panel.state).toMatchObject({ wrapLogMessage: false, sortOrder: LogsSortOrder.Descending });
+    expect(panel.state).toMatchObject({ wrapLogMessage: true, sortOrder: LogsSortOrder.Descending });
+    expect(panel.getUrlState()).not.toHaveProperty('wrapLogMessage');
+  });
+
+  it('keeps saved JSON wrapping ahead of the organization default and legacy URL options', () => {
+    plugin.meta.jsonData = { visualSettings: { json: { wrapLogMessage: false } } };
+    localStorage.setItem('grafana.explore.logs.wrapLogMessage', 'true');
+    const panel = new JSONLogsScene({});
+    panel.updateFromUrl({ wrapLogMessage: 'false' });
+    expect(panel.state.wrapLogMessage).toBe(true);
   });
 });

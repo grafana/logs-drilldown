@@ -66,7 +66,7 @@ interface LogsPanelSceneState extends SceneObjectState {
 
 export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
   protected _urlSync = new SceneObjectUrlSyncConfig(this, {
-    keys: ['sortOrder', 'wrapLogMessage', 'prettifyLogMessage'],
+    keys: ['sortOrder'],
   });
 
   constructor(state: Partial<LogsPanelSceneState>) {
@@ -92,17 +92,13 @@ export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
     const searchParams = new URLSearchParams(locationService.getLocation().search);
 
     this.updateFromUrl({
-      prettifyLogMessage: searchParams.get('prettifyLogMessage'),
       sortOrder: searchParams.get('sortOrder'),
-      wrapLogMessage: searchParams.get('wrapLogMessage'),
     });
   }
 
   getUrlState() {
     return {
-      prettifyLogMessage: JSON.stringify(this.state.prettifyLogMessage),
       sortOrder: JSON.stringify(this.state.sortOrder),
-      wrapLogMessage: JSON.stringify(this.state.wrapLogMessage),
     };
   }
 
@@ -141,22 +137,6 @@ export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
         const decodedSortOrder = narrowLogsSortOrder(JSON.parse(values.sortOrder));
         if (decodedSortOrder) {
           stateUpdate.sortOrder = decodedSortOrder;
-        }
-      }
-      if (typeof values.prettifyLogMessage === 'string' && values.prettifyLogMessage) {
-        const decodedPrettifyLogMessage = JSON.parse(values.prettifyLogMessage);
-        if (typeof decodedPrettifyLogMessage === 'boolean') {
-          stateUpdate.prettifyLogMessage = decodedPrettifyLogMessage;
-        }
-      }
-      if (typeof values.wrapLogMessage === 'string' && values.wrapLogMessage) {
-        const decodedWrapLogMessage = JSON.parse(values.wrapLogMessage);
-        if (typeof decodedWrapLogMessage === 'boolean') {
-          stateUpdate.wrapLogMessage = decodedWrapLogMessage;
-          // Before controls, wrapLogMessage was synced with prettifyLogMessage
-          if (!logsControlsSupported()) {
-            stateUpdate.prettifyLogMessage = decodedWrapLogMessage;
-          }
         }
       }
     } catch (e) {

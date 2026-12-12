@@ -94,7 +94,7 @@ To configure these defaults, open **Administration** > **Plugins and data** > **
 
 - **JSON panel** sets default sort order, line wrapping, and syntax highlighting for the JSON visualization.
 
-Saved browser preferences take precedence over panel defaults. Sort order, visualization, wrapping, and formatting options in the URL also take precedence where supported. Changing a default doesn't overwrite browser preferences. Sort order is shared across visualizations once a user changes it; Logs and JSON also share a saved wrapping preference.
+Line wrapping and JSON formatting use the saved browser preference, then the organization default, then the built-in default. URL parameters don't override these preferences. Sort order and visualization options in the URL take precedence where supported. Changing a default doesn't overwrite browser preferences. Sort order is shared across visualizations once a user changes it; Logs and JSON also share a saved wrapping preference.
 
 Click **Save settings** to apply the changes. Active users must reload the app for changes to take effect.
 
