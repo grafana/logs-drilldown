@@ -38,6 +38,8 @@ allowBuilds:
   unrs-resolver: true
 
 overrides:
+  # Grafana 13.2's shared i18next export lacks the event methods required by react-i18next 18.
+  '@grafana/i18n@13.4.0>react-i18next': 17.0.13
   # Grafana externalizes React Router v6 until https://github.com/grafana/grafana/issues/129933 lands.
   # v6.30.6 has no package fix for GHSA-wrjc-x8rr-h8h6; this browser plugin only uses static internal routes.
   # GHSA-337j-9hxr-rhxg affects SSR hydration, which this browser plugin does not use.
