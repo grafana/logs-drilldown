@@ -4,13 +4,16 @@ import { TracingInstrumentation } from '@grafana/faro-web-tracing';
 import { initFaro } from 'faro/faroInit';
 import { setFaro } from 'faro/faroInstance';
 import { getFaroEnvironment } from 'faro/getFaroEnv';
+import { registerFaroInteractionEchoBackend } from 'faro/interactionEchoBackend';
+import { logger } from 'services/logger';
 import { PLUGIN_BASE_URL } from 'services/plugin';
 
 jest.mock('faro/getFaroEnv');
+jest.mock('faro/interactionEchoBackend');
 jest.mock('@grafana/faro-web-sdk');
 jest.mock('@grafana/faro-web-tracing');
+jest.mock('services/logger', () => ({ logger: { info: jest.fn(), error: jest.fn() } }));
 
-const mockUserEmail = { current: 'sixty.four@grafana.com' as string | undefined };
 const mockAppSubUrl = { current: '' };
 
 jest.mock('@grafana/runtime', () => ({
@@ -19,14 +22,7 @@ jest.mock('@grafana/runtime', () => ({
       return mockAppSubUrl.current;
     },
     get bootData() {
-      const email = mockUserEmail.current;
-      return {
-        user: email ? { email } : {},
-        buildInfo: {
-          version: '11.6.0',
-          edition: 'Enterprise',
-        },
-      };
+      throw new Error('bootData is unavailable in MT');
     },
   },
   getAppPluginVersion: jest.fn().mockResolvedValue('1.0.0'),
@@ -44,7 +40,6 @@ describe('initFaro()', () => {
   beforeEach(() => {
     jest.clearAllMocks();
     setFaro(null);
-    mockUserEmail.current = 'sixty.four@grafana.com';
     mockAppSubUrl.current = '';
     initializeFaroMock.mockReturnValue({} as ReturnType<typeof initializeFaro>);
     getWebInstrumentationsMock.mockReturnValue([{} as never]);
@@ -104,7 +99,7 @@ describe('initFaro()', () => {
         environment: 'prod',
       });
 
-      expect(user).toStrictEqual({ email: 'sixty.four@grafana.com' });
+      expect(user).toBeUndefined();
 
       expect(getWebInstrumentations).toHaveBeenCalledWith({
         captureConsole: false,
@@ -117,6 +112,8 @@ describe('initFaro()', () => {
 
       expect(isolate).toBe(true);
       expect(beforeSend).toBeInstanceOf(Function);
+      expect(registerFaroInteractionEchoBackend).toHaveBeenCalledTimes(1);
+      expect(logger.error).not.toHaveBeenCalled();
     });
 
     test.each([
@@ -170,8 +167,7 @@ describe('initFaro()', () => {
       }
     );
 
-    test('omits user when bootData has no email', async () => {
-      mockUserEmail.current = undefined;
+    test('initializes Faro without reading boot data or attributing a user', async () => {
       mockedGetFaroEnvironment.mockReturnValue({
         environment: 'prod',
         faroUrl: PROD_URL,

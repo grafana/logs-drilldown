@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { t, Trans } from '@grafana/i18n';
-import { config, reportInteraction } from '@grafana/runtime';
 import {
   SceneComponentProps,
   sceneGraph,
@@ -11,20 +10,19 @@ import {
 } from '@grafana/scenes';
 import { ButtonGroup, Dropdown, IconName, Menu, MenuGroup, ToolbarButton } from '@grafana/ui';
 
-import { constructAbsoluteUrl, useCreateAndCopyShortLink } from 'services/links';
-import { copyText } from 'services/text';
+import { constructAbsoluteUrl } from 'services/links';
+import { testIds } from 'services/testIds';
+import { copyText, generateLink } from 'services/text';
 
-interface ShortLinkMenuItemData {
-  absTime: boolean;
-  getUrl: Function;
+interface LinkMenuItemData {
+  getUrl: () => string | undefined;
   icon: IconName;
   key: string;
   label: string;
-  shorten: boolean;
 }
 
-interface ShortLinkGroupData {
-  items: ShortLinkMenuItemData[];
+interface LinkGroupData {
+  items: LinkMenuItemData[];
   key: string;
   label: string;
 }
@@ -35,62 +33,40 @@ export interface ShareButtonSceneState extends SceneObjectState {
    */
   getSceneTimeRange?: () => SceneTimeRangeLike;
   isOpen: boolean;
-  lastSelected: ShortLinkMenuItemData;
-  /**
-   * Callback on link copy
-   */
-  onCopyLink?: (shortened: boolean, absTime: boolean, url?: string) => void;
+  lastSelected: LinkMenuItemData;
 }
 
 export class ShareButtonScene extends SceneObjectBase<ShareButtonSceneState> {
   constructor(state: Partial<ShareButtonSceneState>) {
-    super({ isOpen: false, lastSelected: defaultMode, ...state });
+    super({
+      isOpen: false,
+      lastSelected: {
+        getUrl: () => undefined,
+        icon: 'share-alt',
+        key: 'copy-link',
+        label: t('components.index-scene.share-button-scene.menu-options.label.copy-url', 'Copy URL'),
+      },
+      ...state,
+    });
   }
 
   public setIsOpen(isOpen: boolean) {
     this.setState({ isOpen });
   }
 
-  public onCopyLink(shorten: boolean, absTime: boolean, copyShortLink: (path: string) => Promise<void>, url?: string) {
-    if (shorten) {
-      copyShortLink(url || global.location.href);
-      reportInteraction('grafana_explore_shortened_link_clicked', { isAbsoluteTime: absTime });
-    } else {
-      copyText(
-        url !== undefined
-          ? `${window.location.protocol}//${window.location.host}${config.appSubUrl}${url}`
-          : global.location.href
-      );
-
-      if (this.state.onCopyLink) {
-        this.state.onCopyLink(shorten, absTime, url);
-      }
-    }
+  public onCopyLink(url?: string) {
+    copyText(url !== undefined ? generateLink(url) : global.location.href);
   }
 
   static MenuActions = ({ model }: SceneComponentProps<ShareButtonScene>) => {
-    const copyShortLink = useCreateAndCopyShortLink();
-    const menuOptions: ShortLinkGroupData[] = [
+    const menuOptions: LinkGroupData[] = [
       {
         items: [
           {
-            absTime: false,
-            getUrl: () => undefined,
-            icon: 'link',
-            key: 'copy-shortened-link',
-            label: t(
-              'components.index-scene.share-button-scene.menu-options.label.copy-shortened-url',
-              'Copy shortened URL'
-            ),
-            shorten: true,
-          },
-          {
-            absTime: false,
             getUrl: () => undefined,
             icon: 'link',
             key: 'copy-link',
             label: t('components.index-scene.share-button-scene.menu-options.label.copy-url', 'Copy URL'),
-            shorten: false,
           },
         ],
         key: 'normal',
@@ -99,24 +75,6 @@ export class ShareButtonScene extends SceneObjectBase<ShareButtonSceneState> {
       {
         items: [
           {
-            absTime: true,
-            getUrl: () => {
-              return constructAbsoluteUrl(
-                model.state.getSceneTimeRange !== undefined
-                  ? model.state.getSceneTimeRange()
-                  : sceneGraph.getTimeRange(model)
-              );
-            },
-            icon: 'clock-nine',
-            key: 'copy-short-link-abs-time',
-            label: t(
-              'components.index-scene.share-button-scene.menu-options.label.copy-absolute-shortened-url',
-              'Copy absolute shortened URL'
-            ),
-            shorten: true,
-          },
-          {
-            absTime: true,
             getUrl: () => {
               return constructAbsoluteUrl(
                 model.state.getSceneTimeRange !== undefined
@@ -130,7 +88,6 @@ export class ShareButtonScene extends SceneObjectBase<ShareButtonSceneState> {
               'components.index-scene.share-button-scene.menu-options.label.copy-absolute-url',
               'Copy absolute URL'
             ),
-            shorten: false,
           },
         ],
         key: 'timesync',
@@ -154,7 +111,7 @@ export class ShareButtonScene extends SceneObjectBase<ShareButtonSceneState> {
                     icon={option.icon}
                     onClick={() => {
                       const url = option.getUrl();
-                      model.onCopyLink(option.shorten, option.absTime, copyShortLink, url);
+                      model.onCopyLink(url);
                       model.setState({
                         lastSelected: option,
                       });
@@ -171,23 +128,20 @@ export class ShareButtonScene extends SceneObjectBase<ShareButtonSceneState> {
 
   static Component = ({ model }: SceneComponentProps<ShareButtonScene>) => {
     const { isOpen, lastSelected } = model.useState();
-    const copyShortLink = useCreateAndCopyShortLink();
 
     return (
       <ButtonGroup>
         <ToolbarButton
+          data-testid={testIds.exploreServiceDetails.copyUrl}
           tooltip={lastSelected.label}
           icon={lastSelected.icon}
           variant={'canvas'}
           narrow={true}
           onClick={() => {
             const url = lastSelected.getUrl();
-            model.onCopyLink(lastSelected.shorten, lastSelected.absTime, copyShortLink, url);
+            model.onCopyLink(url);
           }}
-          aria-label={t(
-            'components.index-scene.share-button-scene.aria-label-copy-shortened-url',
-            'Copy shortened URL'
-          )}
+          aria-label={lastSelected.label}
         >
           <span>
             <Trans i18nKey="components.index-scene.share-button-scene.share">Share</Trans>
@@ -212,12 +166,3 @@ export class ShareButtonScene extends SceneObjectBase<ShareButtonSceneState> {
     );
   };
 }
-
-const defaultMode: ShortLinkMenuItemData = {
-  absTime: false,
-  getUrl: () => undefined,
-  icon: 'share-alt',
-  key: 'copy-link',
-  label: 'Copy shortened URL',
-  shorten: true,
-};

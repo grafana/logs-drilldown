@@ -60,12 +60,6 @@ import {
 import { getLineFiltersVariable } from 'services/variableGetters';
 import { clearVariables } from 'services/variableHelpers';
 
-// The published schema types predate these options, so they are declared here until the schema package includes them.
-type LogsTableOptions = Options & {
-  onClickFilterOutString?: (value: string, refId?: string) => void;
-  onClickFilterString?: (value: string, refId?: string) => void;
-};
-
 interface LogsTablePanelSceneState extends SceneObjectState {
   canClearFilters?: boolean;
   emptyScene?: NoMatchingLabelsScene;
@@ -154,7 +148,7 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
   public onActivate() {
     this.setStateFromUrl();
     const parentScene = this.getParentScene();
-    const panelBuilder = new VizConfigBuilder<LogsTableOptions, {}>('logstable', pluginVersion, () => ({
+    const panelBuilder = new VizConfigBuilder<Options, {}>('logstable', pluginVersion, () => ({
       ...defaultOptions,
       buildLinkToLogLine: this.buildLinkToLogLine,
       onClickFilterString: this.handleFilterStringClick,

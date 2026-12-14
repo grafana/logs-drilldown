@@ -1,5 +1,27 @@
 # Changelog
 
+## [3.4.0](https://github.com/grafana/logs-drilldown/compare/v3.3.0...v3.4.0) (2026-12-10)
+
+
+### 🎉 Features
+
+* **MinMaxPanel:** Add visualization to find the minimum or maximum of a field in the range ([#2195](https://github.com/grafana/logs-drilldown/issues/2195)) ([6d11d9c](https://github.com/grafana/logs-drilldown/commit/6d11d9c733c9d159c2ecde67ad419005750ea002))
+
+
+### 🐛 Bug Fixes
+
+* **PatternLogsSampleScene:** check result before showing no-logs state ([#2226](https://github.com/grafana/logs-drilldown/issues/2226)) ([14a8487](https://github.com/grafana/logs-drilldown/commit/14a8487f3ceae88de5c161dfee84dd40e5335361))
+
+
+### 🧪 Tests
+
+* **json:** avoid theme-dependent filter assertion ([#2225](https://github.com/grafana/logs-drilldown/issues/2225)) ([4305cb7](https://github.com/grafana/logs-drilldown/commit/4305cb74cf69339177c6bf5c86903664772143a1))
+
+
+### 🧹 Chore
+
+* **ci:** update workflows and automate release approvals ([#2221](https://github.com/grafana/logs-drilldown/issues/2221)) ([edb94bd](https://github.com/grafana/logs-drilldown/commit/edb94bd0214e958eca0ff93d51b8dde741efe0fb))
+
 ## [3.3.0](https://github.com/grafana/logs-drilldown/compare/v3.2.0...v3.3.0) (2026-12-08)
 
 

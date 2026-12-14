@@ -750,6 +750,17 @@
         "view-details": "Zobacz szczegóły"
       },
       "logs-volume": {
+        "field-extremes": {
+          "annotation-max": "",
+          "annotation-min": "",
+          "aria-label-field": "",
+          "label-field": "",
+          "no-value": "",
+          "placeholder": "",
+          "title": "",
+          "title-max": "",
+          "title-min": ""
+        },
         "logs-volume-actions": {
           "aria-label-group-by": "Grupuj wolumen logów według pola",
           "group-fields": "Inne pola",
@@ -758,6 +769,15 @@
         "logs-volume-panel": {
           "title": "Wolumen logów",
           "title-with-count": "Wolumen logów ({{formattedCount}})"
+        },
+        "view-switch": {
+          "aria-label": "",
+          "description-max": "",
+          "description-min": "",
+          "description-volume": "",
+          "max": "",
+          "min": "",
+          "volume": ""
         }
       },
       "text-loading": "Wczytywanie…"

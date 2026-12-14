@@ -750,6 +750,17 @@
         "view-details": "Részletek megtekintése"
       },
       "logs-volume": {
+        "field-extremes": {
+          "annotation-max": "",
+          "annotation-min": "",
+          "aria-label-field": "",
+          "label-field": "",
+          "no-value": "",
+          "placeholder": "",
+          "title": "",
+          "title-max": "",
+          "title-min": ""
+        },
         "logs-volume-actions": {
           "aria-label-group-by": "Naplómennyiség csoportosítása mező szerint",
           "group-fields": "Egyéb mezők",
@@ -758,6 +769,15 @@
         "logs-volume-panel": {
           "title": "Naplómennyiség",
           "title-with-count": "Naplómennyiség ({{formattedCount}})"
+        },
+        "view-switch": {
+          "aria-label": "",
+          "description-max": "",
+          "description-min": "",
+          "description-volume": "",
+          "max": "",
+          "min": "",
+          "volume": ""
         }
       },
       "text-loading": "Betöltés…"

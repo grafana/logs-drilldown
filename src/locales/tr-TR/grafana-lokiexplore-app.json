@@ -750,6 +750,17 @@
         "view-details": "Ayrıntıları görüntüleyin"
       },
       "logs-volume": {
+        "field-extremes": {
+          "annotation-max": "",
+          "annotation-min": "",
+          "aria-label-field": "",
+          "label-field": "",
+          "no-value": "",
+          "placeholder": "",
+          "title": "",
+          "title-max": "",
+          "title-min": ""
+        },
         "logs-volume-actions": {
           "aria-label-group-by": "Günlük satırı bağlantısını kopyala",
           "group-fields": "Diğer alanlar",
@@ -758,6 +769,15 @@
         "logs-volume-panel": {
           "title": "Günlük hacmi",
           "title-with-count": "Günlük hacmi ({{formattedCount}})"
+        },
+        "view-switch": {
+          "aria-label": "",
+          "description-max": "",
+          "description-min": "",
+          "description-volume": "",
+          "max": "",
+          "min": "",
+          "volume": ""
         }
       },
       "text-loading": "Yükleniyor..."
