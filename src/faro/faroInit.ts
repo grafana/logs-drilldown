@@ -32,7 +32,6 @@ export const initFaro = async () => {
 
     const { environment, faroUrl, appName } = faroEnvironment;
     const pluginVersion = (await getAppPluginVersion(PLUGIN_ID)) ?? packageJson.version;
-    const userEmail = config.bootData.user?.email;
 
     setFaro(
       initializeFaro({
@@ -42,7 +41,6 @@ export const initFaro = async () => {
           version: pluginVersion,
           environment,
         },
-        ...(userEmail ? { user: { email: userEmail } } : {}),
         instrumentations: [
           ...getWebInstrumentations({
             captureConsole: false,
