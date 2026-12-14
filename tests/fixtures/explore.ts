@@ -249,7 +249,7 @@ export class ExplorePage {
   async clearLocalStorage() {
     await this.page.evaluate(() => {
       window.localStorage.clear();
-      window.localStorage.setItem('grafana.explore.logs.logsVolume.collapsed', 'false');
+      window.localStorage.setItem('grafana.explore.logs.logsVolume.collapsed', 'true');
     });
   }
 
@@ -618,7 +618,7 @@ export class ExplorePage {
     // Assert operator is no longer visible
     await expect(this.getOperatorLocator(operator)).toHaveCount(0);
     // Enter custom value
-    await this.page.keyboard.type(text);
+    await this.getIndexAdHocCombobox(comboBox).first().fill(text);
     // Custom row is prepended by Combobox; use visible text (default "Use custom value" or i18n "Filter values by")
     const customValueRow = this.page
       .getByRole('option')
