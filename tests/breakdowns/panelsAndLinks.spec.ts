@@ -19,8 +19,8 @@ test.describe('Panels and links', () => {
 
   test('url sharing', async ({ page }) => {
     explorePage.blockAllQueriesExcept({ refIds: ['NA'] });
-    await page.getByLabel('Copy shortened URL').click();
-    await expect(page.getByText('Shortened link copied to')).toBeVisible();
+    await page.getByTestId(testIds.exploreServiceDetails.copyUrl).click();
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
   });
 
   test('panel menu: label name panel should open links in explore', async ({ page }) => {
