@@ -746,8 +746,8 @@
             "enable": "Enable highlighting"
           },
           "sort": {
-            "newest-first": "Set newest logs first",
-            "oldest-first": "Set oldest logs first"
+            "newest-first": "Sorted by oldest logs first - Click to show newest first",
+            "oldest-first": "Sorted by newest logs first - Click to show oldest first"
           }
         },
         "unwrap-lines": "Unwrap lines",
