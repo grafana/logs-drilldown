@@ -45,6 +45,9 @@ import pluginJson from 'plugin.json';
  * - Once all request groups have been executed, it will be done().
  */
 
+// Past this many series, sharding is abandoned for a regular query; merging and re-rendering per group gets too costly
+export const MAX_SERIES_BEFORE_REGULAR_QUERY = 500;
+
 export function runShardSplitQuery(datasource: LokiDatasource, request: DataQueryRequest<LokiQuery>) {
   const queries = datasource
     .interpolateVariablesInQueries(request.targets, request.scopedVars)
@@ -67,6 +70,8 @@ function splitQueriesByStreamShard(
   let subquerySubscription: Subscription | null = null;
   let retriesMap = new Map<number, number>();
   let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  let switchedToRegularQuery = false;
+  let nonSplitSubscription: Subscription | null = null;
 
   const runNextRequest = (
     subscriber: Subscriber<DataQueryResponse>,
@@ -92,6 +97,13 @@ function splitQueriesByStreamShard(
       done();
       return;
     }
+
+    const switchToRegularQuery = () => {
+      debug('Series threshold reached, switching to a regular query');
+      switchedToRegularQuery = true;
+      subquerySubscription?.unsubscribe();
+      runNonSplitRequest(subscriber);
+    };
 
     const nextRequest = () => {
       const nextCycle = Math.min(cycle + groupSize, shards.length);
@@ -160,7 +172,7 @@ function splitQueriesByStreamShard(
     // @ts-expect-error
     subquerySubscription = datasource.runQuery(subRequest).subscribe({
       complete: () => {
-        if (retrying) {
+        if (retrying || switchedToRegularQuery) {
           return;
         }
         // Prevent flashing "no data"
@@ -174,6 +186,9 @@ function splitQueriesByStreamShard(
         nextRequest();
       },
       error: (error: unknown) => {
+        if (switchedToRegularQuery) {
+          return;
+        }
         logger.error(error, { msg: 'failed to shard' });
         subscriber.next(mergedResponse);
         if (retry()) {
@@ -187,6 +202,11 @@ function splitQueriesByStreamShard(
           if (retry(partialResponse)) {
             return;
           }
+        }
+        // Checked before merging so a huge response is never merged
+        if (partialResponse.data.length >= MAX_SERIES_BEFORE_REGULAR_QUERY) {
+          switchToRegularQuery();
+          return;
         }
         nextGroupSize = constrainGroupSize(
           cycle + groupSize,
@@ -203,12 +223,15 @@ function splitQueriesByStreamShard(
           mergedResponse = mergedResponse.data.length > partialResponse.data.length ? mergedResponse : partialResponse;
           done();
         }
+        if (mergedResponse.data.length >= MAX_SERIES_BEFORE_REGULAR_QUERY) {
+          switchToRegularQuery();
+        }
       },
     });
   };
 
   const runNonSplitRequest = (subscriber: Subscriber<DataQueryResponse>) => {
-    subquerySubscription = datasource.query(request).subscribe({
+    nonSplitSubscription = datasource.query(request).subscribe({
       complete: () => {
         subscriber.complete();
       },
@@ -261,6 +284,8 @@ function splitQueriesByStreamShard(
         subquerySubscription.unsubscribe();
         subquerySubscription = null;
       }
+      nonSplitSubscription?.unsubscribe();
+      nonSplitSubscription = null;
     };
   });
 
