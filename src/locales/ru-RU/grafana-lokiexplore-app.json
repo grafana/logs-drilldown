@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Сбросьте фильтры меток до исходных значений."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Копировать сокращенный URL-адрес",
         "aria-label-open-copy-link-options": "Открыть параметры копирования ссылок",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Копировать абсолютный сокращенный URL-адрес",
             "copy-absolute-url": "Копировать абсолютный URL-адрес",
-            "copy-shortened-url": "Копировать сокращенный URL-адрес",
             "copy-url": "Копировать URL-адрес",
             "normal-url-links": "Обычные URL-ссылки",
             "timesync-links-share-range-intact": "URL-ссылки с синхронизацией времени (общий доступ с сохранением временного диапазона)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Нет сохраненных запросов",
+        "button-tooltip": "Использовать сохраненный запрос",
+        "saved-query-button-tooltip": "Использовать сохраненный запрос"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Нет сохраненных запросов для отображения.",
+        "modal-title": "Сохраненные запросы",
         "remove": "Удалить",
         "select": "Выбрать"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Выберите запрос к Loki."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "Сохранить запрос",
+        "button-tooltip-saved-queries": "Сохранить запрос"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "Ранее был сохранен запрос с таким же выражением: {{title}}",
         "cancel": "Отменить",
         "close": "Закрыть",
         "description": "Описание",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Непредвиденная ошибка при сохранении этого запроса.",
+        "modal-alert": "Сохраненные запросы хранятся локально в вашем браузере и будут доступны только на этом устройстве.",
+        "modal-title": "Сохранить запрос",
         "save": "Сохранить",
-        "success": "",
+        "success": "Запрос сохранен.",
         "title": "Заголовок",
         "title-success": "Выполнено"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Очистить фильтр строк"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Задать вопрос Grafana Assistant",
           "clear-filters": "Очистить фильтры",
           "title": "Ни один {{type}} не соответствует выбранным фильтрам."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Задать вопрос Grafana Assistant",
         "clear-filters": "Очистить фильтры",
         "default": "Ошибка"
       },
@@ -946,9 +943,9 @@
     "show-more-fields_other": "Показать еще {{count}} поля"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "Прикрепить к инциденту",
+    "declare": "Сообщить об инциденте",
+    "query-caption": "Расследование с помощью Logs Drilldown"
   },
   "plugin-info": {
     "button": {

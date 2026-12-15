@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Réinitialisez les filtres d’étiquettes à leurs valeurs initiales."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Copier l’URL raccourcie",
         "aria-label-open-copy-link-options": "Ouvrir les options de copie du lien",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Copier l’URL absolue raccourcie",
             "copy-absolute-url": "Copier l’URL absolue",
-            "copy-shortened-url": "Copier l’URL raccourcie",
             "copy-url": "Copier l’URL",
             "normal-url-links": "Liens URL normaux",
             "timesync-links-share-range-intact": "Liens URL synchronisés dans le temps (partager en conservant la plage de temps intacte)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Aucune requête enregistrée",
+        "button-tooltip": "Utiliser la requête enregistrée",
+        "saved-query-button-tooltip": "Utiliser la requête enregistrée"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Aucune requête enregistrée à afficher.",
+        "modal-title": "Requêtes enregistrées",
         "remove": "Supprimer",
         "select": "Sélectionner"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Veuillez sélectionner une requête Loki."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "Enregistrer la requête",
+        "button-tooltip-saved-queries": "Enregistrer la requête"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "Une requête a été enregistrée précédemment avec la même expression : {{title}}",
         "cancel": "Annuler",
         "close": "Fermer",
         "description": "Description",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Erreur inattendue lors de l’enregistrement de cette requête.",
+        "modal-alert": "Les requêtes enregistrées sont stockées localement dans votre navigateur et ne seront disponibles que sur cet appareil.",
+        "modal-title": "Enregistrer la requête",
         "save": "Enregistrer",
-        "success": "",
+        "success": "Requête enregistrée avec succès.",
         "title": "Titre",
         "title-success": "Succès"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Effacer le filtre de ligne"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Demander à Grafana Assistant",
           "clear-filters": "Supprimer les filtres",
           "title": "Aucun {{type}} ne correspond à ces filtres."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Demander à Grafana Assistant",
         "clear-filters": "Supprimer les filtres",
         "default": "Une erreur est survenue"
       },
@@ -944,9 +941,9 @@
     "show-more-fields_other": "Afficher {{count}} champs supplémentaires"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "Joindre à l’incident",
+    "declare": "Déclarer un incident",
+    "query-caption": "Investigation Logs Drilldown"
   },
   "plugin-info": {
     "button": {

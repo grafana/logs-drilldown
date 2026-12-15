@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Obnovit filtry štítků na počáteční hodnoty."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Kopírovat zkrácenou adresu URL",
         "aria-label-open-copy-link-options": "Otevřít možnosti kopírování odkazu",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Kopírovat absolutní zkrácenou adresu URL",
             "copy-absolute-url": "Kopírovat absolutní adresu URL",
-            "copy-shortened-url": "Kopírovat zkrácenou adresu URL",
             "copy-url": "Kopírovat adresu URL",
             "normal-url-links": "Normální odkazy URL",
             "timesync-links-share-range-intact": "Odkazy na adresu URL časové synchronizace (sdílet s neporušeným časovým rozsahem)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Žádné uložené dotazy",
+        "button-tooltip": "Použít uložený dotaz",
+        "saved-query-button-tooltip": "Použít uložený dotaz"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Žádné uložené dotazy k zobrazení.",
+        "modal-title": "Uložené dotazy",
         "remove": "Odebrat",
         "select": "Vybrat"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Vyberte dotaz Loki."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "Uložit dotaz",
+        "button-tooltip-saved-queries": "Uložit dotaz"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "Existuje dříve uložený dotaz se stejným výrazem: {{title}}",
         "cancel": "Zrušit",
         "close": "Zavřít",
         "description": "Popis",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Při ukládání tohoto dotazu došlo k neočekávané chybě.",
+        "modal-alert": "Uložené dotazy se ukládají místně do vašeho prohlížeče a budou k dispozici pouze na tomto zařízení.",
+        "modal-title": "Uložit dotaz",
         "save": "Uložit",
-        "success": "",
+        "success": "Dotaz byl úspěšně uložen.",
         "title": "Název",
         "title-success": "Úspěch"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Vymazat filtr řádků"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Zeptejte se asistenta Grafana Assistant",
           "clear-filters": "Vymazat filtry",
           "title": "Těmto filtrům neodpovídají žádné {{type}}."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Zeptejte se asistenta Grafana Assistant",
         "clear-filters": "Vymazat filtry",
         "default": "Došlo k chybě"
       },
@@ -946,9 +943,9 @@
     "show-more-fields_other": "Zobrazit {{count}} dalších polí"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "Připojit k incidentu",
+    "declare": "Nahlásit incident",
+    "query-caption": "Šetření v nástroji Logs Drilldown"
   },
   "plugin-info": {
     "button": {

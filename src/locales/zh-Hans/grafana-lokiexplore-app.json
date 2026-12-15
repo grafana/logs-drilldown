@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "将标签筛选条件重置为初始值。"
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "复制短 URL",
         "aria-label-open-copy-link-options": "打开“复制链接”选项",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "复制绝对短 URL",
             "copy-absolute-url": "复制绝对 URL",
-            "copy-shortened-url": "复制短 URL",
             "copy-url": "复制 URL",
             "normal-url-links": "正常 URL 链接",
             "timesync-links-share-range-intact": "时间同步 URL 链接（共享时保留时间范围）"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "没有已保存的查询",
+        "button-tooltip": "使用已保存的查询",
+        "saved-query-button-tooltip": "使用已保存的查询"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "没有要显示的已保存查询。",
+        "modal-title": "已保存的查询",
         "remove": "移除",
         "select": "选择"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "请选择一个 Loki 查询。"
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "保存查询",
+        "button-tooltip-saved-queries": "保存查询"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "之前保存的一个查询具有相同表达式：{{title}}",
         "cancel": "取消",
         "close": "关闭",
         "description": "描述",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "保存此查询时出现意外错误。",
+        "modal-alert": "已保存的查询会存储在您的浏览器本地，并且只能在此设备上使用。",
+        "modal-title": "保存查询",
         "save": "保存",
-        "success": "",
+        "success": "已成功保存查询。",
         "title": "标题",
         "title-success": "成功"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "清除行筛选条件"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "询问 Grafana 助手",
           "clear-filters": "清除筛选条件",
           "title": "没有{{type}}符合这些筛选条件。"
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "询问 Grafana 助手",
         "clear-filters": "清除筛选条件",
         "default": "发生错误"
       },
@@ -943,9 +940,9 @@
     "show-more-fields_other": "显示另外 {{count}} 个字段"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "附加到事件",
+    "declare": "宣布事件",
+    "query-caption": "Logs Drilldown 调查"
   },
   "plugin-info": {
     "button": {

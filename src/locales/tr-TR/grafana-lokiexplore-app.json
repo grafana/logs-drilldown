@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Etiket filtrelerini başlangıç değerlerine sıfırlayın."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Kısaltılmış URL'yi kopyala",
         "aria-label-open-copy-link-options": "Bağlantı kopyalama seçeneklerini aç",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Mutlak kısaltılmış URL'yi kopyala",
             "copy-absolute-url": "Mutlak URL'yi kopyala",
-            "copy-shortened-url": "Kısaltılmış URL'yi kopyala",
             "copy-url": "URL'yi kopyala",
             "normal-url-links": "Normal URL bağlantıları",
             "timesync-links-share-range-intact": "Zaman eşitlemeli URL bağlantıları (zaman aralığı korunarak paylaş)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Kaydedilen sorgu yok",
+        "button-tooltip": "Kaydedilen sorguyu kullan",
+        "saved-query-button-tooltip": "Kaydedilen sorguyu kullan"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Görüntülenecek kayıtlı sorgu yok.",
+        "modal-title": "Kaydedilen sorgular",
         "remove": "Kaldır",
         "select": "Seçin"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Lütfen bir Loki sorgusu seçin."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "Sorguyu kaydet",
+        "button-tooltip-saved-queries": "Sorguyu kaydet"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "Aynı ifadeye sahip, daha önceden kaydedilmiş bir sorgu var: {{title}}",
         "cancel": "İptal et",
         "close": "Kapat",
         "description": "Açıklama",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Bu sorgu kaydedilirken beklenmeyen bir hata oluştu.",
+        "modal-alert": "Kayıtlı sorgular tarayıcınızda yerel olarak depolanır ve yalnızca bu cihazda kullanılabilir.",
+        "modal-title": "Sorguyu kaydet",
         "save": "Kaydet",
-        "success": "",
+        "success": "Bu sorgu başarıyla kaydedildi.",
         "title": "Başlık",
         "title-success": "Başarılı"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Satır filtresini temizle"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Grafana Assistant'a sorun",
           "clear-filters": "Filtreleri temizle",
           "title": "Bu filtrelerle eşleşen {{type}} yok."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Grafana Assistant'a sorun",
         "clear-filters": "Filtreleri temizle",
         "default": "Bir hata oluştu"
       },
@@ -944,9 +941,9 @@
     "show-more-fields_other": "{{count}} alan daha göster"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "Olaya ekle",
+    "declare": "Olay bildir",
+    "query-caption": "Logs Drilldown incelemesi"
   },
   "plugin-info": {
     "button": {

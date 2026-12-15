@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "將標籤篩選條件重設為初始值。"
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "複製縮短網址",
         "aria-label-open-copy-link-options": "開啟複製連結選項",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "複製完整縮短網址",
             "copy-absolute-url": "複製完整網址",
-            "copy-shortened-url": "複製縮短網址",
             "copy-url": "複製網址",
             "normal-url-links": "一般網址連結",
             "timesync-links-share-range-intact": "時間同步網址連結（在時間範圍內完整分享）"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "沒有已儲存的查詢",
+        "button-tooltip": "使用已儲存的查詢",
+        "saved-query-button-tooltip": "使用已儲存的查詢"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "沒有要顯示的已儲存查詢。",
+        "modal-title": "已儲存的查詢",
         "remove": "移除",
         "select": "選取"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "請選擇一個 Loki 查詢。"
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "儲存查詢",
+        "button-tooltip-saved-queries": "儲存查詢"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "之前已儲存了一個具有相同表達式的查詢：{{title}}",
         "cancel": "取消",
         "close": "關閉",
         "description": "描述",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "儲存此查詢時發生未預期的錯誤。",
+        "modal-alert": "已儲存的查詢會儲存在瀏覽器的本機資料中，且僅能在此裝置上使用。",
+        "modal-title": "儲存查詢",
         "save": "儲存",
-        "success": "",
+        "success": "查詢已成功儲存。",
         "title": "標題",
         "title-success": "成功"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "清除行篩選條件"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "詢問 Grafana 助理",
           "clear-filters": "清除篩選條件",
           "title": "沒有符合這些篩選條件的 {{type}}。"
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "詢問 Grafana 助理",
         "clear-filters": "清除篩選條件",
         "default": "發生錯誤"
       },
@@ -943,9 +940,9 @@
     "show-more-fields_other": "顯示 {{count}} 個更多欄位"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "附加至事件",
+    "declare": "宣告事件",
+    "query-caption": "日誌深入分析"
   },
   "plugin-info": {
     "button": {

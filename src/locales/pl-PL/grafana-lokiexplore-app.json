@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Przywróć filtry etykiet do wartości początkowych."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Kopiuj skrócony adres URL",
         "aria-label-open-copy-link-options": "Otwórz opcje kopiowania linku",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Kopiuj bezwzględny skrócony adres URL",
             "copy-absolute-url": "Kopiuj bezwzględny adres URL",
-            "copy-shortened-url": "Kopiuj skrócony adres URL",
             "copy-url": "Kopiuj adres URL",
             "normal-url-links": "Zwykłe linki URL",
             "timesync-links-share-range-intact": "Linki URL synchronizacji czasu (udostępnij z niezmienionym zakresem czasu)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Brak zapisanych zapytań",
+        "button-tooltip": "Użyj zapisanego zapytania",
+        "saved-query-button-tooltip": "Użyj zapisanego zapytania"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Brak zapisanych zapytań do wyświetlenia.",
+        "modal-title": "Zapisane zapytania",
         "remove": "Usuń",
         "select": "Wybierz"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Wybierz zapytanie Loki."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "Zapisz zapytanie",
+        "button-tooltip-saved-queries": "Zapisz zapytanie"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "Istnieje już zapisane zapytanie z tym samym wyrażeniem: {{title}}",
         "cancel": "Anuluj",
         "close": "Zamknij",
         "description": "Opis",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Podczas zapisywania tego zapytania wystąpił nieoczekiwany błąd.",
+        "modal-alert": "Zapisane zapytania są przechowywane lokalnie w przeglądarce i będą dostępne tylko na tym urządzeniu.",
+        "modal-title": "Zapisz zapytanie",
         "save": "Zapisz",
-        "success": "",
+        "success": "Zapytanie zostało zapisane.",
         "title": "Tytuł",
         "title-success": "Powodzenie"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Wyczyść filtr wiersza"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Zapytaj Asystenta Grafany",
           "clear-filters": "Wyczyść filtry",
           "title": "Żaden {{type}} nie pasuje do tych filtrów."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Zapytaj Asystenta Grafany",
         "clear-filters": "Wyczyść filtry",
         "default": "Wystąpił błąd"
       },
@@ -946,9 +943,9 @@
     "show-more-fields_other": "Pokaż {{count}} pola więcej"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "Dołącz do zdarzenia",
+    "declare": "Zadeklaruj zdarzenie",
+    "query-caption": "Analiza Logs Drilldown"
   },
   "plugin-info": {
     "button": {

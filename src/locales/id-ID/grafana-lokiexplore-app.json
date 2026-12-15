@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Atur ulang filter label ke nilai awal."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Salin URL singkat",
         "aria-label-open-copy-link-options": "Buka opsi salin tautan",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Salin URL singkat absolut",
             "copy-absolute-url": "Salin URL absolut",
-            "copy-shortened-url": "Salin URL singkat",
             "copy-url": "Salin URL",
             "normal-url-links": "Tautan URL normal",
             "timesync-links-share-range-intact": "Tautan URL sinkronisasi waktu (bagikan dengan rentang waktu utuh)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Tidak ada kueri tersimpan",
+        "button-tooltip": "Gunakan kueri tersimpan",
+        "saved-query-button-tooltip": "Gunakan kueri tersimpan"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Tidak ada kueri tersimpan untuk ditampilkan.",
+        "modal-title": "Kueri tersimpan",
         "remove": "Hapus",
         "select": "Pilih"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Pilih kueri Loki."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "Simpan kueri",
+        "button-tooltip-saved-queries": "Simpan kueri"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "Ada kueri yang sudah disimpan sebelumnya dengan ekspresi yang sama: {{title}}",
         "cancel": "Batalkan",
         "close": "Tutup",
         "description": "Deskripsi",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Terjadi kesalahan tidak terduga saat menyimpan kueri ini.",
+        "modal-alert": "Kueri tersimpan disimpan secara lokal di browser Anda dan hanya akan tersedia di perangkat ini.",
+        "modal-title": "Simpan kueri",
         "save": "Simpan",
-        "success": "",
+        "success": "Kueri berhasil disimpan.",
         "title": "Judul",
         "title-success": "Berhasil"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Hapus filter baris"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Tanyakan ke Grafana Assistant",
           "clear-filters": "Hapus filter",
           "title": "Tidak ada {{type}} yang cocok dengan filter ini."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Tanyakan ke Grafana Assistant",
         "clear-filters": "Hapus filter",
         "default": "Terjadi kesalahan"
       },
@@ -943,9 +940,9 @@
     "show-more-fields_other": "Tampilkan {{count}} field lagi"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "Lampirkan ke insiden",
+    "declare": "Nyatakan insiden",
+    "query-caption": "Investigasi Logs Drilldown"
   },
   "plugin-info": {
     "button": {

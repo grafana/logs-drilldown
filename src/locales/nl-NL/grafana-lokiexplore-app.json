@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Labelfilters resetten naar de oorspronkelijke waarden."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Verkorte URL kopiëren",
         "aria-label-open-copy-link-options": "Opties voor kopiëren van links openen",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Absolute verkorte URL kopiëren",
             "copy-absolute-url": "Absolute URL kopiëren",
-            "copy-shortened-url": "Verkorte URL kopiëren",
             "copy-url": "URL kopiëren",
             "normal-url-links": "Normale URL-links",
             "timesync-links-share-range-intact": "Tijdsynchronisatie-URL-links (delen met tijdsbereik intact)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Geen opgeslagen query's",
+        "button-tooltip": "Opgeslagen query gebruiken",
+        "saved-query-button-tooltip": "Opgeslagen query gebruiken"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Geen opgeslagen query's om weer te geven.",
+        "modal-title": "Opgeslagen query's",
         "remove": "Verwijderen",
         "select": "Selecteren"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Selecteer een Loki-query."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "Query opslaan",
+        "button-tooltip-saved-queries": "Query opslaan"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "Er is al een eerder opgeslagen zoekopdracht met dezelfde expressie: {{title}}",
         "cancel": "Annuleren",
         "close": "Sluiten",
         "description": "Beschrijving",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Er is een onverwachte fout opgetreden bij het opslaan van deze zoekopdracht.",
+        "modal-alert": "Opgeslagen zoekopdrachten worden lokaal in je browser opgeslagen en zijn alleen op dit apparaat beschikbaar.",
+        "modal-title": "Query opslaan",
         "save": "Opslaan",
-        "success": "",
+        "success": "Query is opgeslagen.",
         "title": "Titel",
         "title-success": "Succes"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Regelfilter wissen"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Vraag het aan Grafana Assistant",
           "clear-filters": "Filters wissen",
           "title": "Er zijn geen {{type}} die aan deze filters voldoen."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Vraag het aan Grafana Assistant",
         "clear-filters": "Filters wissen",
         "default": "Er is een fout opgetreden"
       },
@@ -944,9 +941,9 @@
     "show-more-fields_other": "Nog {{count}} velden weergeven"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "Aan incident koppelen",
+    "declare": "Incident melden",
+    "query-caption": "Logs Drilldown-onderzoek"
   },
   "plugin-info": {
     "button": {
