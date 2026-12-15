@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Ripristina i filtri etichetta ai valori iniziali."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Copia URL abbreviato",
         "aria-label-open-copy-link-options": "Apri le opzioni per copiare il collegamento",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Copia URL assoluto abbreviato",
             "copy-absolute-url": "Copia URL assoluto",
-            "copy-shortened-url": "Copia URL abbreviato",
             "copy-url": "Copia URL",
             "normal-url-links": "Link URL normali",
             "timesync-links-share-range-intact": "Link URL di sincronizzazione temporale (condivisione con intervallo di tempo intatto)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Nessuna query salvata",
+        "button-tooltip": "Usa query salvata",
+        "saved-query-button-tooltip": "Usa query salvata"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Nessuna query salvata da visualizzare.",
+        "modal-title": "Query salvate",
         "remove": "Rimuovi",
         "select": "Seleziona"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Seleziona una query Loki."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "Salva query",
+        "button-tooltip-saved-queries": "Salva query"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "È presente una query salvata in precedenza con la stessa espressione: {{title}}",
         "cancel": "Annulla",
         "close": "Chiudi",
         "description": "Descrizione",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Errore imprevisto durante il salvataggio di questa query.",
+        "modal-alert": "Le query salvate vengono archiviate localmente nel browser e saranno disponibili solo su questo dispositivo.",
+        "modal-title": "Salva query",
         "save": "Salva",
-        "success": "",
+        "success": "Query salvata correttamente.",
         "title": "Titolo",
         "title-success": "Operazione riuscita"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Cancella filtro riga"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Chiedi a Grafana Assistant",
           "clear-filters": "Cancella i filtri",
           "title": "Nessun {{type}} corrisponde a questi filtri."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Chiedi a Grafana Assistant",
         "clear-filters": "Cancella i filtri",
         "default": "Si è verificato un errore"
       },
@@ -944,9 +941,9 @@
     "show-more-fields_other": "Mostra {{count}} altri campi"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "Allega all'incidente",
+    "declare": "Dichiara incidente",
+    "query-caption": "Analisi di Logs Drilldown"
   },
   "plugin-info": {
     "button": {

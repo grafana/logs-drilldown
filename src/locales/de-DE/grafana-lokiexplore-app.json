@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Labelfilter auf ursprüngliche Werte zurücksetzen."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Verkürzte URL kopieren",
         "aria-label-open-copy-link-options": "Optionen zum Kopieren des Links öffnen",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Absolute verkürzte URL kopieren",
             "copy-absolute-url": "Absolute URL kopieren",
-            "copy-shortened-url": "Verkürzte URL kopieren",
             "copy-url": "URL kopieren",
             "normal-url-links": "Normale URL-Links",
             "timesync-links-share-range-intact": "URL-Links zeitlich synchronisieren (mit unverändertem Zeitbereich teilen)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Keine gespeicherten Abfragen",
+        "button-tooltip": "Gespeicherte Abfrage verwenden",
+        "saved-query-button-tooltip": "Gespeicherte Abfrage verwenden"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Keine gespeicherten Abfragen zum Anzeigen vorhanden.",
+        "modal-title": "Gespeicherte Abfragen",
         "remove": "Entfernen",
         "select": "Auswählen"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Bitte wählen Sie eine Loki-Abfrage aus."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "Abfrage speichern",
+        "button-tooltip-saved-queries": "Abfrage speichern"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "Es gibt eine zuvor gespeicherte Abfrage mit demselben Ausdruck: {{title}}",
         "cancel": "Abbrechen",
         "close": "Schließen",
         "description": "Beschreibung",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Beim Speichern dieser Abfrage ist ein unerwarteter Fehler aufgetreten.",
+        "modal-alert": "Gespeicherte Abfragen werden lokal in Ihrem Browser gespeichert und sind nur auf diesem Gerät verfügbar.",
+        "modal-title": "Abfrage speichern",
         "save": "Speichern",
-        "success": "",
+        "success": "Abfrage erfolgreich gespeichert.",
         "title": "Titel",
         "title-success": "Erfolg"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Zeilenfilter löschen"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Fragen Sie Grafana Assistant",
           "clear-filters": "Filter löschen",
           "title": "Kein(e) {{type}} entspricht diesen Filtern."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Fragen Sie Grafana Assistant",
         "clear-filters": "Filter löschen",
         "default": "Ein Fehler ist aufgetreten"
       },
@@ -944,9 +941,9 @@
     "show-more-fields_other": "{{count}} weitere Felder anzeigen"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "An Incident anhängen",
+    "declare": "Incident angeben",
+    "query-caption": "Untersuchung in Logs Drilldown"
   },
   "plugin-info": {
     "button": {

@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Återställ etikettfilter till ursprungliga värden."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Kopiera förkortad webbadress",
         "aria-label-open-copy-link-options": "Öppna alternativ för kopieringslänkar",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Kopiera absolut förkortad webbadress",
             "copy-absolute-url": "Kopiera absolut webbadress",
-            "copy-shortened-url": "Kopiera förkortad webbadress",
             "copy-url": "Kopiera webbadress",
             "normal-url-links": "Normala webblänkar",
             "timesync-links-share-range-intact": "Tidssynkronisera URL-länkar (dela med tidsintervallet intakt)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Inga sparade frågor",
+        "button-tooltip": "Använd sparad fråga",
+        "saved-query-button-tooltip": "Använd sparad fråga"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Inga sparade frågor att visa.",
+        "modal-title": "Sparade frågor",
         "remove": "Ta bort",
         "select": "Välj"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Välj en Loki-sökfråga."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "Spara fråga",
+        "button-tooltip-saved-queries": "Spara fråga"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "Det finns en tidigare sparad fråga med samma uttryck: {{title}}",
         "cancel": "Avbryt",
         "close": "Stäng",
         "description": "Beskrivning",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Ett oväntat fel uppstod när denna fråga skulle sparas.",
+        "modal-alert": "Sparade frågor lagras lokalt i din webbläsare och kommer endast att vara tillgängliga på den här enheten.",
+        "modal-title": "Spara fråga",
         "save": "Spara",
-        "success": "",
+        "success": "Förfrågan har sparats.",
         "title": "Titel",
         "title-success": "Lyckades"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Rensa radfilter"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Fråga Grafana-assistenten",
           "clear-filters": "Rensa filter",
           "title": "Inga {{type}} matchar dessa filter."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Fråga Grafana-assistenten",
         "clear-filters": "Rensa filter",
         "default": "Ett fel har uppstått"
       },
@@ -944,9 +941,9 @@
     "show-more-fields_other": "Visa {{count}} fler fält"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "Bifoga till incident",
+    "declare": "Deklarera incident",
+    "query-caption": "Undersökning av Logs Drilldown"
   },
   "plugin-info": {
     "button": {

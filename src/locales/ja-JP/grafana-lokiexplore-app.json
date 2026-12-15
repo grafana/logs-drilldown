@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "ラベルフィルターを初期値にリセットします。"
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "短縮URLをコピー",
         "aria-label-open-copy-link-options": "リンクのコピーオプションを開く",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "絶対パスの短縮URLをコピー",
             "copy-absolute-url": "絶対パスのURLをコピー",
-            "copy-shortened-url": "短縮URLをコピー",
             "copy-url": "URLをコピー",
             "normal-url-links": "通常のURLリンク",
             "timesync-links-share-range-intact": "時間同期URLリンク（時間範囲を保持したまま共有）"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "保存されたクエリはありません",
+        "button-tooltip": "保存済みクエリを使用",
+        "saved-query-button-tooltip": "保存済みクエリを使用"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "表示する保存済みクエリはありません。",
+        "modal-title": "保存済みクエリ",
         "remove": "削除",
         "select": "選択"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Lokiクエリを選択してください。"
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "クエリを保存",
+        "button-tooltip-saved-queries": "クエリを保存"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "同じ式のクエリがすでに保存されています：{{title}}",
         "cancel": "キャンセル",
         "close": "閉じる",
         "description": "説明",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "クエリの保存中に予期しないエラーが発生しました。",
+        "modal-alert": "保存済みクエリはブラウザ内にローカル保存され、このデバイスでのみ利用できます。",
+        "modal-title": "クエリを保存",
         "save": "保存",
-        "success": "",
+        "success": "クエリを保存しました。",
         "title": "タイトル",
         "title-success": "成功"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "行フィルターをクリア"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Grafana Assistantに質問する",
           "clear-filters": "フィルターをクリア",
           "title": "これらのフィルターに一致する{{type}}はありません。"
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Grafana Assistantに質問する",
         "clear-filters": "フィルターをクリア",
         "default": "エラーが発生しました"
       },
@@ -943,9 +940,9 @@
     "show-more-fields_other": "さらに{{count}}件のフィールドを表示"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "インシデントに添付",
+    "declare": "インシデントを宣言",
+    "query-caption": "Logs Drilldownの調査"
   },
   "plugin-info": {
     "button": {

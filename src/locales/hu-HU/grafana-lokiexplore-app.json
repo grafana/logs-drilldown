@@ -215,13 +215,10 @@
         "tooltip-reset-label-filters-to-initial-values": "Címkeszűrők visszaállítása a kezdeti értékekre."
       },
       "share-button-scene": {
-        "aria-label-copy-shortened-url": "Rövidített URL-cím másolása",
         "aria-label-open-copy-link-options": "Hivatkozás másolási beállításainak megnyitása",
         "menu-options": {
           "label": {
-            "copy-absolute-shortened-url": "Abszolút rövidített URL-cím másolása",
             "copy-absolute-url": "Abszolút URL-cím másolása",
-            "copy-shortened-url": "Rövidített URL-cím másolása",
             "copy-url": "URL-cím másolása",
             "normal-url-links": "Normál URL-cím-hivatkozások",
             "timesync-links-share-range-intact": "Időszinkronizált URL-cím-hivatkozások (megosztás érintetlen időtartománnyal)"
@@ -308,13 +305,13 @@
     },
     "saved-searches": {
       "load-search-button": {
-        "button-no-search-tooltip": "",
-        "button-tooltip": "",
-        "saved-query-button-tooltip": ""
+        "button-no-search-tooltip": "Nincsenek mentett lekérdezések",
+        "button-tooltip": "Mentett lekérdezés használata",
+        "saved-query-button-tooltip": "Mentett lekérdezés használata"
       },
       "load-search-modal": {
-        "empty": "",
-        "modal-title": "",
+        "empty": "Nincsenek megjeleníthető mentett lekérdezések.",
+        "modal-title": "Mentett lekérdezések",
         "remove": "Eltávolítás",
         "select": "Kiválasztás"
       },
@@ -323,19 +320,19 @@
         "load-type-error": "Válasszon egy Loki-lekérdezést."
       },
       "save-search-button": {
-        "button-tooltip": "",
-        "button-tooltip-saved-queries": ""
+        "button-tooltip": "A lekérdezés mentése",
+        "button-tooltip-saved-queries": "A lekérdezés mentése"
       },
       "save-search-modal": {
-        "already-exists-alert": "",
+        "already-exists-alert": "Már létezik egy korábban mentett lekérdezés ugyanezzel a kifejezéssel: {{title}}",
         "cancel": "Mégse",
         "close": "Bezárás",
         "description": "Leírás",
-        "error": "",
-        "modal-alert": "",
-        "modal-title": "",
+        "error": "Váratlan hiba történt a lekérdezés mentése közben.",
+        "modal-alert": "A mentett lekérdezéseket a böngésző helyileg tárolja, így azok csak ezen az eszközön lesznek elérhetőek.",
+        "modal-title": "A lekérdezés mentése",
         "save": "Mentés",
-        "success": "",
+        "success": "Lekérdezés sikeresen mentve.",
         "title": "Cím",
         "title-success": "Sikerült"
       }
@@ -420,7 +417,7 @@
           "tooltip-clear-line-filter": "Sorszűrő törlése"
         },
         "no-matching-labels-scene": {
-          "ask-assistant": "",
+          "ask-assistant": "Kérdezze a Grafana Asszisztenst",
           "clear-filters": "Szűrők törlése",
           "title": "Egyetlen {{type}} sem felel meg ezeknek a szűrőknek."
         },
@@ -726,7 +723,7 @@
         }
       },
       "logs-panel-error": {
-        "ask-assistant": "",
+        "ask-assistant": "Kérdezze a Grafana Asszisztenst",
         "clear-filters": "Szűrők törlése",
         "default": "Hiba történt"
       },
@@ -944,9 +941,9 @@
     "show-more-fields_other": "{{count}} további mező megjelenítése"
   },
   "irm": {
-    "attach": "",
-    "declare": "",
-    "query-caption": ""
+    "attach": "Csatolás az incidenshez",
+    "declare": "Incidens deklarálása",
+    "query-caption": "Naplók részletes vizsgálata"
   },
   "plugin-info": {
     "button": {
