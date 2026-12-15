@@ -33,8 +33,10 @@ export const testIds = {
       layoutSwitcher: 'data-testid layout-switcher',
       /** Primary CTAs that drill into label/field value breakdown (Labels & Fields tabs). */
       selectValueBreakdown: 'data-testid breakdown-select-value',
+      seriesLimitAlert: 'data-testid breakdown-series-limit-alert',
       sortByDirection: 'data-testid SortBy direction',
       sortByFunction: 'data-testid SortBy function',
+      toggleShowAllSeries: 'data-testid breakdown-toggle-show-all-series',
       toolbar: 'data-testid breakdown-toolbar',
     },
     labelFieldSearch: 'data-testid search-label-field',

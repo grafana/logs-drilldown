@@ -4,9 +4,8 @@ import { css } from '@emotion/css';
 import { map, Observable } from 'rxjs';
 
 import { DataFrame, LoadingState, PanelData } from '@grafana/data';
-import { Trans } from '@grafana/i18n';
+import { t, Trans } from '@grafana/i18n';
 import {
-  SceneByFrameRepeater,
   SceneComponentProps,
   SceneDataTransformer,
   SceneFlexItem,
@@ -24,23 +23,26 @@ import { BreakdownSearchReset } from './BreakdownSearchScene';
 import { LayoutSwitcher } from './LayoutSwitcher';
 import { VALUE_SUMMARY_PANEL_KEY } from './Panels/ValueSummary';
 import { getLabelValue } from './SortByScene';
+import { MAX_BREAKDOWN_PANELS } from './TimeSeriesLimit';
 import { logger } from 'services/logger';
 import { fuzzySearch } from 'services/search';
 import { sortSeries } from 'services/sorting';
+import { testIds } from 'services/testIds';
 
 interface ByFrameRepeaterState extends SceneObjectState {
   body: SceneLayout;
   getLayoutChild(frame: DataFrame, frameIndex: number): SceneFlexItem;
+  // Render every series instead of the first MAX_BREAKDOWN_PANELS
+  showAll?: boolean;
+  // Rendered and available series, for the show-all warning
+  shownSeries?: number;
+  totalSeries?: number;
 }
 
-type FrameFilterCallback = (frame: DataFrame) => boolean;
-type FrameIterateCallback = (frames: DataFrame[], seriesIndex: number) => void;
-
 export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
-  private unfilteredChildren: SceneFlexItem[] = [];
   private sortBy: string;
   private direction: string;
-  private sortedSeries: DataFrame[] = [];
+  private allSeries: DataFrame[] = [];
   private getFilter: () => string;
   public constructor({
     direction,
@@ -48,7 +50,7 @@ export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
     sortBy,
     ...state
   }: ByFrameRepeaterState & { direction: string; getFilter: () => string; sortBy: string }) {
-    super(state);
+    super({ showAll: false, shownSeries: 0, totalSeries: 0, ...state });
 
     this.sortBy = sortBy;
     this.direction = direction;
@@ -85,52 +87,53 @@ export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
   };
 
   private performRepeat(data: PanelData) {
-    const newChildren: SceneFlexItem[] = [];
-    const sortedSeries = sortSeries(data.series, this.sortBy, this.direction);
-
-    for (let seriesIndex = 0; seriesIndex < sortedSeries.length; seriesIndex++) {
-      const layoutChild = this.state.getLayoutChild(sortedSeries[seriesIndex], seriesIndex);
-      newChildren.push(layoutChild);
-    }
-
-    this.sortedSeries = sortedSeries;
-    this.unfilteredChildren = newChildren;
+    this.allSeries = data.series;
 
     if (this.getFilter()) {
       this.state.body.setState({ children: [] });
       this.filterByString(this.getFilter());
     } else {
-      this.state.body.setState({ children: newChildren });
+      this.renderSeries(data.series);
     }
   }
 
-  public iterateFrames = (callback: FrameIterateCallback) => {
-    const data = sceneGraph.getData(this).state.data;
-    if (!data) {
-      return;
+  // Sorting is expensive, so large sets are cut to the first series before sorting
+  private renderSeries(series: DataFrame[]) {
+    const sortedSeries = this.sortAndLimit(series);
+    const newChildren = sortedSeries.map((frame, seriesIndex) => this.state.getLayoutChild(frame, seriesIndex));
+
+    if (newChildren.length === 0 && this.getFilter()) {
+      this.state.body.setState({ children: [buildNoResultsScene(this.getFilter(), this.clearFilter)] });
+    } else {
+      this.state.body.setState({ children: newChildren });
     }
-    for (let seriesIndex = 0; seriesIndex < this.sortedSeries.length; seriesIndex++) {
-      callback(this.sortedSeries, seriesIndex);
+    this.setState({ shownSeries: newChildren.length, totalSeries: series.length });
+  }
+
+  private sortAndLimit(series: DataFrame[]) {
+    const limited = this.state.showAll ? series : series.slice(0, MAX_BREAKDOWN_PANELS);
+    return sortSeries(limited, this.sortBy, this.direction);
+  }
+
+  public toggleShowAll = () => {
+    this.setState({ showAll: !this.state.showAll });
+    const data = sceneGraph.getData(this).state.data;
+    if (data) {
+      this.performRepeat(data);
     }
   };
 
   filterByString = (filter: string) => {
-    let haystack: string[] = [];
+    // Search every series, not only the rendered ones
+    const haystack = this.allSeries.map((frame) => getLabelValue(frame));
 
-    this.iterateFrames((frames, seriesIndex) => {
-      const labelValue = getLabelValue(frames[seriesIndex]);
-      haystack.push(labelValue);
-    });
     fuzzySearch(haystack, filter, (data) => {
       if (data && data[0]) {
-        // We got search results
-        this.filterFrames((frame: DataFrame) => {
-          const label = getLabelValue(frame);
-          return data[0].includes(label);
-        });
+        const matches = new Set(data[0]);
+        this.renderSeries(this.allSeries.filter((frame) => matches.has(getLabelValue(frame))));
       } else {
         // reset search
-        this.filterFrames(() => true);
+        this.renderSeries(this.allSeries);
       }
 
       this.filterSummaryChart(data);
@@ -167,29 +170,60 @@ export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
     }
   }
 
-  public filterFrames = (filterFn: FrameFilterCallback) => {
-    const newChildren: SceneFlexItem[] = [];
-    this.iterateFrames((frames, seriesIndex) => {
-      if (filterFn(frames[seriesIndex])) {
-        newChildren.push(this.unfilteredChildren[seriesIndex]);
-      }
-    });
-
-    if (newChildren.length === 0) {
-      const filter = this.getFilter();
-      this.state.body.setState({ children: [buildNoResultsScene(filter, this.clearFilter)] });
-    } else {
-      this.state.body.setState({ children: newChildren });
-    }
-  };
-
   public clearFilter = () => {
     this.publishEvent(new BreakdownSearchReset(), true);
   };
 
-  public static Component = ({ model }: SceneComponentProps<SceneByFrameRepeater>) => {
-    const { body } = model.useState();
-    return <body.Component model={body} />;
+  public static Component = ({ model }: SceneComponentProps<ByFrameRepeater>) => {
+    const { body, showAll, shownSeries, totalSeries } = model.useState();
+    const isLimited = totalSeries !== undefined && totalSeries > MAX_BREAKDOWN_PANELS;
+
+    return (
+      <>
+        {isLimited && (
+          <Alert
+            data-testid={testIds.breakdowns.common.seriesLimitAlert}
+            severity={showAll ? 'warning' : 'info'}
+            title={
+              showAll
+                ? t(
+                    'components.service-scene.breakdowns.by-frame-repeater.showing-all-title',
+                    'Showing all {{total}} values. This might slow down or freeze your browser.',
+                    { total: totalSeries }
+                  )
+                : t(
+                    'components.service-scene.breakdowns.by-frame-repeater.showing-first-title',
+                    'Showing the first {{shown}} of {{total}} values.',
+                    { shown: shownSeries, total: totalSeries }
+                  )
+            }
+          >
+            {!showAll && (
+              <div className={styles.alertMessage}>
+                {t(
+                  'components.service-scene.breakdowns.by-frame-repeater.show-all-warning',
+                  'Showing all {{total}} may freeze your browser.',
+                  { total: totalSeries }
+                )}
+              </div>
+            )}
+            <Button
+              data-testid={testIds.breakdowns.common.toggleShowAllSeries}
+              variant={showAll ? 'secondary' : 'destructive'}
+              size="sm"
+              onClick={model.toggleShowAll}
+            >
+              {showAll
+                ? t('components.service-scene.breakdowns.by-frame-repeater.show-fewer', 'Show fewer')
+                : t('components.service-scene.breakdowns.by-frame-repeater.show-all', 'Show all {{total}}', {
+                    total: totalSeries,
+                  })}
+            </Button>
+          </Alert>
+        )}
+        <body.Component model={body} />
+      </>
+    );
   };
 }
 
@@ -223,6 +257,9 @@ function buildNoResultsScene(filter: string, clearFilter: () => void) {
 }
 
 const styles = {
+  alertMessage: css({
+    marginBottom: '0.5rem',
+  }),
   alertContainer: css({
     alignItems: 'center',
     display: 'flex',

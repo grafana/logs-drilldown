@@ -355,7 +355,12 @@
         },
         "by-frame-repeater": {
           "clear-filter": "Clear filter",
-          "no-values-found": "No values found matching “{{filter}}”"
+          "no-values-found": "No values found matching “{{filter}}”",
+          "show-all": "Show all {{total}}",
+          "show-all-warning": "Showing all {{total}} may freeze your browser.",
+          "show-fewer": "Show fewer",
+          "showing-all-title": "Showing all {{total}} values. This might slow down or freeze your browser.",
+          "showing-first-title": "Showing the first {{shown}} of {{total}} values."
         },
         "empty-layout-scene": {
           "ask-assistant": "Ask Grafana Assistant",
