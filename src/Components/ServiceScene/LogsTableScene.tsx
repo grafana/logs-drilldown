@@ -68,7 +68,7 @@ export class LogsTableScene extends SceneObjectBase<LogsTableSceneState> {
       ...state,
       isDisabledLineState: false,
       lineLimitScene: state.lineLimitScene ?? new LineLimitScene({}),
-      sortOrder: getLogsSortOrder('table'),
+      sortOrder: getLogsSortOrder(),
     });
 
     this.addActivationHandler(this.onActivate.bind(this));

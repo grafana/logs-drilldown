@@ -78,7 +78,7 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
   constructor(state: Partial<LogsTablePanelSceneState>) {
     super({
       ...state,
-      sortOrder: getLogsSortOrder('table'),
+      sortOrder: getLogsSortOrder(),
       isDisabledLineState: false,
     });
 

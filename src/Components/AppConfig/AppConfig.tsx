@@ -33,7 +33,6 @@ export type JsonData = {
     defaultVisualization?: LogsVisualizationType;
     expandedLogsView?: boolean;
     json?: {
-      sortOrder?: LogsSortOrder;
       syntaxHighlighting?: boolean;
       wrapLogMessage?: boolean;
     };
@@ -42,7 +41,6 @@ export type JsonData = {
       fontSize?: 'default' | 'small';
       prettifyLogMessage?: boolean;
       showTime?: boolean;
-      sortOrder?: LogsSortOrder;
       syntaxHighlighting?: boolean;
       timestampResolution?: 'ms' | 'ns';
       unwrappedColumns?: boolean;
@@ -51,8 +49,8 @@ export type JsonData = {
     logsVolume?: {
       collapsed?: boolean;
     };
+    sortOrder?: LogsSortOrder;
     table?: {
-      sortOrder?: LogsSortOrder;
       wrapText?: boolean;
     };
   };

@@ -77,25 +77,28 @@ After configuring a setting, click **Save settings** to apply the changes.
 The **Visual settings** tab contains the organization defaults for log visualizations:
 
 - **Default visualization**: choose Logs, Table, or JSON as the initial view in the logs panel
+- **Default visualization sort order**: choose newest first or oldest first for all three views; newest first by default
 - **Log volume**: choose whether the chart initially appears expanded or collapsed; expanded by default
-- **Logs view**: choose whether the logs panel initially expands to fill the screen; collapsed by default
-- **Logs panel**: choose default line wrapping, unwrapped columns, timestamps, font size, sort order, details mode, and syntax highlighting
-- **Table panel**: choose default line wrapping and sort order
-- **JSON panel**: choose default sort order, line wrapping, and syntax highlighting
+- **Logs view**: choose whether the logs panel initially expands to fill the screen; condensed by default
+- **Logs panel**: choose default line wrapping, unwrapped columns, timestamps, font size, details mode, and syntax highlighting
+- **Table panel**: choose default line wrapping
+- **JSON panel**: choose default line wrapping and syntax highlighting
 
 To configure these defaults, open **Administration** > **Plugins and data** > **Plugins** > **Grafana Logs Drilldown**, then select **Visual settings**.
 
 - **Default visualization** sets the initial logs panel view for users without a saved browser preference or a visualization in the URL. Select **Logs**, **Table**, or **JSON**, then click **Save settings**. Users can still switch views in the panel header.
 
+- **Default visualization sort order** sets the initial sort order for Logs, Table, and JSON. Select **Newest first** or **Oldest first**, then click **Save settings**. The built-in default is **Newest first**. URL settings and saved browser preferences take precedence. Changing sort order in any view applies the choice across all three views.
+
 - **Log volume** sets whether the chart initially appears **Expanded** or **Collapsed**. The built-in default is **Expanded**. Saved browser preferences take precedence, and users can expand or collapse the chart from its header.
 
-- **Logs view** sets whether the logs panel initially expands to fill the screen in Logs, Table, and JSON views. Select **Expanded** or **Collapsed**, then click **Save settings**. The built-in default is **Collapsed**. Saved browser preferences take precedence. Users can override the default with **Expand logs view** or **Condense logs view** in the panel menu. This setting doesn't affect embedded logs, which retain their separate browser preference and expanded default.
+- **Logs view** sets whether the logs panel initially expands to fill the screen in Logs, Table, and JSON views. Select **Expanded** or **Condensed**, then click **Save settings**. The built-in default is **Condensed**. Saved browser preferences take precedence. Users can override the default with **Expand logs view** or **Condense logs view** in the panel menu. This setting doesn't affect embedded logs, which retain their separate browser preference and expanded default.
 
-- **Logs panel** sets default line wrapping to **Disabled**, **Enabled**, or **Enabled with JSON formatting**. When wrapping is disabled, **Columns for unwrapped fields** controls whether displayed fields are aligned in columns. You can also disable timestamps or show them with millisecond or nanosecond resolution, choose **Default** or **Small** font size, set the sort order to **Newest first** or **Oldest first**, open log details **Inline** or in a **Sidebar**, and enable or disable syntax highlighting.
+- **Logs panel** sets default line wrapping to **Disabled**, **Enabled**, or **Enabled with JSON formatting**. When wrapping is disabled, **Columns for unwrapped fields** controls whether displayed fields are aligned in columns. You can also disable timestamps or show them with millisecond or nanosecond resolution, choose **Default** or **Small** font size, open log details **Inline** or in a **Sidebar**, and enable or disable syntax highlighting.
 
-- **Table panel** sets default line wrapping and sort order for the Table visualization.
+- **Table panel** sets default line wrapping for the Table visualization.
 
-- **JSON panel** sets default sort order, line wrapping, and syntax highlighting for the JSON visualization.
+- **JSON panel** sets default line wrapping and syntax highlighting for the JSON visualization.
 
 Line wrapping and JSON formatting use the saved browser preference, then the organization default, then the built-in default. URL parameters don't override these preferences. Sort order and visualization options in the URL take precedence where supported. Changing a default doesn't overwrite browser preferences. Sort order is shared across visualizations once a user changes it; Logs and JSON also share a saved wrapping preference.
 

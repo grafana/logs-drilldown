@@ -8,6 +8,7 @@ export const testIds = {
     defaultTimeRangeFrom: 'data-testid ac-default-time-range-from',
     defaultTimeRangeTo: 'data-testid ac-default-time-range-to',
     defaultVisualizationType: 'data-testid ac-default-visualization-type',
+    defaultSortOrder: 'data-testid ac-default-sort-order',
     defaultExpandedLogsView: 'data-testid ac-default-expanded-logs-view',
     interval: 'data-testid ac-interval-input',
     logsVolume: {
@@ -18,16 +19,13 @@ export const testIds = {
       columns: 'data-testid ac-logs-panel-columns',
       timestamps: 'data-testid ac-logs-panel-timestamps',
       fontSize: 'data-testid ac-logs-panel-font-size',
-      sortOrder: 'data-testid ac-logs-panel-sort-order',
       detailsMode: 'data-testid ac-logs-panel-details-mode',
       syntaxHighlighting: 'data-testid ac-logs-panel-syntax-highlighting',
     },
     tablePanel: {
       wrapping: 'data-testid ac-table-panel-wrapping',
-      sortOrder: 'data-testid ac-table-panel-sort-order',
     },
     jsonPanel: {
-      sortOrder: 'data-testid ac-json-panel-sort-order',
       wrapping: 'data-testid ac-json-panel-wrapping',
       syntaxHighlighting: 'data-testid ac-json-panel-syntax-highlighting',
     },

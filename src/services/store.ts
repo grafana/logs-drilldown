@@ -423,8 +423,8 @@ export function setLogsFieldExtremesField(sceneRef: SceneObject, value: string) 
 // Log visualization options
 export type LogsVisualizationType = 'json' | 'logs' | 'table';
 
-export function getLogsSortOrder(visualizationType: LogsVisualizationType): LogsSortOrder {
-  const defaultSortOrder = plugin.meta.jsonData?.visualSettings?.[visualizationType]?.sortOrder;
+export function getLogsSortOrder(): LogsSortOrder {
+  const defaultSortOrder = plugin.meta.jsonData?.visualSettings?.sortOrder;
   return getLogOption('sortOrder', defaultSortOrder ?? LogsSortOrder.Descending);
 }
 

@@ -76,7 +76,7 @@ export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
         'prettifyLogMessage',
         plugin.meta.jsonData?.visualSettings?.logs?.prettifyLogMessage ?? false
       ),
-      sortOrder: getLogsSortOrder('logs'),
+      sortOrder: getLogsSortOrder(),
       wrapLogMessage: getBooleanLogOption(
         'wrapLogMessage',
         plugin.meta.jsonData?.visualSettings?.logs?.wrapLogMessage ?? false

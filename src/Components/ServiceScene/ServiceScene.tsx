@@ -75,7 +75,7 @@ import { getPatternsCount } from 'services/patterns';
 import { buildDataQuery, buildResourceQuery } from 'services/query';
 import { getDrilldownSlug, getDrilldownValueSlug, getRouteParams } from 'services/routing';
 import { findObjectOfType } from 'services/scenes';
-import { getLogsSortOrder, getLogsVisualizationType, getMaxLines } from 'services/store';
+import { getLogsSortOrder, getMaxLines } from 'services/store';
 import {
   getDataSourceVariable,
   getFieldsAndMetadataVariable,
@@ -1101,7 +1101,7 @@ function getLogsQueryQueryRunner(sceneRef: SceneObject) {
   const query = {
     ...buildDataQuery(LOG_STREAM_SELECTOR_EXPR, { refId: LOGS_PANEL_QUERY_REFID }),
     get direction() {
-      const sortOrder = getLogsPanelSortOrderFromURL() || getLogsSortOrder(getLogsVisualizationType());
+      const sortOrder = getLogsPanelSortOrderFromURL() || getLogsSortOrder();
       return sortOrder === LogsSortOrder.Descending ? LokiQueryDirection.Backward : LokiQueryDirection.Forward;
     },
     get maxLines() {

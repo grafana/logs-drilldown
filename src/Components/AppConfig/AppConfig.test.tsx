@@ -161,7 +161,7 @@ describe('AppConfig', () => {
       const user = userEvent.setup();
       renderVisualSettings();
       const group = screen.getByRole('radiogroup', { name: 'Logs view' });
-      expect(within(group).getByRole('radio', { name: 'Collapsed' })).toBeChecked();
+      expect(within(group).getByRole('radio', { name: 'Condensed' })).toBeChecked();
       expect(
         within(screen.getByTestId(testIds.appConfig.logsVolume.collapsed)).getByRole('radio', { name: 'Expanded' })
       ).toBeChecked();
@@ -182,7 +182,7 @@ describe('AppConfig', () => {
       renderVisualSettings(plugin);
       const group = screen.getByTestId(testIds.appConfig.defaultExpandedLogsView);
       expect(within(group).getByRole('radio', { name: 'Expanded' })).toBeChecked();
-      await user.click(within(group).getByRole('radio', { name: 'Collapsed' }));
+      await user.click(within(group).getByRole('radio', { name: 'Condensed' }));
       await user.click(screen.getByTestId(testIds.appConfig.submit));
       await waitFor(() =>
         expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
@@ -337,11 +337,6 @@ describe('AppConfig', () => {
         { visualSettings: { logs: { timestampResolution: 'ns' } } },
       ],
       [testIds.appConfig.logsPanel.fontSize, 'Small', { visualSettings: { logs: { fontSize: 'small' } } }],
-      [
-        testIds.appConfig.logsPanel.sortOrder,
-        'Oldest first',
-        { visualSettings: { logs: { sortOrder: LogsSortOrder.Ascending } } },
-      ],
       [testIds.appConfig.logsPanel.detailsMode, 'Sidebar', { visualSettings: { logs: { detailsMode: 'sidebar' } } }],
       [
         testIds.appConfig.logsPanel.syntaxHighlighting,
@@ -349,16 +344,6 @@ describe('AppConfig', () => {
         { visualSettings: { logs: { syntaxHighlighting: false } } },
       ],
       [testIds.appConfig.tablePanel.wrapping, 'Disabled', { visualSettings: { table: { wrapText: false } } }],
-      [
-        testIds.appConfig.tablePanel.sortOrder,
-        'Oldest first',
-        { visualSettings: { table: { sortOrder: LogsSortOrder.Ascending } } },
-      ],
-      [
-        testIds.appConfig.jsonPanel.sortOrder,
-        'Oldest first',
-        { visualSettings: { json: { sortOrder: LogsSortOrder.Ascending } } },
-      ],
       [testIds.appConfig.jsonPanel.wrapping, 'Disabled', { visualSettings: { json: { wrapLogMessage: false } } }],
       [
         testIds.appConfig.jsonPanel.syntaxHighlighting,
@@ -378,32 +363,57 @@ describe('AppConfig', () => {
       );
     });
 
+    it.each([LogsSortOrder.Ascending, LogsSortOrder.Descending])(
+      'saves the shared %s sort order without creating panel overrides',
+      async (sortOrder) => {
+        const user = userEvent.setup();
+        const plugin = createPluginMeta();
+        plugin.meta.jsonData = {
+          visualSettings: {
+            sortOrder: sortOrder === LogsSortOrder.Ascending ? LogsSortOrder.Descending : LogsSortOrder.Ascending,
+          },
+        };
+        renderVisualSettings(plugin);
+        const group = screen.getByRole('radiogroup', { name: 'Default visualization sort order' });
+        await user.click(
+          within(group).getByRole('radio', {
+            name: sortOrder === LogsSortOrder.Ascending ? 'Oldest first' : 'Newest first',
+          })
+        );
+        await user.click(screen.getByTestId(testIds.appConfig.submit));
+        await waitFor(() =>
+          expect(mockUpdateAppPluginSettings).toHaveBeenCalledWith(
+            'grafana-lokiexplore-app',
+            expect.objectContaining({ jsonData: { visualSettings: { sortOrder } } })
+          )
+        );
+      }
+    );
+
     it('loads all panel defaults from jsonData', () => {
       const plugin = createPluginMeta();
       plugin.meta.jsonData = {
         visualSettings: {
+          sortOrder: LogsSortOrder.Ascending,
           logs: {
             showTime: false,
             timestampResolution: 'ns',
             fontSize: 'small',
-            sortOrder: LogsSortOrder.Ascending,
             detailsMode: 'sidebar',
             syntaxHighlighting: false,
           },
-          table: { wrapText: false, sortOrder: LogsSortOrder.Ascending },
-          json: { sortOrder: LogsSortOrder.Ascending, wrapLogMessage: false, syntaxHighlighting: true },
+          table: { wrapText: false },
+          json: { wrapLogMessage: false, syntaxHighlighting: true },
         },
       };
       renderVisualSettings(plugin);
       for (const [testId, label] of [
         [testIds.appConfig.logsPanel.timestamps, 'Disabled'],
         [testIds.appConfig.logsPanel.fontSize, 'Small'],
-        [testIds.appConfig.logsPanel.sortOrder, 'Oldest first'],
+        [testIds.appConfig.defaultSortOrder, 'Oldest first'],
         [testIds.appConfig.logsPanel.detailsMode, 'Sidebar'],
         [testIds.appConfig.logsPanel.syntaxHighlighting, 'Disabled'],
         [testIds.appConfig.tablePanel.wrapping, 'Disabled'],
-        [testIds.appConfig.tablePanel.sortOrder, 'Oldest first'],
-        [testIds.appConfig.jsonPanel.sortOrder, 'Oldest first'],
         [testIds.appConfig.jsonPanel.wrapping, 'Disabled'],
         [testIds.appConfig.jsonPanel.syntaxHighlighting, 'Enabled'],
       ]) {
@@ -570,7 +580,8 @@ describe('AppConfig', () => {
       const visualSettings = {
         defaultVisualization: 'json' as const,
         expandedLogsView: true,
-        logs: { fontSize: 'default' as const, sortOrder: LogsSortOrder.Ascending },
+        sortOrder: LogsSortOrder.Ascending,
+        logs: { fontSize: 'default' as const },
         logsVolume: { collapsed: true },
         table: { wrapText: false },
         json: { syntaxHighlighting: true },

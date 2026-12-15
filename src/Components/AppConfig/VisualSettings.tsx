@@ -19,6 +19,7 @@ type State = {
   json: Required<NonNullable<VisualSettingsConfig['json']>>;
   logs: Required<NonNullable<VisualSettingsConfig['logs']>>;
   logsVolume: Required<NonNullable<VisualSettingsConfig['logsVolume']>>;
+  sortOrder: LogsSortOrder;
   table: Required<NonNullable<VisualSettingsConfig['table']>>;
 };
 
@@ -28,6 +29,7 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
   const initialState: State = {
     defaultVisualization: configuredVisualSettings?.defaultVisualization ?? 'logs',
     expandedLogsView: configuredVisualSettings?.expandedLogsView ?? false,
+    sortOrder: configuredVisualSettings?.sortOrder ?? LogsSortOrder.Descending,
     logs: {
       wrapLogMessage: configuredVisualSettings?.logs?.wrapLogMessage ?? false,
       prettifyLogMessage: configuredVisualSettings?.logs?.prettifyLogMessage ?? false,
@@ -35,7 +37,6 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
       showTime: configuredVisualSettings?.logs?.showTime ?? true,
       timestampResolution: configuredVisualSettings?.logs?.timestampResolution ?? 'ms',
       fontSize: configuredVisualSettings?.logs?.fontSize ?? 'default',
-      sortOrder: configuredVisualSettings?.logs?.sortOrder ?? LogsSortOrder.Descending,
       detailsMode: configuredVisualSettings?.logs?.detailsMode ?? 'inline',
       syntaxHighlighting: configuredVisualSettings?.logs?.syntaxHighlighting ?? true,
     },
@@ -44,10 +45,8 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
     },
     table: {
       wrapText: configuredVisualSettings?.table?.wrapText ?? true,
-      sortOrder: configuredVisualSettings?.table?.sortOrder ?? LogsSortOrder.Descending,
     },
     json: {
-      sortOrder: configuredVisualSettings?.json?.sortOrder ?? LogsSortOrder.Descending,
       wrapLogMessage: configuredVisualSettings?.json?.wrapLogMessage ?? true,
       syntaxHighlighting: configuredVisualSettings?.json?.syntaxHighlighting ?? false,
     },
@@ -57,6 +56,9 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
   const visualSettings: VisualSettingsConfig = { ...configuredVisualSettings };
   if (state.defaultVisualization !== initialState.defaultVisualization) {
     visualSettings.defaultVisualization = state.defaultVisualization;
+  }
+  if (state.sortOrder !== initialState.sortOrder) {
+    visualSettings.sortOrder = state.sortOrder;
   }
   if (state.expandedLogsView !== initialState.expandedLogsView) {
     visualSettings.expandedLogsView = state.expandedLogsView;
@@ -100,6 +102,35 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
           </Field>
 
           <Field
+            label={t('components.app-config.visualization.default-sort-order', 'Default visualization sort order')}
+            description={t(
+              'components.app-config.visualization.sort-order-description',
+              'Choose the default sort order for Logs, Table, and JSON views. URL settings and browser preferences take precedence.'
+            )}
+          >
+            <RadioButtonGroup<LogsSortOrder>
+              aria-label={t(
+                'components.app-config.visualization.default-sort-order',
+                'Default visualization sort order'
+              )}
+              data-testid={testIds.appConfig.defaultSortOrder}
+              options={[
+                {
+                  label: t('components.app-config.visualization.newest-first', 'Newest first'),
+                  value: LogsSortOrder.Descending,
+                },
+                {
+                  label: t('components.app-config.visualization.oldest-first', 'Oldest first'),
+                  value: LogsSortOrder.Ascending,
+                },
+              ]}
+              value={state.sortOrder}
+              size="sm"
+              onChange={(sortOrder) => setState({ ...state, sortOrder })}
+            />
+          </Field>
+
+          <Field
             label={t('components.app-config.logs-volume.title', 'Log volume')}
             description={t(
               'components.app-config.logs-volume.description',
@@ -131,7 +162,7 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
               data-testid={testIds.appConfig.defaultExpandedLogsView}
               options={[
                 { label: t('components.app-config.interface.expanded', 'Expanded'), value: true },
-                { label: t('components.app-config.interface.collapsed', 'Collapsed'), value: false },
+                { label: t('components.app-config.interface.condensed', 'Condensed'), value: false },
               ]}
               value={state.expandedLogsView}
               size="sm"
@@ -231,25 +262,6 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                   onChange={(fontSize) => setState({ ...state, logs: { ...state.logs, fontSize } })}
                 />
               </Field>
-              <Field label={t('components.app-config.visualization.sort-order', 'Sort order')}>
-                <RadioButtonGroup
-                  aria-label={t('components.app-config.visualization.sort-order', 'Sort order')}
-                  data-testid={testIds.appConfig.logsPanel.sortOrder}
-                  options={[
-                    {
-                      label: t('components.app-config.visualization.newest-first', 'Newest first'),
-                      value: LogsSortOrder.Descending,
-                    },
-                    {
-                      label: t('components.app-config.visualization.oldest-first', 'Oldest first'),
-                      value: LogsSortOrder.Ascending,
-                    },
-                  ]}
-                  value={state.logs.sortOrder}
-                  size="sm"
-                  onChange={(sortOrder) => setState({ ...state, logs: { ...state.logs, sortOrder } })}
-                />
-              </Field>
               <Field label={t('components.app-config.logs-panel.details-mode', 'Details mode')}>
                 <RadioButtonGroup<State['logs']['detailsMode']>
                   aria-label={t('components.app-config.logs-panel.details-mode', 'Details mode')}
@@ -301,25 +313,6 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
                   onChange={(wrapText) => setState({ ...state, table: { ...state.table, wrapText } })}
                 />
               </Field>
-              <Field label={t('components.app-config.visualization.sort-order', 'Sort order')}>
-                <RadioButtonGroup
-                  aria-label={t('components.app-config.visualization.sort-order', 'Sort order')}
-                  data-testid={testIds.appConfig.tablePanel.sortOrder}
-                  options={[
-                    {
-                      label: t('components.app-config.visualization.newest-first', 'Newest first'),
-                      value: LogsSortOrder.Descending,
-                    },
-                    {
-                      label: t('components.app-config.visualization.oldest-first', 'Oldest first'),
-                      value: LogsSortOrder.Ascending,
-                    },
-                  ]}
-                  value={state.table.sortOrder}
-                  size="sm"
-                  onChange={(sortOrder) => setState({ ...state, table: { ...state.table, sortOrder } })}
-                />
-              </Field>
             </FieldSet>
           </Box>
 
@@ -332,25 +325,6 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
             padding={2}
           >
             <FieldSet label={<Text element="h5">{t('components.app-config.json-panel.title', 'JSON panel')}</Text>}>
-              <Field label={t('components.app-config.visualization.sort-order', 'Sort order')}>
-                <RadioButtonGroup
-                  aria-label={t('components.app-config.visualization.sort-order', 'Sort order')}
-                  data-testid={testIds.appConfig.jsonPanel.sortOrder}
-                  options={[
-                    {
-                      label: t('components.app-config.visualization.newest-first', 'Newest first'),
-                      value: LogsSortOrder.Descending,
-                    },
-                    {
-                      label: t('components.app-config.visualization.oldest-first', 'Oldest first'),
-                      value: LogsSortOrder.Ascending,
-                    },
-                  ]}
-                  value={state.json.sortOrder}
-                  size="sm"
-                  onChange={(sortOrder) => setState({ ...state, json: { ...state.json, sortOrder } })}
-                />
-              </Field>
               <Field label={t('components.app-config.logs-panel.wrapping', 'Line wrapping')}>
                 <RadioButtonGroup<boolean>
                   aria-label={t('components.app-config.logs-panel.wrapping', 'Line wrapping')}

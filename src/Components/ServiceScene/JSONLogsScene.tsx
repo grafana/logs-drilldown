@@ -83,7 +83,7 @@ export class JSONLogsScene extends SceneObjectBase<JSONLogsSceneState> {
       hasMetadata: getJSONMetadataState(),
       JSONFiltersSupported: null,
       lineLimitScene: state.lineLimitScene ?? new LineLimitScene({}),
-      sortOrder: getLogsSortOrder('json'),
+      sortOrder: getLogsSortOrder(),
       wrapLogMessage: getBooleanLogOption(
         'wrapLogMessage',
         plugin.meta.jsonData?.visualSettings?.json?.wrapLogMessage ?? true

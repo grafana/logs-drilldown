@@ -81,6 +81,7 @@
       },
       "interface": {
         "collapsed": "Collapsed",
+        "condensed": "Condensed",
         "expanded": "Expanded"
       },
       "interval-invalid-error": "Interval is invalid. Please enter an interval longer than \"60m\". For example: 3d, 1w, 1m",
@@ -169,12 +170,13 @@
         "title": "Visual settings"
       },
       "visualization": {
+        "default-sort-order": "Default visualization sort order",
         "description": "Choose the initial visualization for your organization. URL settings and browser preferences take precedence.",
         "json": "JSON",
         "logs": "Logs",
         "newest-first": "Newest first",
         "oldest-first": "Oldest first",
-        "sort-order": "Sort order",
+        "sort-order-description": "Choose the default sort order for Logs, Table, and JSON views. URL settings and browser preferences take precedence.",
         "syntax-highlighting": "Syntax highlighting",
         "table": "Table",
         "title": "Default visualization",
