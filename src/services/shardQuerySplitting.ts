@@ -46,7 +46,7 @@ import pluginJson from 'plugin.json';
  */
 
 // Past this many series, sharding is abandoned for a regular query; merging and re-rendering per group gets too costly
-export const MAX_SERIES_BEFORE_REGULAR_QUERY = 500;
+export const MAX_SERIES_BEFORE_REGULAR_QUERY = 1000;
 
 export function runShardSplitQuery(datasource: LokiDatasource, request: DataQueryRequest<LokiQuery>) {
   const queries = datasource
