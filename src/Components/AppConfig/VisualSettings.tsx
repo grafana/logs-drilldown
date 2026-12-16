@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
 import { AppPluginMeta, LogsSortOrder, PluginConfigPageProps } from '@grafana/data';
-import { t } from '@grafana/i18n';
-import { Box, Field, FieldSet, RadioButtonGroup, Text } from '@grafana/ui';
+import { t, Trans } from '@grafana/i18n';
+import { Alert, Banner, Box, Field, FieldSet, RadioButtonGroup, Text } from '@grafana/ui';
 
 import type { JsonData } from './AppConfig';
 import { ConfigFooter } from './ConfigFooter';
@@ -22,6 +22,19 @@ type State = {
   sortOrder: LogsSortOrder;
   table: Required<NonNullable<VisualSettingsConfig['table']>>;
 };
+
+function DefaultsBanner({ children }: React.PropsWithChildren) {
+  if (Banner) {
+    return <Banner variant="info">{children}</Banner>;
+  }
+
+  return (
+    // eslint-disable-next-line @typescript-eslint/no-deprecated -- Grafana 13.2 and 13.3 do not export Banner.
+    <Alert title="" severity="info" bottomSpacing={0}>
+      {children}
+    </Alert>
+  );
+}
 
 const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData>>) => {
   const { jsonData } = plugin.meta;
@@ -79,6 +92,20 @@ const VisualSettings = ({ plugin }: PluginConfigPageProps<AppPluginMeta<JsonData
   return (
     <FeatureFlagContext>
       <div data-testid={testIds.appConfig.visualSettings}>
+        <Box marginBottom={2}>
+          <DefaultsBanner>
+            <p>
+              <Trans i18nKey="components.app-config.visual-settings.defaults-description">
+                These settings define the defaults for your organization. Saved browser preferences take precedence, and
+                URL parameters can override the visualization and sort order.
+              </Trans>{' '}
+              <Trans i18nKey="components.app-config.visual-settings.test-defaults-description">
+                To test these defaults, clear the relevant local storage entries and URL parameters, then reload Logs
+                Drilldown.
+              </Trans>
+            </p>
+          </DefaultsBanner>
+        </Box>
         <FieldSet label={t('components.app-config.visual-settings.title', 'Visual settings')}>
           <Field
             label={t('components.app-config.visualization.title', 'Default visualization')}

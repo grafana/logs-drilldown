@@ -167,6 +167,8 @@
         "title": "Table panel"
       },
       "visual-settings": {
+        "defaults-description": "These settings define the defaults for your organization. Saved browser preferences take precedence, and URL parameters can override the visualization and sort order.",
+        "test-defaults-description": "To test these defaults, clear the relevant local storage entries and URL parameters, then reload Logs Drilldown.",
         "title": "Visual settings"
       },
       "visualization": {
