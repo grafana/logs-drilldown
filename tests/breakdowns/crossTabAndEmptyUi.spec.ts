@@ -150,11 +150,15 @@ test.describe('Cross-tab and empty UI', () => {
     expect(await explorePage.getLogsToggleLocator().isChecked()).toBe(true);
 
     await explorePage.setLogsLineWrapMenu(true);
-    await expect(page).toHaveURL(/wrapLogMessage=(%22)?true(%22)?/);
+    await expect(explorePage.getLogsWrapToggle()).toHaveAttribute('aria-pressed', 'true');
+    expect(new URL(page.url()).searchParams.has('wrapLogMessage')).toBe(false);
+    expect(new URL(page.url()).searchParams.has('prettifyLogMessage')).toBe(false);
 
     // Reload the page and verify the setting in local storage is applied to the panel
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await expect(page).toHaveURL(/wrapLogMessage=(%22)?true(%22)?/);
+    await expect(explorePage.getLogsWrapToggle()).toHaveAttribute('aria-pressed', 'true');
+    expect(new URL(page.url()).searchParams.has('wrapLogMessage')).toBe(false);
+    expect(new URL(page.url()).searchParams.has('prettifyLogMessage')).toBe(false);
   });
 
   test.skip('logs panel options: sortOrder', async ({ page }) => {
@@ -224,7 +228,7 @@ test.describe('Cross-tab and empty UI', () => {
       .toBe(true);
   });
 
-  test('logs panel options: url sync', async ({ page }) => {
+  test('logs panel options: sort order URL sync preserves the wrapping preference', async ({ page }) => {
     explorePage.blockAllQueriesExcept({
       refIds: ['logsPanelQuery', 'A'],
     });
@@ -244,12 +248,15 @@ test.describe('Cross-tab and empty UI', () => {
     expect(boundingBoxDesc?.x).toBeGreaterThan((viewportSize?.width ?? -1) / 2);
 
     // Check non-default values
-    await explorePage.gotoLogsPanel('Ascending', 'true');
+    await explorePage.setLogsLineWrapMenu(true);
+    await explorePage.gotoLogsPanel('Ascending');
 
     await expect(explorePage.getLogsDirectionOldestFirstLocator()).toBeVisible();
     await expect(explorePage.getLogsDirectionNewestFirstLocator()).not.toBeVisible();
 
-    await expect(page).toHaveURL(/wrapLogMessage=(%22)?true(%22)?/);
+    await expect(explorePage.getLogsWrapToggle()).toHaveAttribute('aria-pressed', 'true');
+    expect(new URL(page.url()).searchParams.has('wrapLogMessage')).toBe(false);
+    expect(new URL(page.url()).searchParams.has('prettifyLogMessage')).toBe(false);
 
     // Check annotation location
     const boundingBoxAsc = await page.getByTestId('data-testid annotation-marker').boundingBox();

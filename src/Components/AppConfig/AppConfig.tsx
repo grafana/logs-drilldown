@@ -8,19 +8,19 @@ import {
   DataSourceInstanceSettings,
   getTimeZone,
   GrafanaTheme2,
+  LogsSortOrder,
   PluginConfigPageProps,
-  PluginMeta,
   rangeUtil,
 } from '@grafana/data';
 import { t, Trans } from '@grafana/i18n';
-import { updateAppPluginSettings } from '@grafana/plugin-compat/apps';
-import { DataSourcePicker, locationService } from '@grafana/runtime';
-import { Alert, Button, Checkbox, Field, FieldSet, Input, useStyles2 } from '@grafana/ui';
+import { DataSourcePicker } from '@grafana/runtime';
+import { Checkbox, Field, FieldSet, Input, useStyles2 } from '@grafana/ui';
 
+import { ConfigFooter } from './ConfigFooter';
 import { FeatureFlagContext } from 'Components/FeatureFlagContext';
 import { useDefaultDatasourceUid } from 'services/initialDatasourceInfo';
-import { logger } from 'services/logger';
-import { getLastUsedDataSourceFromStorage } from 'services/store';
+import { getLastUsedDataSourceFromStorage, type LogsVisualizationType } from 'services/store';
+import { testIds } from 'services/testIds';
 import { isValidTimeRange } from 'services/utils';
 
 export type JsonData = {
@@ -29,6 +29,31 @@ export type JsonData = {
   defaultTimeRange?: { from: string; to: string };
   interval?: string;
   patternsDisabled?: boolean;
+  visualSettings?: {
+    defaultVisualization?: LogsVisualizationType;
+    expandedLogsView?: boolean;
+    json?: {
+      syntaxHighlighting?: boolean;
+      wrapLogMessage?: boolean;
+    };
+    logs?: {
+      detailsMode?: 'inline' | 'sidebar';
+      fontSize?: 'default' | 'small';
+      prettifyLogMessage?: boolean;
+      showTime?: boolean;
+      syntaxHighlighting?: boolean;
+      timestampResolution?: 'ms' | 'ns';
+      unwrappedColumns?: boolean;
+      wrapLogMessage?: boolean;
+    };
+    logsVolume?: {
+      collapsed?: boolean;
+    };
+    sortOrder?: LogsSortOrder;
+    table?: {
+      wrapText?: boolean;
+    };
+  };
 };
 
 type State = {
@@ -74,10 +99,10 @@ interface Props extends PluginConfigPageProps<AppPluginMeta<JsonData>> {}
 
 const AppConfig = ({ plugin }: Props) => {
   const styles = useStyles2(getStyles);
-  const { enabled, jsonData, pinned } = plugin.meta;
+  const { jsonData } = plugin.meta;
 
   const hasDefaultTimeRange = jsonData?.defaultTimeRange != null;
-  const [state, setState] = useState<State>({
+  const initialState: State = {
     dataSource: jsonData?.dataSource ?? '',
     interval: jsonData?.interval ?? '',
     isValid: isValid(jsonData?.interval ?? ''),
@@ -85,7 +110,8 @@ const AppConfig = ({ plugin }: Props) => {
     defaultTimeRangeEnabled: hasDefaultTimeRange,
     defaultTimeRangeFrom: jsonData?.defaultTimeRange?.from ?? 'now-15m',
     defaultTimeRangeTo: jsonData?.defaultTimeRange?.to ?? 'now',
-  });
+  };
+  const [state, setState] = useState<State>(initialState);
   const { dsUID: defaultUid, isLoading } = useDefaultDatasourceUid(jsonData?.dataSource);
   const isResolvingDefault = isLoading && !state.dataSource;
 
@@ -303,41 +329,21 @@ const AppConfig = ({ plugin }: Props) => {
               onChange={onChangePatternsDisabled}
             />
           </Field>
-
-          <div className={styles.marginTop}>
-            <Button
-              type="submit"
-              data-testid={testIds.appConfig.submit}
-              onClick={() =>
-                updatePluginAndReload(plugin.meta.id, {
-                  enabled,
-                  jsonData: {
-                    dataSource: state.dataSource,
-                    interval: state.interval,
-                    patternsDisabled: state.patternsDisabled,
-                    defaultTimeRange:
-                      state.defaultTimeRangeEnabled &&
-                      state.defaultTimeRangeFrom.trim() &&
-                      state.defaultTimeRangeTo.trim()
-                        ? { from: state.defaultTimeRangeFrom.trim(), to: state.defaultTimeRangeTo.trim() }
-                        : undefined,
-                  },
-                  pinned,
-                })
-              }
-              disabled={isResolvingDefault || !isValid(state.interval) || !isDefaultTimeRangeValid}
-            >
-              <Trans i18nKey="components.app-config.save-settings">Save settings</Trans>
-            </Button>
-          </div>
-          <div className={styles.note}>
-            <Alert severity="info" title="">
-              <Trans i18nKey="components.app-config.active-users-reload-reflect-configuration-changes">
-                Active users must reload the app to reflect configuration changes.
-              </Trans>
-            </Alert>
-          </div>
         </FieldSet>
+        <ConfigFooter
+          plugin={plugin}
+          jsonData={{
+            ...jsonData,
+            dataSource: state.dataSource,
+            interval: state.interval,
+            patternsDisabled: state.patternsDisabled,
+            defaultTimeRange:
+              state.defaultTimeRangeEnabled && state.defaultTimeRangeFrom.trim() && state.defaultTimeRangeTo.trim()
+                ? { from: state.defaultTimeRangeFrom.trim(), to: state.defaultTimeRangeTo.trim() }
+                : undefined,
+          }}
+          disabled={isResolvingDefault || !isValid(state.interval) || !isDefaultTimeRangeValid}
+        />
       </div>
     </FeatureFlagContext>
   );
@@ -364,39 +370,7 @@ const getStyles = (theme: GrafanaTheme2) => ({
   marginTopXl: css`
     margin-top: ${theme.spacing(6)};
   `,
-  note: css({
-    marginTop: theme.spacing(2),
-  }),
 });
-
-const updatePluginAndReload = async (pluginId: string, data: Partial<PluginMeta<JsonData>>) => {
-  try {
-    await updatePlugin(pluginId, data);
-
-    // Reloading the page as the changes made here wouldn't be propagated to the actual plugin otherwise.
-    // This is not ideal, however unfortunately currently there is no supported way for updating the plugin state.
-    locationService.reload();
-  } catch (e) {
-    logger.error(e, { msg: 'Error while updating the plugin' });
-  }
-};
-
-const testIds = {
-  appConfig: {
-    container: 'data-testid ac-container',
-    datasource: 'data-testid ac-datasource-input',
-    interval: 'data-testid ac-interval-input',
-    pattern: 'data-testid ac-patterns-disabled',
-    submit: 'data-testid ac-submit-form',
-    defaultTimeRangeEnabled: 'data-testid ac-default-time-range-enabled',
-    defaultTimeRangeFrom: 'data-testid ac-default-time-range-from',
-    defaultTimeRangeTo: 'data-testid ac-default-time-range-to',
-  },
-};
-
-export const updatePlugin = async (pluginId: string, data: Partial<PluginMeta>) => {
-  return updateAppPluginSettings(pluginId, data);
-};
 
 const isValid = (interval: string): boolean => {
   try {

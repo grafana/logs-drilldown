@@ -10,6 +10,7 @@ import {
   SceneObjectUrlValues,
 } from '@grafana/scenes';
 
+import { plugin } from '../../module';
 import { NoMatchingLabelsScene } from './Breakdowns/NoMatchingLabelsScene';
 import { LineLimitScene } from './LineLimitScene';
 import { LogsListScene } from './LogsListScene';
@@ -29,7 +30,7 @@ import {
   getJSONHighlightState,
   getJSONLabelsState,
   getJSONMetadataState,
-  getLogOption,
+  getLogsSortOrder,
   setLogOption,
 } from 'services/store';
 import { clearVariables } from 'services/variableHelpers';
@@ -71,7 +72,7 @@ export const JSONVizRootName = 'root';
 export class JSONLogsScene extends SceneObjectBase<JSONLogsSceneState> {
   public static Component = LogsJSONComponent;
   protected _urlSync = new SceneObjectUrlSyncConfig(this, {
-    keys: ['sortOrder', 'wrapLogMessage'],
+    keys: ['sortOrder'],
   });
 
   constructor(state: Partial<JSONLogsSceneState>) {
@@ -82,8 +83,11 @@ export class JSONLogsScene extends SceneObjectBase<JSONLogsSceneState> {
       hasMetadata: getJSONMetadataState(),
       JSONFiltersSupported: null,
       lineLimitScene: state.lineLimitScene ?? new LineLimitScene({}),
-      sortOrder: getLogOption<LogsSortOrder>('sortOrder', LogsSortOrder.Descending),
-      wrapLogMessage: getBooleanLogOption('wrapLogMessage', true),
+      sortOrder: getLogsSortOrder(),
+      wrapLogMessage: getBooleanLogOption(
+        'wrapLogMessage',
+        plugin.meta.jsonData?.visualSettings?.json?.wrapLogMessage ?? true
+      ),
     });
 
     this.addActivationHandler(this.onActivate.bind(this));
@@ -92,7 +96,6 @@ export class JSONLogsScene extends SceneObjectBase<JSONLogsSceneState> {
   getUrlState() {
     return {
       sortOrder: JSON.stringify(this.state.sortOrder),
-      wrapLogMessage: JSON.stringify(this.state.wrapLogMessage),
     };
   }
 
@@ -104,13 +107,6 @@ export class JSONLogsScene extends SceneObjectBase<JSONLogsSceneState> {
         const decodedSortOrder = narrowLogsSortOrder(JSON.parse(values.sortOrder));
         if (decodedSortOrder) {
           state.sortOrder = decodedSortOrder;
-        }
-      }
-
-      if (typeof values.wrapLogMessage === 'string' && values.wrapLogMessage) {
-        const decodedWrapLogMessage = !!JSON.parse(values.wrapLogMessage);
-        if (decodedWrapLogMessage) {
-          state.wrapLogMessage = decodedWrapLogMessage;
         }
       }
 
@@ -220,7 +216,6 @@ export class JSONLogsScene extends SceneObjectBase<JSONLogsSceneState> {
 
     this.updateFromUrl({
       sortOrder: searchParams.get('sortOrder'),
-      wrapLogMessage: searchParams.get('wrapLogMessage'),
     });
   }
 

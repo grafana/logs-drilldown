@@ -18,6 +18,7 @@ import { LogsDedupStrategy, LogsSortOrder } from '@grafana/schema';
 import { Options } from '@grafana/schema/dist/esm/raw/composable/logs/panelcfg/x/LogsPanelCfg_types.gen';
 import { LoadingPlaceholder, useStyles2 } from '@grafana/ui';
 
+import { plugin } from '../../module';
 import { addToFilters, FilterType } from './Breakdowns/AddToFiltersButton';
 import { CopyLinkButton } from './CopyLinkButton';
 import { LineLimitScene } from './LineLimitScene';
@@ -41,6 +42,7 @@ import {
   getBooleanLogOption,
   getDedupStrategy,
   getLogOption,
+  getLogsSortOrder,
   LOG_OPTIONS_LOCALSTORAGE_KEY,
   setDedupStrategy,
   setDisplayedFieldsInStorage,
@@ -64,15 +66,21 @@ interface LogsPanelSceneState extends SceneObjectState {
 
 export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
   protected _urlSync = new SceneObjectUrlSyncConfig(this, {
-    keys: ['sortOrder', 'wrapLogMessage', 'prettifyLogMessage'],
+    keys: ['sortOrder'],
   });
 
   constructor(state: Partial<LogsPanelSceneState>) {
     super({
       dedupStrategy: LogsDedupStrategy.none,
-      prettifyLogMessage: getBooleanLogOption('prettifyLogMessage', false),
-      sortOrder: getLogOption<LogsSortOrder>('sortOrder', LogsSortOrder.Descending),
-      wrapLogMessage: getBooleanLogOption('wrapLogMessage', false),
+      prettifyLogMessage: getBooleanLogOption(
+        'prettifyLogMessage',
+        plugin.meta.jsonData?.visualSettings?.logs?.prettifyLogMessage ?? false
+      ),
+      sortOrder: getLogsSortOrder(),
+      wrapLogMessage: getBooleanLogOption(
+        'wrapLogMessage',
+        plugin.meta.jsonData?.visualSettings?.logs?.wrapLogMessage ?? false
+      ),
       series: [],
       ...state,
     });
@@ -84,17 +92,13 @@ export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
     const searchParams = new URLSearchParams(locationService.getLocation().search);
 
     this.updateFromUrl({
-      prettifyLogMessage: searchParams.get('prettifyLogMessage'),
       sortOrder: searchParams.get('sortOrder'),
-      wrapLogMessage: searchParams.get('wrapLogMessage'),
     });
   }
 
   getUrlState() {
     return {
-      prettifyLogMessage: JSON.stringify(this.state.prettifyLogMessage),
       sortOrder: JSON.stringify(this.state.sortOrder),
-      wrapLogMessage: JSON.stringify(this.state.wrapLogMessage),
     };
   }
 
@@ -133,22 +137,6 @@ export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
         const decodedSortOrder = narrowLogsSortOrder(JSON.parse(values.sortOrder));
         if (decodedSortOrder) {
           stateUpdate.sortOrder = decodedSortOrder;
-        }
-      }
-      if (typeof values.prettifyLogMessage === 'string' && values.prettifyLogMessage) {
-        const decodedPrettifyLogMessage = JSON.parse(values.prettifyLogMessage);
-        if (typeof decodedPrettifyLogMessage === 'boolean') {
-          stateUpdate.prettifyLogMessage = decodedPrettifyLogMessage;
-        }
-      }
-      if (typeof values.wrapLogMessage === 'string' && values.wrapLogMessage) {
-        const decodedWrapLogMessage = JSON.parse(values.wrapLogMessage);
-        if (typeof decodedWrapLogMessage === 'boolean') {
-          stateUpdate.wrapLogMessage = decodedWrapLogMessage;
-          // Before controls, wrapLogMessage was synced with prettifyLogMessage
-          if (!logsControlsSupported()) {
-            stateUpdate.prettifyLogMessage = decodedWrapLogMessage;
-          }
         }
       }
     } catch (e) {
@@ -348,14 +336,39 @@ export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
       .setOption('sortOrder', this.state.sortOrder)
       .setOption('wrapLogMessage', this.state.wrapLogMessage)
       .setOption('prettifyLogMessage', this.state.prettifyLogMessage)
+      .setOption(
+        'fontSize',
+        getLogOption('fontSize', plugin.meta.jsonData?.visualSettings?.logs?.fontSize ?? 'default')
+      )
+      .setOption(
+        'detailsMode',
+        getLogOption('detailsMode', plugin.meta.jsonData?.visualSettings?.logs?.detailsMode ?? 'inline')
+      )
+      .setOption(
+        'syntaxHighlighting',
+        getBooleanLogOption(
+          'syntaxHighlighting',
+          plugin.meta.jsonData?.visualSettings?.logs?.syntaxHighlighting ?? true
+        )
+      )
+      .setOption(
+        'unwrappedColumns',
+        getBooleanLogOption('unwrappedColumns', plugin.meta.jsonData?.visualSettings?.logs?.unwrappedColumns ?? false)
+      )
       .setOption('dedupStrategy', this.state.dedupStrategy);
 
     if (!logsControlsSupported()) {
       panel.setOption('showTime', true);
     } else {
       panel
-        .setOption('showTime', getBooleanLogOption('showTime', true))
-        .setOption('timestampResolution', getLogOption('timestampResolution', 'ms'))
+        .setOption(
+          'showTime',
+          getBooleanLogOption('showTime', plugin.meta.jsonData?.visualSettings?.logs?.showTime ?? true)
+        )
+        .setOption(
+          'timestampResolution',
+          getLogOption('timestampResolution', plugin.meta.jsonData?.visualSettings?.logs?.timestampResolution ?? 'ms')
+        )
         .setOption('showControls', true)
         .setOption('controlsStorageKey', LOG_OPTIONS_LOCALSTORAGE_KEY)
         .setOption('onLogOptionsChange', this.handleLogOptionsChange)

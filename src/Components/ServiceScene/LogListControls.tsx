@@ -87,13 +87,19 @@ export const LogListControls = ({
       )}
       <LogListControlsOption
         expanded={controlsExpanded}
-        name={sortOrder === LogsSortOrder.Descending ? 'sort-amount-up' : 'sort-amount-down'}
+        name={sortOrder === LogsSortOrder.Descending ? 'sort-amount-down' : 'sort-amount-up'}
         className={styles.controlButton}
         onClick={toggleSortOrder}
         tooltip={
           sortOrder === LogsSortOrder.Descending
-            ? t('components.service-scene.log-list-controls.tooltip.sort.oldest-first', 'Set oldest logs first')
-            : t('components.service-scene.log-list-controls.tooltip.sort.newest-first', 'Set newest logs first')
+            ? t(
+                'components.service-scene.log-list-controls.tooltip.sort.oldest-first',
+                'Sorted by newest logs first - Click to show oldest first'
+              )
+            : t(
+                'components.service-scene.log-list-controls.tooltip.sort.newest-first',
+                'Sorted by oldest logs first - Click to show newest first'
+              )
         }
         label={
           sortOrder === LogsSortOrder.Descending

@@ -31,6 +31,7 @@ import {
 } from '@grafana/schema/dist/esm/raw/composable/logstable/panelcfg/x/LogsTablePanelCfg_types.gen';
 import { AdHocFilterItem, PanelContext, useStyles2 } from '@grafana/ui';
 
+import { plugin } from '../../module';
 import { addToFilters } from './Breakdowns/AddToFiltersButton';
 import { NoMatchingLabelsScene } from './Breakdowns/NoMatchingLabelsScene';
 import { LogOptionsScene } from './LogOptionsScene';
@@ -49,7 +50,7 @@ import { setTableFieldOverrides, storeTableFieldConfig } from 'services/logsTabl
 import { narrowLogsSortOrder, unknownToStrings } from 'services/narrowing';
 import { runSceneQueries } from 'services/query';
 import { setControlsExpandedStateFromLocalStorage } from 'services/scenes';
-import { getBooleanLogOption, getLogOption, setDisplayedFieldsInStorage, setLogOption } from 'services/store';
+import { getBooleanLogOption, getLogsSortOrder, setDisplayedFieldsInStorage, setLogOption } from 'services/store';
 import {
   copyText,
   generateLogRowShortlink,
@@ -77,7 +78,7 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
   constructor(state: Partial<LogsTablePanelSceneState>) {
     super({
       ...state,
-      sortOrder: getLogOption<LogsSortOrder>('sortOrder', LogsSortOrder.Descending),
+      sortOrder: getLogsSortOrder(),
       isDisabledLineState: false,
     });
 
@@ -108,6 +109,12 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
         const decodedSortOrder = narrowLogsSortOrder(JSON.parse(values.sortOrder));
         if (decodedSortOrder) {
           this.setState({ sortOrder: decodedSortOrder });
+          this.state.panel?.setState({
+            options: {
+              ...this.getPanelOptions(),
+              sortOrder: decodedSortOrder,
+            },
+          });
         }
       }
     } catch (e) {
@@ -139,6 +146,7 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
   }
 
   public onActivate() {
+    this.setStateFromUrl();
     const parentScene = this.getParentScene();
     const panelBuilder = new VizConfigBuilder<Options, {}>('logstable', pluginVersion, () => ({
       ...defaultOptions,
@@ -148,7 +156,7 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
       showCopyLogLink: true,
       sortOrder: this.state.sortOrder,
       displayedFields: parentScene.state.displayedFields,
-      wrapText: getBooleanLogOption('wrapText', true),
+      wrapText: getBooleanLogOption('wrapText', plugin.meta.jsonData?.visualSettings?.table?.wrapText ?? true),
     }));
 
     panelBuilder.setOverrides((builder: FieldConfigOverridesBuilder<FieldConfig>) => {
@@ -187,7 +195,6 @@ export class LogsTablePanelScene extends SceneObjectBase<LogsTablePanelSceneStat
       panel,
     });
     setControlsExpandedStateFromLocalStorage(this.getParentScene());
-    this.setStateFromUrl();
 
     this._subs.add(
       this.getParentScene().subscribeToState((newState, prevState) => {

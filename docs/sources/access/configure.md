@@ -1,6 +1,6 @@
 ---
 canonical: https://grafana.com/docs/grafana/latest/explore/simplified-exploration/logs/access/configure/
-description: Describes the plugin configuration settings for Grafana Logs Drilldown, including the Configuration tab, Landing Page default labels, and Default fields.
+description: Describes the plugin configuration settings for Grafana Logs Drilldown, including Configuration, Visual settings, Landing Page default labels, and Default fields.
 keywords:
   - Logs
   - Explore
@@ -20,7 +20,7 @@ weight: 200
 # Configure Grafana Logs Drilldown
 
 You can use the Configuration page to configure the Grafana Logs Drilldown app like other apps or plugins in Grafana.
-By accessing the app's Administration page, you can view the version history, changelog, configuration, landing page settings, and default fields.
+By accessing the app's Administration page, you can view the version history, changelog, configuration, visual settings, landing page settings, and default fields.
 
 ## Before you begin
 
@@ -40,7 +40,7 @@ Refer to [Plugin management](https://grafana.com/docs/grafana/latest/administrat
 
 ## Configuration tab
 
-The **Configuration** tab has four settings, all aimed at an administrator setting up a consistent experience for their team:
+The **Configuration** tab contains settings for administrators to configure a consistent experience for their team:
 
 - **Default data source**: pick which Loki instance users land on when they first open the app
 - **Default time range**: override the built-in 15-minute default with a range that matches your team's workflows
@@ -71,6 +71,38 @@ Select a setting to configure it:
 - **Disable Loki patterns** controls whether the Patterns tab and the [Loki Patterns API](https://grafana.com/docs/loki/latest/reference/loki-http-api/#patterns-detection) endpoint are used by Logs Drilldown.
 
 After configuring a setting, click **Save settings** to apply the changes.
+
+## Visual settings tab
+
+The **Visual settings** tab contains the organization defaults for log visualizations:
+
+- **Default visualization**: choose Logs, Table, or JSON as the initial view in the logs panel
+- **Default visualization sort order**: choose newest first or oldest first for all three views; newest first by default
+- **Log volume**: choose whether the chart initially appears expanded or collapsed; expanded by default
+- **Logs view**: choose whether the logs panel initially expands to fill the screen; condensed by default
+- **Logs panel**: choose default line wrapping, unwrapped columns, timestamps, font size, details mode, and syntax highlighting
+- **Table panel**: choose default line wrapping
+- **JSON panel**: choose default line wrapping and syntax highlighting
+
+To configure these defaults, open **Administration** > **Plugins and data** > **Plugins** > **Grafana Logs Drilldown**, then select **Visual settings**.
+
+- **Default visualization** sets the initial logs panel view for users without a saved browser preference or a visualization in the URL. Select **Logs**, **Table**, or **JSON**, then click **Save settings**. Users can still switch views in the panel header.
+
+- **Default visualization sort order** sets the initial sort order for Logs, Table, and JSON. Select **Newest first** or **Oldest first**, then click **Save settings**. The built-in default is **Newest first**. URL settings and saved browser preferences take precedence. Changing sort order in any view applies the choice across all three views.
+
+- **Log volume** sets whether the chart initially appears **Expanded** or **Collapsed**. The built-in default is **Expanded**. Saved browser preferences take precedence, and users can expand or collapse the chart from its header.
+
+- **Logs view** sets whether the logs panel initially expands to fill the screen in Logs, Table, and JSON views. Select **Expanded** or **Condensed**, then click **Save settings**. The built-in default is **Condensed**. Saved browser preferences take precedence. Users can override the default with **Expand logs view** or **Condense logs view** in the panel menu. This setting doesn't affect embedded logs, which retain their separate browser preference and expanded default.
+
+- **Logs panel** sets default line wrapping to **Disabled**, **Enabled**, or **Enabled with JSON formatting**. When wrapping is disabled, **Columns for unwrapped fields** controls whether displayed fields are aligned in columns. You can also disable timestamps or show them with millisecond or nanosecond resolution, choose **Default** or **Small** font size, open log details **Inline** or in a **Sidebar**, and enable or disable syntax highlighting.
+
+- **Table panel** sets default line wrapping for the Table visualization.
+
+- **JSON panel** sets default line wrapping and syntax highlighting for the JSON visualization.
+
+Line wrapping and JSON formatting use the saved browser preference, then the organization default, then the built-in default. URL parameters don't override these preferences. Sort order and visualization options in the URL take precedence where supported. Changing a default doesn't overwrite browser preferences. Sort order is shared across visualizations once a user changes it; Logs and JSON also share a saved wrapping preference.
+
+Click **Save settings** to apply the changes. Active users must reload the app for changes to take effect.
 
 ## Default fields (Beta)
 
