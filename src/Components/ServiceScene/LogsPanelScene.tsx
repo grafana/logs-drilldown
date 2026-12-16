@@ -340,7 +340,10 @@ export class LogsPanelScene extends SceneObjectBase<LogsPanelSceneState> {
         'fontSize',
         getLogOption('fontSize', plugin.meta.jsonData?.visualSettings?.logs?.fontSize ?? 'default')
       )
-      .setOption('detailsMode', getLogOption('detailsMode', plugin.meta.jsonData?.visualSettings?.logs?.detailsMode))
+      .setOption(
+        'detailsMode',
+        getLogOption('detailsMode', plugin.meta.jsonData?.visualSettings?.logs?.detailsMode ?? 'inline')
+      )
       .setOption(
         'syntaxHighlighting',
         getBooleanLogOption(

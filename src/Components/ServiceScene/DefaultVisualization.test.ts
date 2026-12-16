@@ -1,6 +1,6 @@
 import { LogsSortOrder } from '@grafana/data';
 import { locationService } from '@grafana/runtime';
-import { VizPanel } from '@grafana/scenes';
+import { DataSourceVariable, SceneFlexItem, SceneFlexLayout, SceneVariableSet, VizPanel } from '@grafana/scenes';
 
 import { plugin } from '../../module';
 import { JSONLogsScene } from './JSONLogsScene';
@@ -8,6 +8,8 @@ import { LogsListScene } from './LogsListScene';
 import { LogsPanelScene } from './LogsPanelScene';
 import { LogsTablePanelScene } from './LogsTablePanelScene';
 import { LogsTableScene } from './LogsTableScene';
+import { ServiceScene } from './ServiceScene';
+import { VAR_DATASOURCE } from 'services/variables';
 
 jest.mock('../../module', () => ({ plugin: { meta: { jsonData: {} } } }));
 
@@ -53,6 +55,41 @@ describe('default visualization', () => {
     localStorage.setItem('grafana.explore.logs.visualisationType', 'invalid');
     expect(new LogsListScene({}).state.visualizationType).toBe('table');
   });
+
+  it.each([
+    [undefined, undefined, 'inline'],
+    ['inline', undefined, 'inline'],
+    ['sidebar', undefined, 'sidebar'],
+    [undefined, 'sidebar', 'sidebar'],
+    ['inline', 'sidebar', 'sidebar'],
+    ['sidebar', 'inline', 'inline'],
+  ] as const)(
+    'passes details mode %s with browser preference %s to the panel as %s',
+    (configured, stored, expected) => {
+      plugin.meta.jsonData = { visualSettings: { logs: { detailsMode: configured } } };
+      if (stored) {
+        localStorage.setItem('grafana.explore.logs.detailsMode', stored);
+      }
+      locationService.replace('/a/grafana-lokiexplore-app/explore/service/test/logs');
+
+      const logs = new LogsPanelScene({});
+      const list = new LogsListScene({
+        panel: new SceneFlexLayout({ children: [new SceneFlexItem({ body: logs })] }),
+      });
+      const service = new ServiceScene({
+        body: new SceneFlexLayout({ children: [new SceneFlexItem({ body: list })] }),
+      });
+      service.setState({
+        $variables: new SceneVariableSet({
+          variables: [new DataSourceVariable({ name: VAR_DATASOURCE, pluginId: 'loki', value: 'loki' })],
+        }),
+      });
+
+      logs.onActivate();
+
+      expect(logs.state.body?.state.options.detailsMode).toBe(expected);
+    }
+  );
 
   it('uses configured line wrapping and formatting without saving browser preferences', () => {
     plugin.meta.jsonData = { visualSettings: { logs: { wrapLogMessage: true, prettifyLogMessage: true } } };
