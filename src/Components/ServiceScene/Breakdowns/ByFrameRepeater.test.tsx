@@ -114,6 +114,17 @@ describe('ByFrameRepeater', () => {
     expect(body.state.children[0]).not.toBe(first);
   });
 
+  it('finds series appended in place while streaming', () => {
+    const series = [buildFrame('alpha')];
+    const { dataNode, keys, search } = setup(series, { state: LoadingState.Streaming });
+
+    series.push(buildFrame('beta'));
+    dataNode.setState({ data: { series, state: LoadingState.Streaming, timeRange: getDefaultTimeRange() } });
+    search('beta');
+
+    expect(keys()).toEqual(['beta']);
+  });
+
   it('does not reuse panels from a previous request while streaming', () => {
     const timeRange = getDefaultTimeRange();
     const request = (requestId: string) => ({ requestId }) as DataQueryRequest;

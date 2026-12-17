@@ -66,11 +66,12 @@ export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
       const data = sceneGraph.getData(this);
 
       this._subs.add(
-        data.subscribeToState((data, prevData) => {
+        data.subscribeToState((data) => {
+          // Compare with what was last rendered: series are appended in place, so prevData shares the array
           if (
             data.data?.state === LoadingState.Done ||
             (data.data?.state === LoadingState.Streaming &&
-              data.data.series.length > (prevData.data?.series.length ?? 0))
+              (data.data.request?.requestId !== this.requestId || data.data.series.length > this.labelValues.length))
           ) {
             this.performRepeat(data.data);
           }
@@ -98,7 +99,8 @@ export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
     this.isStreaming = data.state === LoadingState.Streaming;
     this.requestId = data.request?.requestId;
 
-    const seriesChanged = data.series !== this.allSeries;
+    // combineResponses appends to the same array while streaming, so a length change counts too
+    const seriesChanged = data.series !== this.allSeries || data.series.length !== this.labelValues.length;
     if (seriesChanged) {
       this.allSeries = data.series;
       this.labelValues = data.series.map((frame) => getLabelValue(frame));
