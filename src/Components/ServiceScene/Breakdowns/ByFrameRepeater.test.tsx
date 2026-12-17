@@ -90,6 +90,27 @@ describe('ByFrameRepeater', () => {
     expect(keys()).toHaveLength(MAX_BREAKDOWN_PANELS);
   });
 
+  it('goes back to the cap when a new query brings its data', () => {
+    const request = (requestId: string) => ({ requestId }) as DataQueryRequest;
+    const { dataNode, keys, repeater } = setup(buildSeries(TOTAL));
+    const data = (requestId: string) => ({
+      data: {
+        request: request(requestId),
+        series: buildSeries(TOTAL),
+        state: LoadingState.Done,
+        timeRange: getDefaultTimeRange(),
+      },
+    });
+    dataNode.setState(data('a'));
+    repeater.toggleShowAll();
+    expect(keys()).toHaveLength(TOTAL);
+
+    dataNode.setState(data('b'));
+
+    expect(keys()).toHaveLength(MAX_BREAKDOWN_PANELS);
+    expect(repeater.state.showAll).toBe(false);
+  });
+
   it('does not sort while streaming and sorts once the response is done', () => {
     const series = buildSeries(3);
     const { dataNode, keys } = setup(series, { direction: 'desc', state: LoadingState.Streaming });

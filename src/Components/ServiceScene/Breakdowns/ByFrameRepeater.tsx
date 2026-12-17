@@ -98,6 +98,10 @@ export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
     const sameRequest = data.request?.requestId === this.requestId;
     this.isStreaming = data.state === LoadingState.Streaming;
     this.requestId = data.request?.requestId;
+    // The opt-in applies to one query only; the toggle re-renders the same request
+    if (!sameRequest && this.state.showAll) {
+      this.setState({ showAll: false });
+    }
 
     // combineResponses appends to the same array while streaming, so a length change counts too
     const seriesChanged = data.series !== this.allSeries || data.series.length !== this.labelValues.length;
