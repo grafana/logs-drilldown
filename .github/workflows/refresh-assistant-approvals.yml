@@ -1,0 +1,22 @@
+name: Refresh Assistant approvals
+
+# The "Assistant requires two approvals" check is an org ruleset workflow
+# (grafana/security-github-actions org-required-assistant-approvals.yml). Ruleset
+# workflows do not run on pull_request_review events, so a bot PR that gets its
+# second approval stays red until the check runs again. This re-runs it when a
+# review is submitted or dismissed. It never approves or sets a status itself.
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  refresh:
+    name: Refresh Assistant approvals
+    permissions:
+      actions: write # re-run the approval check
+      pull-requests: read # read the PR head commit
+    uses: grafana/security-github-actions/.github/workflows/reusable-refresh-bot-pr-approvals.yml@330c2040b84c053a217775042429801717646fd7 # main
+    with:
+      workflow-paths: '[".github/workflows/org-required-assistant-approvals.yml"]'
