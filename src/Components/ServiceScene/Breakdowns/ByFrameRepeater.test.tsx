@@ -111,6 +111,18 @@ describe('ByFrameRepeater', () => {
     expect(repeater.state.showAll).toBe(false);
   });
 
+  it('goes back to the cap when the search is cleared', () => {
+    const { keys, repeater, search } = setup(buildSeries(TOTAL));
+    repeater.toggleShowAll();
+    search(name(0));
+    expect(repeater.state.showAll).toBe(true);
+
+    search('');
+
+    expect(keys()).toHaveLength(MAX_BREAKDOWN_PANELS);
+    expect(repeater.state.showAll).toBe(false);
+  });
+
   it('does not sort while streaming and sorts once the response is done', () => {
     const series = buildSeries(3);
     const { dataNode, keys } = setup(series, { direction: 'desc', state: LoadingState.Streaming });

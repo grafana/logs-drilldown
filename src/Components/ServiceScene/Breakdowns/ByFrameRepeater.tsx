@@ -179,7 +179,11 @@ export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
       if (data && data[0]) {
         this.renderMatches(new Set(data[0]));
       } else {
-        // reset search
+        // reset search, and the show all opt-in with it
+        if (this.state.showAll) {
+          this.setState({ showAll: false });
+          this.sortedSeries = this.sortAndLimit(this.allSeries);
+        }
         this.renderSeries(this.sortedSeries, this.allSeries.length);
       }
 
