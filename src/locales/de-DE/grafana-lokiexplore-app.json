@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "Ende des Bereichs (z. B. jetzt)",
       "description-start-range": "Anfang des Bereichs (z. B. jetzt-15 Min., jetzt-1 Std., jetzt-24 Std.)",
       "disable-patterns-description": "Deaktiviert die Verwendung des Endpunkts <2>Loki Patterns API</2> durch Logs Drilldown und entfernt die Registerkarte „Muster“.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "Das Intervall ist ungültig. Bitte geben Sie ein Intervall ein, das länger als „60 Min.“ ist. Zum Beispiel: 3 T, 1 W, 1 M",
       "interval-placeholder": "7 T",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Standard-Datenquelle",
       "label-default-time-range": "Standard-Zeitbereich",
       "label-disable-loki-patterns": "Loki-Muster deaktivieren",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Maximales Intervall der Zeitauswahl",
       "label-settings": "Einstellungen",
       "label-to": "Bis",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "Das maximale Intervall, das in der Zeitauswahl in der App Grafana Logs Drilldown ausgewählt werden kann. Wenn dies leer ist, können Nutzer in Grafana Logs Drilldown ein beliebiges Zeitbereichsintervall auswählen. <br/>Beispielwerte: 7 T, 24 h, 2 W",
       "patterns-placeholder": "7 T",
       "save-settings": "Einstellungen speichern",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "Für die Landingpage-Einstellungen muss das <1>kubernetesLogsDrilldown</1>-Feature-Flag aktiviert sein.",
           "landing-settings-requires-grafana-greater": "Die Landingpage-Einstellungen erfordern Grafana 13.0 oder höher."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Hervorhebung aktivieren"
           },
           "sort": {
-            "newest-first": "Neueste Logs zuerst einstellen",
-            "oldest-first": "Älteste Logs zuerst einstellen"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Zeilenumbruch aufheben",

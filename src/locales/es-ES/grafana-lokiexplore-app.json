@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "Fin del intervalo (p. ej., ahora)",
       "description-start-range": "Inicio del intervalo (por ejemplo, ahora-15 m, ahora-1 h, ahora-24 h)",
       "disable-patterns-description": "Deshabilita el uso por parte de Logs Drilldown del endpoint de la <2>API de patrones de Loki</2> y elimina la pestaña «Patrones».",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "El intervalo no es válido. Introduce un intervalo superior a «60 m». Por ejemplo: 3 d, 1 sem, 1 m",
       "interval-placeholder": "7 d",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Fuente de datos predeterminada",
       "label-default-time-range": "Intervalo de tiempo predeterminado",
       "label-disable-loki-patterns": "Deshabilitar patrones de Loki",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Intervalo máximo del selector de tiempo",
       "label-settings": "Ajustes",
       "label-to": "Hasta",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "El intervalo máximo que se puede seleccionar en el selector de tiempo dentro de la aplicación Logs Drilldown de Grafana. Si está vacío, los usuarios pueden seleccionar cualquier intervalo de tiempo en Logs Drilldown de Grafana. <br/>Valores de ejemplo: 7 d, 24 h, 2 sem",
       "patterns-placeholder": "7 d",
       "save-settings": "Guardar ajustes",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "La configuración de la página de aterrizaje requiere que el indicador de función <1>kubernetesLogsDrilldown</1> esté habilitado.",
           "landing-settings-requires-grafana-greater": "Los ajustes de la página de aterrizaje requieren Grafana 13.0 o una versión posterior."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Habilitar resaltado"
           },
           "sort": {
-            "newest-first": "Establecer los logs más nuevos primero",
-            "oldest-first": "Establecer los logs más antiguos primero"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Desajustar líneas",

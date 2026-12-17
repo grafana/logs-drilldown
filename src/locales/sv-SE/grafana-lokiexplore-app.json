@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "Slut på intervallet (t.ex. nu)",
       "description-start-range": "Start av intervallet (till exempel now-15m, now-1h, now-24h)",
       "disable-patterns-description": "Inaktiverar Logs Drilldowns användning av slutpunkten <2>Loki Patterns API</2> och tar bort fliken Mönster.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "Intervallet är ogiltigt. Ange ett intervall som är längre än ”60m”. Till exempel: 3d, 1w, 1m",
       "interval-placeholder": "7d",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Standarddatakälla",
       "label-default-time-range": "Standardtidsintervall",
       "label-disable-loki-patterns": "Inaktivera Loki-mönster",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Maximalt intervall för tidsväljare",
       "label-settings": "Inställningar",
       "label-to": "Till",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "Det maximala intervallet som kan väljas i tidsväljaren i appen Grafana Logs Drilldown. Om det är tomt kan användare välja valfritt tidsintervall i Grafana Logs Drilldown. <br/>Exempelvärden: 7d, 24h, 2w",
       "patterns-placeholder": "7d",
       "save-settings": "Spara inställningar",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "Inställningarna för startsidan kräver att funktionsflaggan <1>kubernetesLogsDrilldown</1> är aktiverad.",
           "landing-settings-requires-grafana-greater": "Inställningar för landningssida kräver Grafana 13.0 eller senare."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Aktivera markering"
           },
           "sort": {
-            "newest-first": "Ange nyaste loggarna först",
-            "oldest-first": "Ange äldsta loggarna först"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Ta bort radbrytningar",

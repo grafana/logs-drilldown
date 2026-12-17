@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "範圍的結束（例如：現在）",
       "description-start-range": "範圍起始時間（例如：now-15m、now-1h、now-24h）",
       "disable-patterns-description": "停用記錄深入分析對 <2>Loki Patterns API</2> 端點的使用，並移除「模式」分頁。",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "間隔無效。請輸入長於「60 分鐘」的間隔。例如：3 天、1 週、1 個月",
       "interval-placeholder": "7 天",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "預設資料來源",
       "label-default-time-range": "預設時間範圍",
       "label-disable-loki-patterns": "停用 Loki 模式",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "最大時間選擇器間隔",
       "label-settings": "設定",
       "label-to": "至",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "在「Grafana 記錄深入分析」應用程式中的時間選擇器中可以選擇的最大間隔。如果為空，使用者可以在「Grafana 記錄深入分析」中選擇任何時間範圍間隔。<br/>範例值：7 天、24 小時、2 週",
       "patterns-placeholder": "7 天",
       "save-settings": "儲存設定",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "登陸頁面設定需要啟用 <1>kubernetesLogsDrilldown</1> 功能標記。",
           "landing-settings-requires-grafana-greater": "登陸頁面設定需要 Grafana 13.0 或更高版本。"
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "啟用醒目提示"
           },
           "sort": {
-            "newest-first": "最新記錄優先",
-            "oldest-first": "最舊記錄優先"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "取消換行",

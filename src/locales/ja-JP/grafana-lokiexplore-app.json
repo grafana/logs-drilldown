@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "範囲の終了（例：now）",
       "description-start-range": "範囲の開始（例：now-15m、now-1h、now-24h）",
       "disable-patterns-description": "Logs Drilldownによる<2>Loki Patterns API</2>エンドポイントの使用を無効にし、「パターン」タブを削除します。",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "間隔が無効です。「60m」より長い間隔を入力してください。例：3d、1w、1m",
       "interval-placeholder": "7d",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "デフォルトのデータソース",
       "label-default-time-range": "デフォルトの時間範囲",
       "label-disable-loki-patterns": "Lokiパターンを無効にする",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "タイムピッカーの最大間隔",
       "label-settings": "設定",
       "label-to": "終了",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "Grafana Logs Drilldownアプリのタイムピッカーで選択できる最大間隔です。空の場合、Grafana Logs Drilldownでは任意の時間範囲の間隔を選択できます。<br/>値の例：7d、24h、2w",
       "patterns-placeholder": "7d",
       "save-settings": "設定を保存",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "ランディングページの設定を使用するには、<1>kubernetesLogsDrilldown</1>機能フラグを有効にする必要があります。",
           "landing-settings-requires-grafana-greater": "ランディングページの設定を使用するには、Grafana 13.0以降が必要です。"
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "ハイライトを有効にする"
           },
           "sort": {
-            "newest-first": "新しい順に並べ替え",
-            "oldest-first": "古い順に並べ替え"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "行の折り返しを解除",
