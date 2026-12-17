@@ -2,7 +2,7 @@ import React from 'react';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 
-import { DataFrame, FieldType, getDefaultTimeRange, LoadingState, toDataFrame } from '@grafana/data';
+import { DataFrame, DataQueryRequest, FieldType, getDefaultTimeRange, LoadingState, toDataFrame } from '@grafana/data';
 import { SceneDataNode, SceneFlexItem, SceneFlexLayout, SceneReactObject } from '@grafana/scenes';
 
 import { ByFrameRepeater } from './ByFrameRepeater';
@@ -28,23 +28,27 @@ const buildFrame = (label: string): DataFrame =>
 
 const buildSeries = (count: number) => Array.from({ length: count }, (_, i) => buildFrame(name(i)));
 
-function setup(series: DataFrame[], { direction = 'asc' } = {}) {
+function setup(series: DataFrame[], { direction = 'asc', state = LoadingState.Done } = {}) {
   let filter = '';
   const body = new SceneFlexLayout({ children: [] });
+  const getLayoutChild = jest.fn(
+    (frame: DataFrame) =>
+      new SceneFlexItem({
+        body: new SceneReactObject({ reactNode: <div data-testid="panel" /> }),
+        key: getLabelValue(frame),
+      })
+  );
   const repeater = new ByFrameRepeater({
     body,
     direction,
     getFilter: () => filter,
-    getLayoutChild: (frame) =>
-      new SceneFlexItem({
-        body: new SceneReactObject({ reactNode: <div data-testid="panel" /> }),
-        key: getLabelValue(frame),
-      }),
+    getLayoutChild,
     sortBy: 'alphabetical',
   });
   // filterByString looks for a LayoutSwitcher ancestor
+  const dataNode = new SceneDataNode({ data: { series, state, timeRange: getDefaultTimeRange() } });
   new LayoutSwitcher({
-    $data: new SceneDataNode({ data: { series, state: LoadingState.Done, timeRange: getDefaultTimeRange() } }),
+    $data: dataNode,
     active: 'grid',
     layouts: [new SceneFlexItem({ body: repeater })],
     options: [],
@@ -56,7 +60,7 @@ function setup(series: DataFrame[], { direction = 'asc' } = {}) {
     filter = query;
     repeater.filterByString(query);
   };
-  return { body, keys, repeater, search };
+  return { body, dataNode, getLayoutChild, keys, repeater, search };
 }
 
 describe('ByFrameRepeater', () => {
@@ -84,6 +88,70 @@ describe('ByFrameRepeater', () => {
 
     repeater.toggleShowAll();
     expect(keys()).toHaveLength(MAX_BREAKDOWN_PANELS);
+  });
+
+  it('does not sort while streaming and sorts once the response is done', () => {
+    const series = buildSeries(3);
+    const { dataNode, keys } = setup(series, { direction: 'desc', state: LoadingState.Streaming });
+    expect(keys()).toEqual([name(0), name(1), name(2)]);
+
+    dataNode.setState({ data: { series: [...series], state: LoadingState.Done, timeRange: getDefaultTimeRange() } });
+
+    expect(keys()).toEqual([name(2), name(1), name(0)]);
+  });
+
+  it('keeps the existing panels while streaming and rebuilds them once when done', () => {
+    const { body, dataNode } = setup(buildSeries(2), { state: LoadingState.Streaming });
+    const [first] = body.state.children;
+    const timeRange = getDefaultTimeRange();
+
+    dataNode.setState({ data: { series: buildSeries(3), state: LoadingState.Streaming, timeRange } });
+    expect(body.state.children).toHaveLength(3);
+    expect(body.state.children[0]).toBe(first);
+
+    dataNode.setState({ data: { series: buildSeries(3), state: LoadingState.Done, timeRange } });
+    expect(body.state.children).toHaveLength(3);
+    expect(body.state.children[0]).not.toBe(first);
+  });
+
+  it('does not reuse panels from a previous request while streaming', () => {
+    const timeRange = getDefaultTimeRange();
+    const request = (requestId: string) => ({ requestId }) as DataQueryRequest;
+    const { body, dataNode } = setup(buildSeries(2), { state: LoadingState.Streaming });
+    dataNode.setState({ data: { request: request('a'), series: buildSeries(2), state: LoadingState.Done, timeRange } });
+    const [first] = body.state.children;
+
+    dataNode.setState({
+      data: { request: request('b'), series: buildSeries(3), state: LoadingState.Streaming, timeRange },
+    });
+
+    expect(body.state.children).toHaveLength(3);
+    expect(body.state.children[0]).not.toBe(first);
+  });
+
+  it('reuses the panels when searching and when clearing the search', () => {
+    const { body, getLayoutChild, search } = setup([buildFrame('alpha'), buildFrame('beta'), buildFrame('gamma')]);
+    const [alpha, beta, gamma] = body.state.children;
+    getLayoutChild.mockClear();
+
+    search('gamma');
+    expect(body.state.children).toHaveLength(1);
+    expect(body.state.children[0]).toBe(gamma);
+
+    search('');
+    expect(body.state.children).toHaveLength(3);
+    expect(body.state.children[0]).toBe(alpha);
+    expect(body.state.children[1]).toBe(beta);
+    expect(getLayoutChild).not.toHaveBeenCalled();
+  });
+
+  it('only builds the missing panels when showing all', () => {
+    const { getLayoutChild, repeater } = setup(buildSeries(TOTAL));
+    getLayoutChild.mockClear();
+
+    repeater.toggleShowAll();
+
+    expect(getLayoutChild).toHaveBeenCalledTimes(TOTAL - MAX_BREAKDOWN_PANELS);
   });
 
   it('searches every series, including the ones beyond the cap', () => {

@@ -43,6 +43,12 @@ export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
   private sortBy: string;
   private direction: string;
   private allSeries: DataFrame[] = [];
+  private labelValues: string[] = [];
+  private sortedSeries: DataFrame[] = [];
+  private isStreaming = false;
+  private requestId?: string;
+  // Panels are expensive, so they are created once per value and reused by search, sort and show all
+  private childrenByValue = new Map<string, SceneFlexItem>();
   private getFilter: () => string;
   public constructor({
     direction,
@@ -87,32 +93,70 @@ export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
   };
 
   private performRepeat(data: PanelData) {
-    this.allSeries = data.series;
+    const wasStreaming = this.isStreaming;
+    const sameRequest = data.request?.requestId === this.requestId;
+    this.isStreaming = data.state === LoadingState.Streaming;
+    this.requestId = data.request?.requestId;
+
+    const seriesChanged = data.series !== this.allSeries;
+    if (seriesChanged) {
+      this.allSeries = data.series;
+      this.labelValues = data.series.map((frame) => getLabelValue(frame));
+    }
+    // Children hold their frame: keep them only while the same request streams, so panels don't flash or go stale
+    const continuesStream = this.isStreaming && wasStreaming && sameRequest;
+    if (!continuesStream && (seriesChanged || wasStreaming)) {
+      this.childrenByValue.clear();
+    }
+    this.sortedSeries = this.sortAndLimit(this.allSeries);
 
     if (this.getFilter()) {
       this.state.body.setState({ children: [] });
       this.filterByString(this.getFilter());
     } else {
-      this.renderSeries(data.series);
+      this.renderSeries(this.sortedSeries, this.allSeries.length);
     }
   }
 
-  // Sorting is expensive, so large sets are cut to the first series before sorting
-  private renderSeries(series: DataFrame[]) {
-    const sortedSeries = this.sortAndLimit(series);
-    const newChildren = sortedSeries.map((frame, seriesIndex) => this.state.getLayoutChild(frame, seriesIndex));
+  private getChild(frame: DataFrame, seriesIndex: number) {
+    const value = getLabelValue(frame);
+    let child = this.childrenByValue.get(value);
+    if (!child) {
+      child = this.state.getLayoutChild(frame, seriesIndex);
+      this.childrenByValue.set(value, child);
+    }
+    return child;
+  }
 
-    if (newChildren.length === 0 && this.getFilter()) {
+  private renderSeries(series: DataFrame[], total: number) {
+    const children = series.map((frame, seriesIndex) => this.getChild(frame, seriesIndex));
+
+    if (children.length === 0 && this.getFilter()) {
       this.state.body.setState({ children: [buildNoResultsScene(this.getFilter(), this.clearFilter)] });
     } else {
-      this.state.body.setState({ children: newChildren });
+      this.state.body.setState({ children });
     }
-    this.setState({ shownSeries: newChildren.length, totalSeries: series.length });
+    this.setState({ shownSeries: children.length, totalSeries: total });
   }
 
+  // Sorting is expensive, so large sets are cut to the first series before sorting, and streaming updates are not sorted
   private sortAndLimit(series: DataFrame[]) {
     const limited = this.state.showAll ? series : series.slice(0, MAX_BREAKDOWN_PANELS);
-    return sortSeries(limited, this.sortBy, this.direction);
+    return this.isStreaming ? limited : sortSeries(limited, this.sortBy, this.direction);
+  }
+
+  // Matches keep the existing order and panels, only matches beyond the rendered series are added and sorted
+  private renderMatches(matches: Set<string>) {
+    const rendered = this.sortedSeries.filter((frame) => matches.has(getLabelValue(frame)));
+    const renderedValues = new Set(this.sortedSeries.map((frame) => getLabelValue(frame)));
+    const unrendered = this.allSeries.filter(
+      (_, i) => !renderedValues.has(this.labelValues[i]) && matches.has(this.labelValues[i])
+    );
+    const extra = unrendered.slice(0, Math.max(MAX_BREAKDOWN_PANELS - rendered.length, 0));
+    const matched = [...rendered, ...extra];
+    const series = extra.length && !this.isStreaming ? sortSeries(matched, this.sortBy, this.direction) : matched;
+
+    this.renderSeries(series, rendered.length + unrendered.length);
   }
 
   public toggleShowAll = () => {
@@ -125,15 +169,12 @@ export class ByFrameRepeater extends SceneObjectBase<ByFrameRepeaterState> {
 
   filterByString = (filter: string) => {
     // Search every series, not only the rendered ones
-    const haystack = this.allSeries.map((frame) => getLabelValue(frame));
-
-    fuzzySearch(haystack, filter, (data) => {
+    fuzzySearch(this.labelValues, filter, (data) => {
       if (data && data[0]) {
-        const matches = new Set(data[0]);
-        this.renderSeries(this.allSeries.filter((frame) => matches.has(getLabelValue(frame))));
+        this.renderMatches(new Set(data[0]));
       } else {
         // reset search
-        this.renderSeries(this.allSeries);
+        this.renderSeries(this.sortedSeries, this.allSeries.length);
       }
 
       this.filterSummaryChart(data);
