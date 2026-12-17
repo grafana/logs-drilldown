@@ -1,5 +1,34 @@
 # Changelog
 
+## [3.5.0](https://github.com/grafana/logs-drilldown/compare/v3.4.0...v3.5.0) (2026-12-17)
+
+
+### 🎉 Features
+
+* **config:** add organization defaults for log visualizations ([#2196](https://github.com/grafana/logs-drilldown/issues/2196)) ([478b6d0](https://github.com/grafana/logs-drilldown/commit/478b6d0bca6021d6bd8dfb986530b337b52c5a62))
+
+
+### 🐛 Bug Fixes
+
+* **IndexScene:** prevent empty state flicker while loading datasources ([#2223](https://github.com/grafana/logs-drilldown/issues/2223)) ([2ca6d3c](https://github.com/grafana/logs-drilldown/commit/2ca6d3ce1119943451465e70dfb87895697abfea))
+* remove remaining boot-data dependencies ([#2229](https://github.com/grafana/logs-drilldown/issues/2229)) ([a831cc4](https://github.com/grafana/logs-drilldown/commit/a831cc41083d6b28fc3882cbb8d89a74111c1d5d))
+
+
+### 📝 Documentation
+
+* explain OR filtering for field values ([#2227](https://github.com/grafana/logs-drilldown/issues/2227)) ([11d6803](https://github.com/grafana/logs-drilldown/commit/11d6803e7e927897a11c47f45b3345c282711959))
+
+
+### 🤖 Continuous Integrations
+
+* migrate get-vault-secrets to v2.2.1 ([#2231](https://github.com/grafana/logs-drilldown/issues/2231)) ([b38bafb](https://github.com/grafana/logs-drilldown/commit/b38bafb3ef9ee2deccb775a86ad78e9f37e20f64))
+* re-run Assistant approval check when a review is submitted ([#2237](https://github.com/grafana/logs-drilldown/issues/2237)) ([4c41bac](https://github.com/grafana/logs-drilldown/commit/4c41bace4554db12fffacb2a555d8ed0e9bfb610))
+
+
+### 🧹 Chore
+
+* **deps:** update Grafana packages to 13.4.0 ([#2230](https://github.com/grafana/logs-drilldown/issues/2230)) ([54df510](https://github.com/grafana/logs-drilldown/commit/54df51028ee5772004976aea9fcb34600e248899))
+
 ## [3.4.0](https://github.com/grafana/logs-drilldown/compare/v3.3.0...v3.4.0) (2026-12-10)
 
 
