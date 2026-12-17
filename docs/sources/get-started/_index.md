@@ -70,6 +70,20 @@ To take a tour of Logs Drilldown, follow these steps:
    Log patterns let you work with groups of similar log lines. You can hide log patterns that are noisy, or focus only on the patterns that are most useful. Refer to [Log Patterns](../patterns/).
 1. Click the **Logs** tab. Click the menu icon (three vertical dots) on either panel to open the panel menu, then select **Explore**. Grafana displays the Explore page, with a query based on the selections you made in Logs Drilldown. The panel menu also includes options such as **Add to Dashboard** and **Create alert**. For details, refer to [View logs](../view-logs/#panel-menu).
 
+## Edit a LogQL query
+
+You can edit a LogQL query in code mode:
+
+1. Select **Show logs**.
+1. Select the **Edit LogQL query** (`</>`) button beside the query actions to open the editor below the filters.
+1. Edit the query or paste a LogQL log query into the editor. Review the selected data source and time range.
+1. Expand **Query sent to data source** to preview the query expression, data source, line limit, and direction.
+1. Select **Run query** or press **Shift+Enter** to replace the current filters and open the **Logs** view. Select **Discard edits** to restore the applied query.
+
+Edits remain a draft until you run the query. Closing the editor with the same button preserves unapplied edits. If you change the applied filters or data source while a draft exists, use **Reload from filters** to start again or **Replace filters** to apply the draft.
+
+Drilldown accepts queries that can be represented by its filters. If a query contains unsupported stages or a metric expression, select **Open in Explore** to retain the full query. Pattern discovery continues to use indexed label filters.
+
 ## Further resources
 
 - Watch: [How to Use the Logs Drilldown App for Grafana](https://www.youtube.com/watch?v=eXwE2vqLcyY)

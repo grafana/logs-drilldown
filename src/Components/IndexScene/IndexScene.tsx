@@ -47,6 +47,7 @@ import {
   CONTROLS_VARS_TOOLBAR,
   LayoutScene,
 } from './LayoutScene';
+import { QueryCodeScene } from './QueryCodeScene';
 import { ShowLogsButtonScene } from './ShowLogsButtonScene';
 import { ToolbarScene } from './ToolbarScene';
 import { IndexSceneState } from './types';
@@ -244,7 +245,9 @@ export class IndexScene extends SceneObjectBase<IndexSceneState> {
       // Need to clear patterns state when the class in constructed
       patterns: [],
       ...state,
-      body: new LayoutScene({}),
+      body: new LayoutScene({
+        queryCode: !state.embedded ? new QueryCodeScene() : undefined,
+      }),
     });
 
     this._subs.add(unsub);
@@ -331,13 +334,10 @@ export class IndexScene extends SceneObjectBase<IndexSceneState> {
     this._subs.add(timeRange.subscribeToState(this.limitMaxInterval(timeRange)));
     this._subs.add(this.subscribeToEvent(PasteTimeEvent, this.subscribeToPasteTimeEvent));
 
-    const fieldFilters = getFieldsVariable(this).state.filters;
-    const metadataFilters = getMetadataVariable(this).state.filters;
-
     const fieldsAndMetadataVariable = getFieldsAndMetadataVariable(this);
 
     // Sync fields in query variables to support existing urls
-    fieldsAndMetadataVariable.updateFilters([...metadataFilters, ...fieldFilters]);
+    this.syncCombinedFieldsVariable();
 
     // When opening a link that carries parser-dependent filters, make sure parsers are enabled so the
     // incoming filters produce valid queries (the user may have parsers disabled locally).
@@ -345,6 +345,9 @@ export class IndexScene extends SceneObjectBase<IndexSceneState> {
 
     // Update the fields/metadata filters when the combined variable is changed in the variable UI.
     this._subs.add(fieldsAndMetadataVariable.subscribeToState(this.subscribeToCombinedFieldsVariable));
+    for (const variable of [getFieldsVariable(this), getMetadataVariable(this)]) {
+      this._subs.add(variable.subscribeToState(this.syncCombinedFieldsVariable));
+    }
 
     const clearKeyBindings = setupKeyboardShortcuts(this);
 
@@ -605,6 +608,14 @@ export class IndexScene extends SceneObjectBase<IndexSceneState> {
     return setAssistantContext;
   }
 
+  private syncCombinedFieldsVariable = () => {
+    const combinedVariable = getFieldsAndMetadataVariable(this);
+    const filters = [...getMetadataVariable(this).state.filters, ...getFieldsVariable(this).state.filters];
+    if (!areArraysEqual(filters, combinedVariable.state.filters)) {
+      combinedVariable.updateFilters(filters);
+    }
+  };
+
   private subscribeToCombinedFieldsVariable = (
     newState: AdHocFiltersVariable['state'],
     prevState?: AdHocFiltersVariable['state']
@@ -613,8 +624,14 @@ export class IndexScene extends SceneObjectBase<IndexSceneState> {
       const metadataFilters = newState.filters.filter((f: AdHocFiltersWithLabelsAndMeta) => isFilterMetadata(f));
       const fieldFilters = newState.filters.filter((f: AdHocFiltersWithLabelsAndMeta) => !isFilterMetadata(f));
 
-      getFieldsVariable(this).updateFilters(fieldFilters);
-      getMetadataVariable(this).updateFilters(metadataFilters);
+      const fieldsVariable = getFieldsVariable(this);
+      const metadataVariable = getMetadataVariable(this);
+      if (!areArraysEqual(fieldFilters, fieldsVariable.state.filters)) {
+        fieldsVariable.updateFilters(fieldFilters);
+      }
+      if (!areArraysEqual(metadataFilters, metadataVariable.state.filters)) {
+        metadataVariable.updateFilters(metadataFilters);
+      }
     }
   };
 

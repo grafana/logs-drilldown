@@ -114,7 +114,7 @@ function parseLabelFilters(query: string) {
     }
 
     const valuePosition = getAllPositionsInNodeByType(matcher, String);
-    const operator = query.substring(identifierPosition[0].to, valuePosition[0].from);
+    const operator = query.substring(identifierPosition[0].to, valuePosition[0].from).trim();
     const key = identifierPosition[0].getExpression(query);
     const value = valuePosition.map((position) => query.substring(position.from + 1, position.to - 1))[0];
 

@@ -14,3 +14,16 @@ test('Reports an event with the expected name and properties', () => {
     query: '{a="b"}',
   });
 });
+
+test('Reports query editor toggle state', () => {
+  const properties = { enabled: true };
+  reportAppInteraction(
+    USER_EVENTS_PAGES.service_details,
+    USER_EVENTS_ACTIONS.service_details.query_code_toggled,
+    properties
+  );
+  expect(reportInteraction).toHaveBeenCalledWith(
+    'grafana_lokiexplore_app_service_details_query_code_toggled',
+    properties
+  );
+});

@@ -8,6 +8,8 @@ import { Box, Stack, Tab, TabsBar, useStyles2 } from '@grafana/ui';
 
 import { BreakdownViewDefinition, breakdownViewsDefinitions } from './BreakdownViews';
 import { ServiceScene, ServiceSceneCustomState } from './ServiceScene';
+import { IndexScene } from 'Components/IndexScene/IndexScene';
+import { QueryCodeButton } from 'Components/IndexScene/QueryCodeScene';
 import { ShareButtonScene } from 'Components/IndexScene/ShareButtonScene';
 import { LoadSearchScene } from 'Components/SavedSearches/LoadSearchScene';
 import { SaveSearchButton } from 'Components/SavedSearches/SaveSearchButton';
@@ -80,6 +82,8 @@ export class ActionBarScene extends SceneObjectBase<ActionBarSceneState> {
 
     const { $data, loading, logsCount, totalLogsCount, ...state } = serviceScene.useState();
     const { loadSearchScene, shareButtonScene } = model.useState();
+    const indexLayout = sceneGraph.getAncestor(model, IndexScene).state.body;
+    const queryCode = indexLayout?.useState().queryCode;
     const maxLines = getMaxLines(model);
 
     const loadingStates = state.loadingStates;
@@ -89,6 +93,7 @@ export class ActionBarScene extends SceneObjectBase<ActionBarSceneState> {
         <div className={styles.actions}>
           <Stack gap={1}>
             {shareButtonScene && <shareButtonScene.Component model={shareButtonScene} />}
+            {queryCode && <QueryCodeButton model={queryCode} />}
             {loadSearchScene && <loadSearchScene.Component model={loadSearchScene} />}
             <SaveSearchButton sceneRef={model} />
           </Stack>
@@ -164,10 +169,10 @@ function getStyles(theme: GrafanaTheme2) {
         position: 'absolute',
         right: 0,
         zIndex: 2,
+        justifyContent: 'flex-end',
       },
       display: 'flex',
-
-      justifyContent: 'flex-end',
+      justifyContent: 'flex-start',
     }),
   };
 }

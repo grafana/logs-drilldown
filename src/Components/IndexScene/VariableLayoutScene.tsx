@@ -84,7 +84,7 @@ export class VariableLayoutScene extends SceneObjectBase<VariableLayoutSceneStat
     const indexScene = sceneGraph.getAncestor(model, IndexScene);
     const { controls, patterns, embedded, kgAnnotationToggle } = indexScene.useState();
     const layoutScene = sceneGraph.getAncestor(model, LayoutScene);
-    const { levelsRenderer, lineFilterRenderer } = layoutScene.useState();
+    const { levelsRenderer, lineFilterRenderer, queryCode } = layoutScene.useState();
     const height = useChromeHeaderHeight();
     const { collapsed } = model.useState();
     const styles = useStyles2((theme) => getStyles(theme, height ?? 40, collapsed));
@@ -92,6 +92,7 @@ export class VariableLayoutScene extends SceneObjectBase<VariableLayoutSceneStat
 
     return (
       <div
+        data-testid={testIds.header.filters}
         className={cx(
           styles.controlsContainer,
           model.state.position === 'sticky' ? styles.stickyControlsContainer : undefined
@@ -206,6 +207,7 @@ export class VariableLayoutScene extends SceneObjectBase<VariableLayoutSceneStat
               onRemove={(patterns: AppliedPattern[]) => indexScene.setState({ patterns })}
             />
           </div>
+          {queryCode && <queryCode.Component model={queryCode} />}
         </>
       </div>
     );

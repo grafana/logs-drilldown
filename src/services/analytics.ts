@@ -97,6 +97,10 @@ export const USER_EVENTS_ACTIONS = {
     // Toggling between logs/table/json view
     logs_visualization_toggle: 'logs_visualization_toggle',
     open_in_explore_clicked: 'open_in_explore_clicked',
+    // Toggling the LogQL query editor. Props: enabled
+    query_code_toggled: 'query_code_toggled',
+    // Applying a LogQL query from the code editor.
+    query_code_applied: 'query_code_applied',
     // Clicking on a pattern field in the pattern name.
     pattern_field_clicked: 'pattern_field_clicked',
     // Removing a pattern (e.g. include/exclude) from the list. Props: includePatternsLength, excludePatternsLength, type
