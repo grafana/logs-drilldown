@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "범위의 끝(예: now)",
       "description-start-range": "범위의 시작(예: now-15m, now-1h, now-24h)",
       "disable-patterns-description": "Logs Drilldown의 <2>Loki 패턴 API</2> 엔드포인트 사용을 비활성화하고 패턴 탭을 제거합니다.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "간격이 유효하지 않습니다. '60m'보다 긴 간격을 입력하세요. 예: 3d, 1w, 1m",
       "interval-placeholder": "7d",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "기본 데이터 소스",
       "label-default-time-range": "기본 시간 범위",
       "label-disable-loki-patterns": "Loki 패턴 비활성화",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "시간 선택기 최대 간격",
       "label-settings": "설정",
       "label-to": "종료 시간",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "Grafana Logs Drilldown 앱의 시간 선택기에서 선택할 수 있는 최대 간격입니다. 비어 있는 경우 사용자는 Grafana Logs Drilldown에서 원하는 시간 범위 간격을 선택할 수 있습니다. <br/>예시 값: 7d, 24h, 2w",
       "patterns-placeholder": "7d",
       "save-settings": "설정 저장",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "랜딩 페이지 설정을 사용하려면 <1>kubernetesLogsDrilldown</1> 기능 플래그를 활성화해야 합니다.",
           "landing-settings-requires-grafana-greater": "랜딩 페이지 설정을 사용하려면 Grafana 13.0 이상이 필요합니다."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "강조 표시 활성화"
           },
           "sort": {
-            "newest-first": "최신 로그부터 표시하도록 설정",
-            "oldest-first": "오래된 로그부터 표시하도록 설정"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "줄 바꿈 제거",

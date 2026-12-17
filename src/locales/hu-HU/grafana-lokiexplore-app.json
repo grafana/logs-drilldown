@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "A tartomány vége (pl. most)",
       "description-start-range": "A tartomány kezdete (pl. most – 15 perc, most – 1 óra, most – 24 óra)",
       "disable-patterns-description": "Letiltja a Logs Drilldownban a <2>Loki-mintázatok API</2> végpont használatát, és eltávolítja a Mintázatok lapot.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "Az intervallum érvénytelen. Adjon meg egy „60 percnél” hosszabb intervallumot. Például: 3 nap, 1 hét, 1 hónap",
       "interval-placeholder": "7 nap",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Alapértelmezett adatforrás",
       "label-default-time-range": "Alapértelmezett időtartomány",
       "label-disable-loki-patterns": "Loki-mintázatok letiltása",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Időválasztó maximális intervalluma",
       "label-settings": "Beállítások",
       "label-to": "Vége",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "A Grafana Logs Drilldown alkalmazás időválasztójában kiválasztható maximális intervallum. Ha üres, a felhasználók bármilyen időtartomány-intervallumot kiválaszthatnak a Grafana Logs Drilldownban. <br/>Példaértékek: 7 nap, 24 óra, 2 hét",
       "patterns-placeholder": "7 nap",
       "save-settings": "Beállítások mentése",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "Az érkeztetési oldal beállításaihoz engedélyezni kell a <1>kubernetesLogsDrilldown</1> funkciójelzőt.",
           "landing-settings-requires-grafana-greater": "Az érkeztetési oldal beállításaihoz legalább Grafana 13.0 szükséges."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Kiemelés engedélyezése"
           },
           "sort": {
-            "newest-first": "Újabb naplók elől",
-            "oldest-first": "Régebbi naplók elől"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Sortörés megszüntetése",

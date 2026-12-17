@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "Einde van het bereik (bijv. nu)",
       "description-start-range": "Begin van het bereik (bijv. nu-15m, nu-1u, nu-24u)",
       "disable-patterns-description": "Schakelt het gebruik van het <2>Loki Patterns API</2>-eindpunt door Logs Drilldown uit en verwijdert het tabblad Patronen.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "Interval is ongeldig. Voer een interval in dat langer is dan '60m'. Bijvoorbeeld: 3d, 1w, 1m",
       "interval-placeholder": "7d",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Standaardgegevensbron",
       "label-default-time-range": "Standaardtijdsbereik",
       "label-disable-loki-patterns": "Loki-patronen uitschakelen",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Maximaal interval van de tijdkiezer",
       "label-settings": "Instellingen",
       "label-to": "Tot",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "Het maximale interval dat kan worden geselecteerd in de tijdkiezer binnen de app Grafana Logs Drilldown. Als dit leeg is, kunnen gebruikers elk tijdsbereikinterval in Grafana Logs Drilldown selecteren. <br/>Voorbeeldwaarden: 7d, 24u, 2w",
       "patterns-placeholder": "7d",
       "save-settings": "Instellingen opslaan",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "Voor de instellingen van de landingspagina moet de functievlag <1>kubernetesLogsDrilldown</1> zijn ingeschakeld.",
           "landing-settings-requires-grafana-greater": "Voor instellingen voor de landingspagina is Grafana 13.0 of hoger vereist."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Markeren inschakelen"
           },
           "sort": {
-            "newest-first": "Nieuwste logs eerst weergeven",
-            "oldest-first": "Oudste logs eerst weergeven"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Regels niet afbreken",

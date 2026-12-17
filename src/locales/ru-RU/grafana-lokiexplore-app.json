@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "Конец диапазона (например, текущий момент)",
       "description-start-range": "Начало диапазона (например, текущий момент – 15 мин., текущий момент – 1 ч., текущий момент — 24 ч.)",
       "disable-patterns-description": "Отключает использование конечной точки <2>API шаблонов Loki</2> в Logs Drilldown и удаляет вкладку шаблонов.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "Недействительный интервал. Введите интервал более 60 мин. Например: 3 дн., 1 нед., 1 мес.",
       "interval-placeholder": "7 дн.",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Источник данных по умолчанию",
       "label-default-time-range": "Временной диапазон по умолчанию",
       "label-disable-loki-patterns": "Отключить шаблоны Loki",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Максимальный интервал указателя времени",
       "label-settings": "Параметры",
       "label-to": "Время окончания",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "Максимальный интервал, который можно выбрать в указателе времени в приложении Grafana Logs Drilldown. Если поле пустое, пользователи могут выбрать любой интервал временного диапазона в Grafana Logs Drilldown. <br/>Примеры значений: 7 дн., 24 ч., 2 нед.",
       "patterns-placeholder": "7 дн.",
       "save-settings": "Сохранить настройки",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "Для настроек целевой страницы требуется включить флаг функции <1>kubernetesLogsDrilldown</1>.",
           "landing-settings-requires-grafana-greater": "Для настроек целевой страницы требуется Grafana версии 13.0 или новее."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Включить выделение"
           },
           "sort": {
-            "newest-first": "Показывать сначала новые логи",
-            "oldest-first": "Показывать сначала старые логи"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Без переноса строк",

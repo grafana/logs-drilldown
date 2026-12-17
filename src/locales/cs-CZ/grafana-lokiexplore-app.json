@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "Konec rozsahu (např. nyní)",
       "description-start-range": "Začátek rozsahu (např. nyní-15 min, nyní-1 h, nyní-24 h)",
       "disable-patterns-description": "Zakáže použití koncového bodu <2>API vzorců Loki</2> nástrojem Logs Drilldown a odebere záložku Vzorce.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "Interval je neplatný. Zadejte interval delší než „60 min“. Například: 3 d, 1 t, 1 m",
       "interval-placeholder": "7d",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Výchozí zdroj dat",
       "label-default-time-range": "Výchozí časový rozsah",
       "label-disable-loki-patterns": "Zakázat vzorce Loki",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Maximální interval voliče času",
       "label-settings": "Nastavení",
       "label-to": "Do",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "Maximální interval, který lze vybrat ve voliči času v aplikaci Grafana Logs Drilldown. Pokud není vyplněno, mohou uživatelé v aplikaci Grafana Logs Drilldown vybrat libovolný interval časového rozsahu. <br/>Příklad hodnot: 7d, 24h, 2t",
       "patterns-placeholder": "7d",
       "save-settings": "Uložit nastavení",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "Nastavení vstupní stránky vyžaduje povolení příznaku funkce <1>kubernetesLogsDrilldown</1>.",
           "landing-settings-requires-grafana-greater": "Nastavení vstupní stránky vyžaduje Grafanu 13.0 nebo novější."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Povolit zvýraznění"
           },
           "sort": {
-            "newest-first": "Nastavit od nejnovějších protokolů",
-            "oldest-first": "Nastavit od nejstarších protokolů"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Rozbalit řádky",

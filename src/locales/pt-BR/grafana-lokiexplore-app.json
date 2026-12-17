@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "Fim do intervalo (por exemplo, agora)",
       "description-start-range": "Início do intervalo (por exemplo, agora-15m, agora-1h, agora-24h)",
       "disable-patterns-description": "Desativa o uso do endpoint da <2>API de padrões do Loki</2> pelo Detalhamento de Logs e remove a aba Padrões.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "O intervalo é inválido. Insira um intervalo maior do que \"60m\". Por exemplo: 3d, 1w, 1m",
       "interval-placeholder": "7d",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Fonte de dados padrão",
       "label-default-time-range": "Intervalo de tempo padrão",
       "label-disable-loki-patterns": "Desativar padrões do Loki",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Intervalo máximo do seletor de horário",
       "label-settings": "Configurações",
       "label-to": "Para",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "O intervalo máximo que pode ser selecionado no seletor de tempo no aplicativo Detalhamento de Logs do Grafana. Se estiver vazio, os usuários podem selecionar qualquer intervalo de tempo no Detalhamento de Logs do Grafana. <br/>Valores de exemplo: 7d, 24h, 2w",
       "patterns-placeholder": "7d",
       "save-settings": "Salvar configurações",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "As configurações da página de destino exigem que o sinalizador de <1>kubernetesLogsDrilldown</1> funcionalidade ativado.",
           "landing-settings-requires-grafana-greater": "As configurações da página de destino exigem o Grafana 13.0 ou superior."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Ativar destaque"
           },
           "sort": {
-            "newest-first": "Definir logs mais recentes primeiro",
-            "oldest-first": "Definir logs mais antigos primeiro"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Desfazer quebra de linha",

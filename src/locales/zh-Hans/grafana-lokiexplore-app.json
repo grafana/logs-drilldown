@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "范围的结束（例如，现在）",
       "description-start-range": "范围的开始（例如 现在-15分钟、现在-1小时、现在-24小时）",
       "disable-patterns-description": "禁用 Logs Drilldown 对 <2>Loki 模式 API</2> 端点的使用，并移除“模式”标签页。",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "间隔无效。请输入一个大于“60 分钟”的间隔。例如：3 天、1 周、1 个月",
       "interval-placeholder": "7 天",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "默认数据源",
       "label-default-time-range": "默认时间范围",
       "label-disable-loki-patterns": "禁用 Loki 模式",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "最大时间选择器间隔",
       "label-settings": "设置",
       "label-to": "至",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "在 Grafana Logs Drilldown 应用中的时间选择器中可选择的最大间隔。如果为空，用户可以在 Grafana Logs Drilldown 中选择任意时间范围间隔。<br/>示例值：7 天、24 小时、2 周",
       "patterns-placeholder": "7 天",
       "save-settings": "保存设置",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "着陆页设置需要启用 <1>kubernetesLogsDrilldown</1> 功能标志。",
           "landing-settings-requires-grafana-greater": "着陆页设置需要 Grafana 13.0 或更高版本。"
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "启用突出显示"
           },
           "sort": {
-            "newest-first": "设为最新日志在前",
-            "oldest-first": "设为最旧日志在前"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "取消换行显示",

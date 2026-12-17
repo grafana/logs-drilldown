@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "Fine dell'intervallo (ad es. ora)",
       "description-start-range": "Inizio dell'intervallo (ad es. ora-15 min, ora-1 ora, ora-24 ore)",
       "disable-patterns-description": "Disabilita l'utilizzo da parte di Logs Drilldown dell'endpoint <2>API Loki Patterns</2> e rimuove la scheda Motivi.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "L'intervallo non è valido. Inserisci un intervallo superiore a \"60 min\". Ad esempio: 3 gg, 1 sett., 1 min",
       "interval-placeholder": "7 gg",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Origine dati predefinita",
       "label-default-time-range": "Intervallo di tempo predefinito",
       "label-disable-loki-patterns": "Disabilita modelli Loki",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Intervallo massimo del selettore temporale",
       "label-settings": "Impostazioni",
       "label-to": "A",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "L'intervallo massimo che può essere selezionato nel selettore temporale all'interno dell'app Logs Drilldown di Grafana. Se vuoto, gli utenti possono selezionare qualsiasi intervallo di tempo in Grafana Logs Drilldown. <br/>Valori di esempio: 7 gg, 24 ore, 2 sett",
       "patterns-placeholder": "7 gg",
       "save-settings": "Salva impostazioni",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "Le impostazioni della pagina di destinazione richiedono l'abilitazione del flag di funzionalità <1>kubernetesLogsDrilldown</1>.",
           "landing-settings-requires-grafana-greater": "Le impostazioni della pagina di destinazione richiedono Grafana 13.0 o versioni successive."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Abilita evidenziazione"
           },
           "sort": {
-            "newest-first": "Imposta prima i registri più recenti",
-            "oldest-first": "Imposta prima i registri meno recenti"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Rimuovi a capo",

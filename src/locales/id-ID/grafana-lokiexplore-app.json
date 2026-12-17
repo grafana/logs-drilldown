@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "Akhir rentang (misalnya, sekarang)",
       "description-start-range": "Awal rentang (misalnya sekarang-15 mnt, sekarang-1 jm, sekarang-24 jm)",
       "disable-patterns-description": "Menonaktifkan penggunaan endpoint <2>API Pola Loki</2> oleh Penelusuran Log, dan menghapus tab Pola.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "Interval tidak valid. Masukkan interval yang lebih lama dari \"60 menit\". Misalnya: 3 hari, 1 minggu, 1 bulan",
       "interval-placeholder": "7 hari",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Sumber data default",
       "label-default-time-range": "Rentang waktu default",
       "label-disable-loki-patterns": "Nonaktifkan pola Loki",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Interval pemilih waktu maksimum",
       "label-settings": "Pengaturan",
       "label-to": "Ke",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "Interval maksimum yang dapat dipilih di pemilih waktu dalam aplikasi Grafana Logs Drilldown. Jika kosong, pengguna dapat memilih interval rentang waktu apa pun di Grafana Logs Drilldown. <br/>Contoh nilai: 7 hr, 24 jm, 2 mnt",
       "patterns-placeholder": "7 hari",
       "save-settings": "Simpan pengaturan",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "Pengaturan Halaman Landing memerlukan bendera fitur <1>kubernetesLogsDrilldown</1> untuk diaktifkan.",
           "landing-settings-requires-grafana-greater": "Pengaturan Halaman Landing memerlukan Grafana 13.0 atau versi yang lebih tinggi."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Aktifkan penyorotan"
           },
           "sort": {
-            "newest-first": "Atur log terbaru lebih dulu",
-            "oldest-first": "Atur log terlama lebih dulu"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Batal terapkan wrap pada baris",

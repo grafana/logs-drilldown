@@ -75,8 +75,20 @@
       "description-end-of-the-range-eg-now": "Aralığın sonu (ör. now (şimdi))",
       "description-start-range": "Aralığın başlangıcı (örn. now-15m, now-1h, now-24h)",
       "disable-patterns-description": "Logs Drilldown'ın <2>Loki Patterns API</2> uç noktası kullanımını devre dışı bırakır ve Desenler sekmesini kaldırır.",
+      "expanded-logs-view": {
+        "description": "",
+        "title": ""
+      },
+      "interface": {
+        "collapsed": "",
+        "condensed": "",
+        "expanded": ""
+      },
       "interval-invalid-error": "Aralık geçersiz. Lütfen \"60m\" değerinden daha uzun bir aralık girin. Örneğin: 3d, 1w, 1m",
       "interval-placeholder": "7d",
+      "json-panel": {
+        "title": ""
+      },
       "label-default-data-source": "Varsayılan veri kaynağı",
       "label-default-time-range": "Varsayılan zaman aralığı",
       "label-disable-loki-patterns": "Loki desenlerini devre dışı bırak",
@@ -86,6 +98,30 @@
       "label-maximum-time-picker-interval": "Maksimum zaman seçici aralığı",
       "label-settings": "Ayarlar",
       "label-to": "Bitiş",
+      "logs-panel": {
+        "columns": "",
+        "columns-description": "",
+        "details-inline": "",
+        "details-mode": "",
+        "details-sidebar": "",
+        "disabled": "",
+        "enabled": "",
+        "font-default": "",
+        "font-size": "",
+        "font-small": "",
+        "milliseconds": "",
+        "nanoseconds": "",
+        "timestamps": "",
+        "title": "",
+        "wrapping": "",
+        "wrapping-disabled": "",
+        "wrapping-enabled": "",
+        "wrapping-json": ""
+      },
+      "logs-volume": {
+        "description": "",
+        "title": ""
+      },
       "max-interval-description": "Grafana Logs Drilldown uygulamasındaki zaman seçicide seçilebilecek maksimum aralık. Boş bırakılırsa kullanıcılar Grafana Logs Drilldown'da herhangi bir zaman aralığı seçebilir. <br/>Örnek değerler: 7d, 24h, 2w",
       "patterns-placeholder": "7d",
       "save-settings": "Ayarları kaydet",
@@ -126,6 +162,27 @@
           "landing-requires-feature-flag": "Açılış Sayfası ayarları, <1>kubernetesLogsDrilldown</1> özellik bayrağının (feature flag) etkinleştirilmesini gerektirir.",
           "landing-settings-requires-grafana-greater": "Açılış Sayfası ayarları, Grafana 13.0 veya daha yeni bir sürüm gerektirir."
         }
+      },
+      "table-panel": {
+        "title": ""
+      },
+      "visual-settings": {
+        "defaults-description": "",
+        "test-defaults-description": "",
+        "title": ""
+      },
+      "visualization": {
+        "default-sort-order": "",
+        "description": "",
+        "json": "",
+        "logs": "",
+        "newest-first": "",
+        "oldest-first": "",
+        "sort-order-description": "",
+        "syntax-highlighting": "",
+        "table": "",
+        "title": "",
+        "type": ""
       }
     },
     "buttons": {
@@ -693,8 +750,8 @@
             "enable": "Vurgulamayı etkinleştir"
           },
           "sort": {
-            "newest-first": "Önce en yeni günlükleri ayarla",
-            "oldest-first": "Önce en eski günlükleri ayarla"
+            "newest-first": "",
+            "oldest-first": ""
           }
         },
         "unwrap-lines": "Satırları çöz",
