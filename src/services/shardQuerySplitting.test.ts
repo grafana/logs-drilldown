@@ -1,10 +1,10 @@
-import { of, Subject, throwError } from 'rxjs';
+import { of } from 'rxjs';
 
 import { DataQueryRequest, DataQueryResponse, dateTime, LoadingState } from '@grafana/data';
 
 import { getMockFrames } from './combineResponses.test';
 import { LokiDatasource, LokiQuery } from './lokiQuery';
-import { MAX_SERIES_BEFORE_REGULAR_QUERY, runShardSplitQuery } from './shardQuerySplitting';
+import { runShardSplitQuery } from './shardQuerySplitting';
 
 jest.mock('uuid', () => ({
   v4: jest.fn().mockReturnValue('uuid'),
@@ -199,130 +199,35 @@ describe('runShardSplitQuery()', () => {
     });
   });
 
-  describe('regular query bypass', () => {
-    const buildSeries = (count: number, offset = 0) => {
-      const { metricFrameA } = getMockFrames();
-      return Array.from({ length: count }, (_, i) => ({
-        ...metricFrameA,
-        fields: metricFrameA.fields.map((field) => ({
-          ...field,
-          labels: field.labels ? { ip: `10.0.${offset + i}` } : undefined,
-        })),
-        name: undefined,
-      }));
+  test('Stops querying after a max series error', async () => {
+    const maxSeriesError = { message: 'maximum of series (500) reached for a single query', refId: 'A' };
+    jest
+      // @ts-expect-error
+      .spyOn(datasource, 'runQuery')
+      .mockReturnValue(of({ data: [], error: maxSeriesError, state: LoadingState.Error }));
+
+    await expect(runShardSplitQuery(datasource, request)).toEmitValuesWith((response: DataQueryResponse[]) => {
+      expect(response[response.length - 1].state).toBe(LoadingState.Error);
+      // @ts-expect-error
+      expect(datasource.runQuery).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  test('Stops querying after a max series notice, keeping the series received', async () => {
+    const { metricFrameA } = getMockFrames();
+    const frame = {
+      ...metricFrameA,
+      meta: { notices: [{ severity: 'warning', text: 'maximum number of series reached' }] },
     };
-    const flushPromises = () => new Promise<void>((resolve) => process.nextTick(resolve));
-    const regularResponse: DataQueryResponse = { data: buildSeries(3), state: LoadingState.Done };
+    // @ts-expect-error
+    jest.spyOn(datasource, 'runQuery').mockReturnValue(of({ data: [frame] }));
 
-    beforeEach(() => {
-      datasource.languageProvider.fetchLabelValues.mockResolvedValue([
-        '1',
-        '2',
-        '3',
-        '4',
-        '5',
-        '6',
-        '7',
-        '8',
-        '9',
-        '10',
-      ]);
+    await expect(runShardSplitQuery(datasource, request)).toEmitValuesWith((response: DataQueryResponse[]) => {
+      const last = response[response.length - 1];
+      expect(last.state).toBe(LoadingState.Done);
+      expect(last.data).toHaveLength(1);
       // @ts-expect-error
-      jest.mocked(datasource.runQuery).mockReset();
-      jest.mocked(datasource.query).mockReturnValue(of(regularResponse));
-    });
-
-    test('Switches to a regular query when a single response reaches the threshold', async () => {
-      // @ts-expect-error
-      jest.mocked(datasource.runQuery).mockReturnValue(of({ data: buildSeries(MAX_SERIES_BEFORE_REGULAR_QUERY) }));
-
-      await expect(runShardSplitQuery(datasource, request)).toEmitValuesWith((responses: DataQueryResponse[]) => {
-        // @ts-expect-error
-        expect(datasource.runQuery).toHaveBeenCalledTimes(1);
-        expect(datasource.query).toHaveBeenCalledTimes(1);
-        expect(datasource.query).toHaveBeenCalledWith(request);
-        expect(responses[responses.length - 1].data).toEqual(regularResponse.data);
-      });
-    });
-
-    test('Switches to a regular query when merged responses reach the threshold', async () => {
-      const half = MAX_SERIES_BEFORE_REGULAR_QUERY / 2;
-      jest
-        // @ts-expect-error
-        .mocked(datasource.runQuery)
-        .mockReturnValueOnce(of({ data: buildSeries(half) }))
-        .mockReturnValueOnce(of({ data: buildSeries(half, half) }))
-        .mockReturnValue(of({ data: [] }));
-
-      await expect(runShardSplitQuery(datasource, request)).toEmitValuesWith(() => {
-        // The second group completes the threshold, so no third shard request is made
-        // @ts-expect-error
-        expect(datasource.runQuery).toHaveBeenCalledTimes(2);
-        expect(datasource.query).toHaveBeenCalledTimes(1);
-      });
-    });
-
-    test('Keeps splitting below the threshold', async () => {
-      // @ts-expect-error
-      jest.mocked(datasource.runQuery).mockReturnValue(of({ data: buildSeries(MAX_SERIES_BEFORE_REGULAR_QUERY - 1) }));
-
-      await expect(runShardSplitQuery(datasource, request)).toEmitValuesWith(() => {
-        expect(datasource.query).not.toHaveBeenCalled();
-        // @ts-expect-error
-        expect(jest.mocked(datasource.runQuery).mock.calls.length).toBeGreaterThan(1);
-      });
-    });
-
-    test('Does not keep querying shards after switching', async () => {
-      // @ts-expect-error
-      jest.mocked(datasource.runQuery).mockReturnValue(of({ data: buildSeries(MAX_SERIES_BEFORE_REGULAR_QUERY) }));
-
-      await expect(runShardSplitQuery(datasource, request)).toEmitValuesWith(() => {
-        // @ts-expect-error
-        const ids: string[] = jest.mocked(datasource.runQuery).mock.calls.map((call) => call[0].requestId);
-        expect(ids).toEqual(['TEST_shard_0_3']);
-      });
-    });
-
-    test('Forwards errors from the regular query', async () => {
-      // @ts-expect-error
-      jest.mocked(datasource.runQuery).mockReturnValue(of({ data: buildSeries(MAX_SERIES_BEFORE_REGULAR_QUERY) }));
-      jest.mocked(datasource.query).mockReturnValue(throwError(() => new Error('boom')));
-
-      const onError = jest.fn();
-      runShardSplitQuery(datasource, request).subscribe({ error: onError });
-      await flushPromises();
-
-      expect(onError).toHaveBeenCalledTimes(1);
-    });
-
-    test('Cancels the regular query when unsubscribed', async () => {
-      // @ts-expect-error
-      jest.mocked(datasource.runQuery).mockReturnValue(of({ data: buildSeries(MAX_SERIES_BEFORE_REGULAR_QUERY) }));
-      const regularQuery = new Subject<DataQueryResponse>();
-      jest.mocked(datasource.query).mockReturnValue(regularQuery);
-
-      const subscription = runShardSplitQuery(datasource, request).subscribe();
-      await flushPromises();
-      expect(regularQuery.observed).toBe(true);
-
-      subscription.unsubscribe();
-      expect(regularQuery.observed).toBe(false);
-    });
-
-    test('Cancels the in-flight shard request when switching', async () => {
-      const shardQuery = new Subject<DataQueryResponse>();
-      // @ts-expect-error
-      jest.mocked(datasource.runQuery).mockReturnValue(shardQuery);
-      jest.mocked(datasource.query).mockReturnValue(new Subject<DataQueryResponse>());
-
-      runShardSplitQuery(datasource, request).subscribe();
-      await flushPromises();
-      expect(shardQuery.observed).toBe(true);
-
-      shardQuery.next({ data: buildSeries(MAX_SERIES_BEFORE_REGULAR_QUERY) });
-      expect(shardQuery.observed).toBe(false);
-      expect(datasource.query).toHaveBeenCalledTimes(1);
+      expect(datasource.runQuery).toHaveBeenCalledTimes(1);
     });
   });
 
