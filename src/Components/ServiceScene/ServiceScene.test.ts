@@ -3,11 +3,13 @@ import { AdHocFiltersVariable, AdHocFilterWithLabels, SceneVariableSet } from '@
 
 import { ServiceScene } from './ServiceScene';
 import { FilterOp, FilterOpType } from 'services/filterTypes';
+import { getLogCountExpr } from 'services/queryRunner';
 import {
   addAdHocFilterUserInputPrefix,
   ALL_VARIABLE_VALUE,
   EMPTY_VARIABLE_VALUE,
   SERVICE_NAME,
+  VAR_FIELDS,
   VAR_LABELS,
 } from 'services/variables';
 
@@ -196,5 +198,21 @@ describe('ServiceScene.getLabelFiltersStatus', () => {
       newPrimaryLabel: cluster,
       reason: PRIMARY_LABEL_REMOVED,
     });
+  });
+});
+
+describe('ServiceScene logs count query', () => {
+  function getCountExpr(filters: AdHocFilterWithLabels[]) {
+    const fieldsVariable = new AdHocFiltersVariable({ filters, name: VAR_FIELDS });
+    const scene = new ServiceScene({ $variables: new SceneVariableSet({ variables: [fieldsVariable] }) });
+    return scene.state.$logsCount?.state.queries[0]?.expr;
+  }
+
+  it('drops parsers while no field filters are set', () => {
+    expect(getCountExpr([])).toBe(getLogCountExpr(false));
+  });
+
+  it('keeps parsers once a field filter is set', () => {
+    expect(getCountExpr([labelFilter('status', FilterOp.Equal, '500')])).toBe(getLogCountExpr(true));
   });
 });

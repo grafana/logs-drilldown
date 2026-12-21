@@ -1,10 +1,13 @@
-import { sceneGraph, SceneObject, SceneQueryRunner } from '@grafana/scenes';
+import { AdHocFiltersVariable, sceneGraph, SceneObject, SceneQueryRunner } from '@grafana/scenes';
 
 import { logger } from './logger';
-import { interpolateExpression } from './query';
+import { getQueryRunner } from './panel';
+import { buildDataQuery, interpolateExpression } from './query';
 import { getQueryRunnerFromChildren } from './scenes';
+import { LOG_STREAM_SELECTOR_EXPR, LOG_STREAM_SELECTOR_NO_PARSER_EXPR, VAR_FIELDS } from './variables';
 import { FieldValuesBreakdownScene } from 'Components/ServiceScene/Breakdowns/FieldValuesBreakdownScene';
 import { LabelValuesBreakdownScene } from 'Components/ServiceScene/Breakdowns/LabelValuesBreakdownScene';
+import { LOGS_COUNT_QUERY_REFID } from 'Components/ServiceScene/ServiceScene';
 
 export function getQueryRunnerFromSceneGraph(sceneRef: SceneObject) {
   const $data = sceneGraph.getData(sceneRef);
@@ -39,3 +42,36 @@ export const getQueryExpression = (sceneRef: SceneObject) => {
   const uninterpolatedExpr: string | undefined = queryRunner.state.queries[0].expr;
   return interpolateExpression(sceneRef, uninterpolatedExpr);
 };
+
+export function getLogCountExpr(hasFieldFilters: boolean) {
+  const selector = hasFieldFilters ? LOG_STREAM_SELECTOR_EXPR : LOG_STREAM_SELECTOR_NO_PARSER_EXPR;
+  return `sum(count_over_time(${selector}[$__auto]))`;
+}
+
+export function getLogCountQueryRunner() {
+  const query = {
+    ...buildDataQuery(getLogCountExpr(true), {
+      queryType: 'instant',
+      refId: LOGS_COUNT_QUERY_REFID,
+    }),
+    // Parsers don't change the line count, so drop them unless a parsed field filter needs them
+    get expr() {
+      const fieldsVariable = queryRunner ? sceneGraph.lookupVariable(VAR_FIELDS, queryRunner) : undefined;
+      const hasFieldFilters =
+        !(fieldsVariable instanceof AdHocFiltersVariable) || fieldsVariable.state.filters.length > 0;
+      return getLogCountExpr(hasFieldFilters);
+    },
+  };
+
+  const queryRunner = getQueryRunner(
+    [query],
+    { runQueriesMode: 'manual' } // for some reason when this query is set to auto, it doesn't run on time range update, looks like there is different behavior with data providers not in the special $data prop
+  );
+
+  if (queryRunner instanceof SceneQueryRunner) {
+    return queryRunner;
+  }
+  const error = new Error('log count query provider is not query runner!');
+  logger.error(error, { msg: 'getLogCountQueryRunner: invalid return type' });
+  throw error;
+}

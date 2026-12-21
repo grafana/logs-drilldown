@@ -73,6 +73,7 @@ import { isOperatorInclusive } from 'services/operatorHelpers';
 import { getQueryRunner, getResourceQueryRunner } from 'services/panel';
 import { getPatternsCount } from 'services/patterns';
 import { buildDataQuery, buildResourceQuery } from 'services/query';
+import { getLogCountQueryRunner } from 'services/queryRunner';
 import { getDrilldownSlug, getDrilldownValueSlug, getRouteParams } from 'services/routing';
 import { findObjectOfType } from 'services/scenes';
 import { getLogsSortOrder, getMaxLines } from 'services/store';
@@ -1110,25 +1111,6 @@ function getLogsQueryQueryRunner(sceneRef: SceneObject) {
   };
 
   return getQueryRunner([query], undefined);
-}
-
-function getLogCountQueryRunner() {
-  const queryRunner = getQueryRunner(
-    [
-      buildDataQuery(`sum(count_over_time(${LOG_STREAM_SELECTOR_EXPR}[$__auto]))`, {
-        queryType: 'instant',
-        refId: LOGS_COUNT_QUERY_REFID,
-      }),
-    ],
-    { runQueriesMode: 'manual' } // for some reason when this query is set to auto, it doesn't run on time range update, looks like there is different behavior with data providers not in the special $data prop
-  );
-
-  if (queryRunner instanceof SceneQueryRunner) {
-    return queryRunner;
-  }
-  const error = new Error('log count query provider is not query runner!');
-  logger.error(error, { msg: 'getLogCountQueryRunner: invalid return type' });
-  throw error;
 }
 
 function onQuery(newState: SceneDataState, sceneObject: ServiceScene) {
