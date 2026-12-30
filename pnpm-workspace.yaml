@@ -63,6 +63,8 @@ overrides:
   papaparse: '5.7.1'
   es-toolkit: '1.53.1'
   ua-parser-js: '1.0.42'
+  parse5: '8.1.1'
+  domutils: '4.1.2'
 
 # Defer React Router advisories until Grafana supports v7: https://github.com/grafana/grafana/issues/129933.
 auditConfig:
