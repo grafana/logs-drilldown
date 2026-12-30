@@ -12,6 +12,7 @@ project-words.txt
 yarn.lock
 .gitignore
 .nvmrc
+/mise.toml
 .env.template
 **/*.svg
 **/*.river
