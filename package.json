@@ -49,7 +49,7 @@
     "@grafana/faro-webpack-plugin": "0.13.0",
     "@grafana/plugin-e2e": "3.11.1",
     "@grafana/plugin-types-bundler": "0.6.0",
-    "@grafana/sign-plugin": "3.2.2",
+    "@grafana/sign-plugin": "4.0.0",
     "@grafana/tsconfig": "2.2.0",
     "@playwright/test": "1.63.0",
     "@rsdoctor/rspack-plugin": "1.6.5",
